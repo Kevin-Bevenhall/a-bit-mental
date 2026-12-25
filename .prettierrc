@@ -8,5 +8,7 @@
         "parser": "angular"
       }
     }
-  ]
+  ],
+  "bracketSameLine": true,
+  "singleAttributePerLine": true
 }
