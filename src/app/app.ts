@@ -1,11 +1,14 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+
+export type Credentials = {
+  email: string;
+  password: string;
+};
 
 @Component({
   imports: [RouterOutlet],
   selector: 'app-root',
-  template: '<router-outlet />',
+  template: ` <router-outlet></router-outlet> `,
 })
-export class App {
-  protected readonly title = signal('a-bit-mental');
-}
+export class App {}

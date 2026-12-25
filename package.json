@@ -7,6 +7,7 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
+    "gen:types": "npx --yes supabase gen types typescript --remote=xshnszwbebyogpbaaqud --schema public > src/app/shared/api/_database.types.ts",
     "serve:ssr:a-bit-mental": "node dist/a-bit-mental/server/server.mjs"
   },
   "private": true,

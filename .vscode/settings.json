@@ -3,5 +3,7 @@
   "editor.defaultFormatter": "esbenp.prettier-vscode",
   "[jsonc]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode"
-  }
+  },
+  "js/ts.preferences.includePackageJsonAutoImports": "on",
+  "js/ts.preferences.importModuleSpecifier": "non-relative"
 }

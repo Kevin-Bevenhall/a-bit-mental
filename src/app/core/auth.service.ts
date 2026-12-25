@@ -1,0 +1,26 @@
+import { computed, inject, Service, signal } from '@angular/core';
+import { SupabaseService } from '@core/supabase.service';
+import { Session } from '@supabase/supabase-js';
+
+@Service()
+export class AuthService {
+  private readonly client = inject(SupabaseService).client;
+
+  private readonly session = signal<Session | null>(null);
+
+  readonly user = computed(() => this.session()?.user ?? null);
+
+  constructor() {
+    this.client.auth.onAuthStateChange((_event, session) => this.session.set(session));
+  }
+
+  async signIn(credentials: { email: string; password: string }) {
+    const { error } = await this.client.auth.signInWithPassword(credentials);
+    return error;
+  }
+
+  async signOut() {
+    const { error } = await this.client.auth.signOut();
+    return error;
+  }
+}
