@@ -1,5 +1,5 @@
 import { computed, inject, Service, signal } from '@angular/core';
-import { SupabaseService } from '@core/supabase.service';
+import { SupabaseService } from '@core/services/supabase.service';
 import { Session } from '@supabase/supabase-js';
 
 @Service()
