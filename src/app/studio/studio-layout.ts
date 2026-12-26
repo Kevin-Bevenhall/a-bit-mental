@@ -24,9 +24,12 @@ type SidenavState = 'expanded' | 'collapsed' | 'pinned';
     MatIconModule,
     MatFormFieldModule,
     MatInputModule,
-    MatTooltipModule,
+    MatTooltipModule
   ],
   selector: 'app-studio-layout',
+  host: {
+    '[attr.data-sidenav-state]': 'state()'
+  },
   template: `
     <mat-sidenav-container
       *transloco="let t"
@@ -117,7 +120,7 @@ type SidenavState = 'expanded' | 'collapsed' | 'pinned';
           container-elevation-shadow: var(--mat-sys-level1),
           container-divider-color: var(--mat-sys-outline-variant),
           container-width: 56px,
-          scrim-color: transparent,
+          scrim-color: transparent
         )
       );
     }
@@ -126,7 +129,7 @@ type SidenavState = 'expanded' | 'collapsed' | 'pinned';
     :host([data-sidenav-state='pinned']) {
       @include mat.sidenav-overrides(
         (
-          container-width: 300px,
+          container-width: 300px
         )
       );
     }
@@ -171,7 +174,7 @@ type SidenavState = 'expanded' | 'collapsed' | 'pinned';
 
       @include mat.form-field-overrides(
         (
-          filled-container-shape: 0,
+          filled-container-shape: 0
         )
       );
 
@@ -181,7 +184,7 @@ type SidenavState = 'expanded' | 'collapsed' | 'pinned';
         @include mat.icon-button-overrides(
           (
             container-shape: 0,
-            state-layer-size: 56px,
+            state-layer-size: 56px
           )
         );
       }
@@ -209,10 +212,7 @@ type SidenavState = 'expanded' | 'collapsed' | 'pinned';
         }
       }
     }
-  `,
-  host: {
-    '[attr.data-sidenav-state]': 'state()',
-  },
+  `
 })
 export class StudioLayout {
   state = signal<SidenavState>('collapsed');
@@ -222,7 +222,7 @@ export class StudioLayout {
 
   private readonly _menuItems: MenuItem[] = [
     { label: 'Products', route: 'products', icon: 'shopping_bag' },
-    { label: 'Orders', route: 'orders', icon: 'receipt_long' },
+    { label: 'Orders', route: 'orders', icon: 'receipt_long' }
   ];
 
   menuItems = computed(() => {

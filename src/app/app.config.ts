@@ -1,17 +1,23 @@
 import { provideHttpClient } from '@angular/common/http';
 import { ApplicationConfig, isDevMode, provideBrowserGlobalErrorListeners } from '@angular/core';
-import { provideRouter } from '@angular/router';
+import { MAT_FORM_FIELD_DEFAULT_OPTIONS } from '@angular/material/form-field';
+import { provideRouter, withComponentInputBinding, withRouterConfig, withViewTransitions } from '@angular/router';
 import { provideTransloco } from '@jsverse/transloco';
 import { provideTranslocoPersistLang } from '@jsverse/transloco-persist-lang';
-import { routes } from './app.routes';
-import { TranslocoHttpLoader } from './core/services/transloco-loader';
 import { provideTanStackQuery, QueryClient } from '@tanstack/angular-query';
 import { withDevtools } from '@tanstack/angular-query-devtools';
+import { routes } from './app.routes';
+import { TranslocoHttpLoader } from './core/services/transloco-loader';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
-    provideRouter(routes),
+    provideRouter(
+      routes,
+      withViewTransitions(),
+      withComponentInputBinding(),
+      withRouterConfig({ paramsInheritanceStrategy: 'always' })
+    ),
     //provideClientHydration(),
     provideHttpClient(),
     provideTransloco({
@@ -29,6 +35,24 @@ export const appConfig: ApplicationConfig = {
         useFactory: () => globalThis.localStorage
       }
     }),
-    provideTanStackQuery(() => new QueryClient(), withDevtools())
+    provideTanStackQuery(
+      () =>
+        new QueryClient({
+          defaultOptions: {
+            queries: {
+              staleTime: 60_000,
+              retry: false
+            }
+          }
+        }),
+      withDevtools()
+    ),
+    {
+      provide: MAT_FORM_FIELD_DEFAULT_OPTIONS,
+      useValue: {
+        appearance: 'outline',
+        floatLabel: 'always'
+      }
+    }
   ]
 };
