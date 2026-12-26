@@ -4,6 +4,58 @@
 // Learn more about theming and how to use it for your application's
 // custom components at https://material.angular.dev/guide/theming
 @use '@angular/material' as mat;
+@use 'sass:list';
+
+$themes: (
+  'red': (
+    mat.$red-palette,
+    mat.$orange-palette
+  ),
+  'green': (
+    mat.$green-palette,
+    mat.$cyan-palette
+  ),
+  'blue': (
+    mat.$blue-palette,
+    mat.$violet-palette
+  ),
+  'yellow': (
+    mat.$yellow-palette,
+    mat.$orange-palette
+  ),
+  'cyan': (
+    mat.$cyan-palette,
+    mat.$blue-palette
+  ),
+  'magenta': (
+    mat.$magenta-palette,
+    mat.$violet-palette
+  ),
+  'orange': (
+    mat.$orange-palette,
+    mat.$yellow-palette
+  ),
+  'chartreuse': (
+    mat.$chartreuse-palette,
+    mat.$green-palette
+  ),
+  'spring-green': (
+    mat.$spring-green-palette,
+    mat.$cyan-palette
+  ),
+  'azure': (
+    mat.$azure-palette,
+    mat.$blue-palette
+  ),
+  'violet': (
+    mat.$violet-palette,
+    mat.$magenta-palette
+  ),
+  'rose': (
+    mat.$rose-palette,
+    mat.$magenta-palette
+  )
+);
 
 *,
 *::before,
@@ -39,6 +91,19 @@ html {
       density: 0
     )
   );
+
+  @each $name, $palettes in $themes {
+    &[data-theme='#{$name}'] {
+      @include mat.theme(
+        (
+          color: (
+            primary: list.nth($palettes, 1),
+            tertiary: list.nth($palettes, 2)
+          )
+        )
+      );
+    }
+  }
 }
 
 body {
@@ -66,4 +131,33 @@ body {
       active-indicator-shape: var(--mat-sys-corner-none)
     )
   );
+}
+
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--mat-sys-outline-variant);
+  background-clip: padding-box;
+  border: 4px solid transparent;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  border-width: 2px;
+  background-color: var(--mat-sys-outline);
+}
+
+// Firefox
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--mat-sys-outline) transparent;
+  }
 }
