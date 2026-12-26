@@ -1,0 +1,15 @@
+<mat-drawer-container>
+  <mat-drawer
+    #drawer
+    mode="over"
+    position="end"
+    disableClose>
+    <router-outlet
+      (activate)="drawer.open()"
+      (deactivate)="drawer.close()">
+    </router-outlet>
+  </mat-drawer>
+  <mat-drawer-content [class.opened]="drawer.opened">
+    <router-outlet name="list" />
+  </mat-drawer-content>
+</mat-drawer-container>

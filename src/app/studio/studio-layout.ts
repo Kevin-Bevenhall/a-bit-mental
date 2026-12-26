@@ -30,81 +30,6 @@ type SidenavState = 'expanded' | 'collapsed' | 'pinned';
   host: {
     '[attr.data-sidenav-state]': 'state()'
   },
-  template: `
-    <mat-sidenav-container
-      *transloco="let t"
-      (backdropClick)="collapse()"
-      (keydown.escape)="collapse()">
-      <mat-sidenav
-        disableClose
-        opened
-        fixedInViewport
-        [mode]="mode()">
-        <div class="actions">
-          @if (state() === 'collapsed') {
-            <button
-              matIconButton
-              class="search-button"
-              [matTooltip]="t('Search')"
-              (click)="expand()">
-              <mat-icon>search</mat-icon>
-            </button>
-          } @else {
-            <mat-form-field
-              class="search-field"
-              subscriptSizing="dynamic"
-              appearance="fill"
-              floatLabel="auto">
-              <mat-label>{{ t('Search') }}</mat-label>
-              <input
-                matInput
-                #searchInput
-                [value]="searchTerm()"
-                (keydown.escape)="onSearchEscape($event)"
-                (input)="searchTerm.set(searchInput.value)" />
-              @if (searchTerm()) {
-                <button
-                  matIconButton
-                  matSuffix
-                  (click)="clearSearch()">
-                  <mat-icon>close</mat-icon>
-                </button>
-              }
-              <button
-                matSuffix
-                matIconButton
-                class="pin-button"
-                [matTooltip]="state() === 'pinned' ? t('UnpinMenu') : t('PinMenu')"
-                (click)="togglePinned($event)">
-                <mat-icon>{{ state() === 'pinned' ? 'keep' : 'keep_off' }}</mat-icon>
-              </button>
-            </mat-form-field>
-          }
-        </div>
-        <mat-nav-list>
-          @for (item of menuItems(); track item.route) {
-            <a
-              mat-list-item
-              [routerLink]="item.route"
-              routerLinkActive
-              #link="routerLinkActive"
-              [activated]="link.isActive"
-              ariaCurrentWhenActive="page">
-              <mat-icon
-                matListItemIcon
-                [matTooltip]="state() === 'collapsed' ? t(item.label) : null">
-                {{ item.icon }}
-              </mat-icon>
-              <span matListItemTitle>{{ t(item.label) }}</span>
-            </a>
-          }
-        </mat-nav-list>
-      </mat-sidenav>
-      <mat-sidenav-content>
-        <router-outlet />
-      </mat-sidenav-content>
-    </mat-sidenav-container>
-  `,
   styles: `
     @use '@angular/material' as mat;
 
@@ -212,6 +137,81 @@ type SidenavState = 'expanded' | 'collapsed' | 'pinned';
         }
       }
     }
+  `,
+  template: `
+    <mat-sidenav-container
+      *transloco="let t"
+      (backdropClick)="collapse()"
+      (keydown.escape)="collapse()">
+      <mat-sidenav
+        disableClose
+        opened
+        fixedInViewport
+        [mode]="mode()">
+        <div class="actions">
+          @if (state() === 'collapsed') {
+            <button
+              matIconButton
+              class="search-button"
+              [matTooltip]="t('Search')"
+              (click)="expand()">
+              <mat-icon>search</mat-icon>
+            </button>
+          } @else {
+            <mat-form-field
+              class="search-field"
+              subscriptSizing="dynamic"
+              appearance="fill"
+              floatLabel="auto">
+              <mat-label>{{ t('Search') }}</mat-label>
+              <input
+                matInput
+                #searchInput
+                [value]="searchTerm()"
+                (keydown.escape)="onSearchEscape($event)"
+                (input)="searchTerm.set(searchInput.value)" />
+              @if (searchTerm()) {
+                <button
+                  matIconButton
+                  matSuffix
+                  (click)="clearSearch()">
+                  <mat-icon>close</mat-icon>
+                </button>
+              }
+              <button
+                matSuffix
+                matIconButton
+                class="pin-button"
+                [matTooltip]="state() === 'pinned' ? t('UnpinMenu') : t('PinMenu')"
+                (click)="togglePinned($event)">
+                <mat-icon>{{ state() === 'pinned' ? 'keep' : 'keep_off' }}</mat-icon>
+              </button>
+            </mat-form-field>
+          }
+        </div>
+        <mat-nav-list>
+          @for (item of menuItems(); track item.route) {
+            <a
+              mat-list-item
+              [routerLink]="item.route"
+              routerLinkActive
+              #link="routerLinkActive"
+              [activated]="link.isActive"
+              ariaCurrentWhenActive="page">
+              <mat-icon
+                matListItemIcon
+                [matTooltip]="state() === 'collapsed' ? t(item.label) : null">
+                {{ item.icon }}
+              </mat-icon>
+              <span matListItemTitle>{{ t(item.label) }}</span>
+            </a>
+          }
+        </mat-nav-list>
+      </mat-sidenav>
+      <mat-sidenav-content>
+        <router-outlet />
+      </mat-sidenav-content>
+    </mat-sidenav-container>
   `
 })
 export class StudioLayout {

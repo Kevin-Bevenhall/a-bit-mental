@@ -1,0 +1,44 @@
+@use '@angular/material' as mat;
+
+:host {
+  display: block;
+  height: 100%;
+}
+
+mat-drawer-container {
+  height: 100%;
+
+  @include mat.sidenav-overrides(
+    (
+      container-shape: var(--mat-sys-corner-none),
+      container-width: 400px,
+      container-elevation-shadow: none,
+      container-divider-color: transparent,
+      container-background-color: var(--mat-sys-surface),
+      container-text-color: var(--mat-sys-on-surface-variant),
+      content-background-color: var(--mat-sys-background),
+      content-text-color: var(--mat-sys-on-background),
+      scrim-color: transparent
+    )
+  );
+}
+
+mat-drawer {
+  padding: 24px;
+  border-left: 1px solid var(--mat-sys-outline-variant);
+  box-shadow: var(--mat-sys-level5);
+}
+
+mat-drawer-content {
+  padding: 24px;
+  background: var(--mat-sys-background);
+  transition: background-color 400ms cubic-bezier(0.25, 0.8, 0.25, 1);
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+
+  &.opened {
+    background: color-mix(in srgb, var(--mat-sys-neutral-variant20) 40%, var(--mat-sys-background));
+  }
+}
