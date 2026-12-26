@@ -1,10 +1,10 @@
-import { ApplicationConfig, provideBrowserGlobalErrorListeners, isDevMode } from '@angular/core';
-import { provideRouter } from '@angular/router';
-import { routes } from './app.routes';
-import { provideClientHydration } from '@angular/platform-browser';
 import { provideHttpClient } from '@angular/common/http';
-import { TranslocoHttpLoader } from './core/services/transloco-loader';
+import { ApplicationConfig, isDevMode, provideBrowserGlobalErrorListeners } from '@angular/core';
+import { provideRouter } from '@angular/router';
 import { provideTransloco } from '@jsverse/transloco';
+import { provideTranslocoPersistLang } from '@jsverse/transloco-persist-lang';
+import { routes } from './app.routes';
+import { TranslocoHttpLoader } from './core/services/transloco-loader';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -21,6 +21,11 @@ export const appConfig: ApplicationConfig = {
         prodMode: !isDevMode(),
       },
       loader: TranslocoHttpLoader,
+    }),
+    provideTranslocoPersistLang({
+      storage: {
+        useFactory: () => globalThis.localStorage,
+      },
     }),
   ],
 };
