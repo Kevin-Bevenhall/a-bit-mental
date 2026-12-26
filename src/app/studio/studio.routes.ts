@@ -1,3 +1,4 @@
+import { MAT_FORM_FIELD_DEFAULT_OPTIONS } from '@angular/material/form-field';
 import { Routes } from '@angular/router';
 import { StudioLayout } from '@studio/studio-layout';
 
@@ -5,6 +6,12 @@ export const studioRoutes: Routes = [
   {
     path: '',
     component: StudioLayout,
+    providers: [
+      {
+        provide: MAT_FORM_FIELD_DEFAULT_OPTIONS,
+        useValue: { appearance: 'outline', floatLabel: 'always' }
+      }
+    ],
     children: [
       {
         path: '',

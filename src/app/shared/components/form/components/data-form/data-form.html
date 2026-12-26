@@ -45,17 +45,39 @@
   </mat-accordion>
 
   <div class="buttons">
-    @if (mode() === 'create') {
-      <button
-        matButton="filled"
-        type="submit">
-        {{ t('Create') }}
-      </button>
-      <button
-        matButton="text"
-        type="button">
-        {{ t('Cancel') }}
-      </button>
+    @switch (mode()) {
+      @case ('create') {
+        <button
+          matButton="filled"
+          type="submit">
+          {{ t('Create') }}
+        </button>
+        <button
+          matButton="text"
+          (click)="close()"
+          type="button">
+          {{ t('Cancel') }}
+        </button>
+      }
+      @case ('detail') {
+        <button
+          matButton="filled"
+          type="submit">
+          {{ t('Save') }}
+        </button>
+        <button
+          matButton="text"
+          (click)="saveAndClose()"
+          type="button">
+          {{ t('SaveAndClose') }}
+        </button>
+        <button
+          matButton="text"
+          (click)="close()"
+          type="button">
+          {{ t('Cancel') }}
+        </button>
+      }
     }
   </div>
 </form>

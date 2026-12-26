@@ -1,7 +1,8 @@
-import { Component } from '@angular/core';
-import { ProductCreate } from '@shared/api/product.types';
+import { Component, inject } from '@angular/core';
+import { Product } from '@shared/api/product.types';
 import { DataForm } from '@shared/components/form/components/data-form/data-form';
 import { DataFormLayout } from '@shared/components/form/components/data-form/data-form.types';
+import { ProductQueries } from '@studio/products/_data-access/product.queries';
 
 @Component({
   imports: [DataForm],
@@ -9,17 +10,20 @@ import { DataFormLayout } from '@shared/components/form/components/data-form/dat
   template: `
     <app-data-form
       mode="create"
+      [queries]="productQueries"
       [formLayout]="formLayout"
       [baseData]="baseData">
     </app-data-form>
   `
 })
 export class ProductCreatePage {
-  baseData: Partial<ProductCreate> = {
+  protected productQueries = inject(ProductQueries);
+
+  baseData: Partial<Product> = {
     price: 500
   };
 
-  formLayout: DataFormLayout<ProductCreate> = [
+  formLayout: DataFormLayout<Product> = [
     {
       title: 'Information',
       fields: [
