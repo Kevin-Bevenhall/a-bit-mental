@@ -1,15 +1,20 @@
-export type DataFieldType = 'text' | 'textarea' | 'number';
 export type DataFieldValue = string | number | null;
 
+// prettier-ignore
 export type DataField<T> = {
   key: keyof T & string;
   label: string;
-  type: DataFieldType;
-  required?: boolean | ((value: (key: keyof T & string) => DataFieldValue) => boolean);
-};
+  required?: boolean | ((model: T) => boolean);
+  readonly?: boolean | ((model: T) => boolean);
+  disabled?: boolean | ((model: T) => boolean);
+} & (
+  | { kind: 'text' }
+  | { kind: 'textarea', maxLength?: number }
+  | { kind: 'number', prefix?: string; suffix?: string; }
+);
 
 export type DataSection<T> = {
-  title?: string;
+  title: string;
   fields: DataField<T>[];
 };
 

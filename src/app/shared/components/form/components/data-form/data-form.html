@@ -1,1 +1,46 @@
-<p>data-form works!</p>
+<form
+  [formRoot]="form"
+  *transloco="let t">
+  <mat-accordion multi>
+    @for (section of formLayout(); track section.title; let firstSection = $first) {
+      <mat-expansion-panel expanded>
+        <mat-expansion-panel-header>
+          <mat-panel-title>
+            {{ t(section.title) }}
+          </mat-panel-title>
+        </mat-expansion-panel-header>
+
+        @for (item of section.fields; track item.key; let firstField = $first) {
+          @let field = $any(form)[item.key];
+          @let focusInitial = firstSection && firstField;
+
+          @switch (item.kind) {
+            @case ('text') {
+              <app-text-field
+                [field]="field"
+                [label]="item.label"
+                [focusInitial]="focusInitial">
+              </app-text-field>
+            }
+            @case ('textarea') {
+              <app-textarea-field
+                [field]="field"
+                [label]="item.label"
+                [focusInitial]="focusInitial">
+              </app-textarea-field>
+            }
+            @case ('number') {
+              <app-number-field
+                [field]="field"
+                [label]="item.label"
+                [prefix]="item.prefix"
+                [suffix]="item.suffix"
+                [focusInitial]="focusInitial">
+              </app-number-field>
+            }
+          }
+        }
+      </mat-expansion-panel>
+    }
+  </mat-accordion>
+</form>
