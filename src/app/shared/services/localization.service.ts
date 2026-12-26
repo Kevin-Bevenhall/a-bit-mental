@@ -14,7 +14,7 @@ export const TRANSLATIONS = {
   SaveAndClose: { en: 'Save and close', sv: 'Spara och stäng' },
   Search: { sv: 'Sök' },
   Products: { sv: 'Produkter' },
-  Orders: { sv: 'Beställningar' },
+  Orders: { sv: 'Ordrar' },
   PinMenu: { en: 'Pin menu', sv: 'Fäst meny' },
   UnpinMenu: { en: 'Unpin menu', sv: 'Lossa meny' },
   UnsavedChanges: { en: 'Unsaved changes', sv: 'Osparade ändringar' },
