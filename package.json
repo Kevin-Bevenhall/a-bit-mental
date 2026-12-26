@@ -26,6 +26,8 @@
     "@jsverse/transloco": "^9.0.0-alpha.7",
     "@jsverse/transloco-persist-lang": "^9.0.0-alpha.7",
     "@supabase/supabase-js": "^2.121.0",
+    "@tanstack/angular-query": "^5.108.10",
+    "@tanstack/angular-query-devtools": "^5.108.10",
     "express": "^5.1.0",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"
