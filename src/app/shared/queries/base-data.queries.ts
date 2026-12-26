@@ -43,7 +43,7 @@ export abstract class BaseDataQueries<
       mutationFn: ({ id, payload }: { id: number; payload: TUpdate }) => this.dataService.update(id, payload),
       onSuccess: (updated, { id }) => {
         this.queryClient.setQueryData(this.detail(id).queryKey, updated);
-        this.queryClient.invalidateQueries({ queryKey: this.list().queryKey });
+        return this.queryClient.invalidateQueries({ queryKey: this.list().queryKey });
       }
     });
   };
@@ -53,7 +53,7 @@ export abstract class BaseDataQueries<
       mutationFn: (id: number) => this.dataService.delete(id),
       onSuccess: (_, id) => {
         this.queryClient.removeQueries({ queryKey: this.detail(id).queryKey });
-        this.queryClient.invalidateQueries({ queryKey: this.list().queryKey });
+        return this.queryClient.invalidateQueries({ queryKey: this.list().queryKey });
       }
     });
   };
