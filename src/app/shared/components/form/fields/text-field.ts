@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { FormField } from '@angular/forms/signals';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
-import { BaseField } from '@shared/form/fields/base-field';
+import { BaseField } from '@shared/components/form/fields/base-field';
 
 @Component({
   imports: [FormField, MatFormFieldModule, MatInputModule],
@@ -15,15 +15,12 @@ import { BaseField } from '@shared/form/fields/base-field';
   template: `
     <mat-form-field>
       <mat-label>{{ label() }}</mat-label>
-      <textarea
+      <input
+        type="text"
         matInput
-        cdkTextareaAutosize
-        cdkAutosizeMinRows="1"
-        cdkAutosizeMaxRows="10"
-        [formField]="field()"
-        [attr.cdkFocusInitial]="focusInitial() ? '' : null">
-      </textarea>
+        [attr.cdkFocusInitial]="focusInitial() ? '' : null"
+        [formField]="field()" />
     </mat-form-field>
   `
 })
-export class TextareaField extends BaseField<string> {}
+export class TextField extends BaseField<string> {}

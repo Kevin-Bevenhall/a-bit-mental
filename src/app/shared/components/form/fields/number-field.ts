@@ -2,7 +2,7 @@ import { Component, input } from '@angular/core';
 import { FormField } from '@angular/forms/signals';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
-import { BaseField } from '@shared/form/fields/base-field';
+import { BaseField } from '@shared/components/form/fields/base-field';
 
 @Component({
   imports: [FormField, MatFormFieldModule, MatInputModule],
