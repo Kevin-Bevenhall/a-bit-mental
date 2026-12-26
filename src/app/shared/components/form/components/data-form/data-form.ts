@@ -49,58 +49,56 @@ export class DataForm<T extends { id: number }, TCreate extends object, TUpdate 
   protected form = form(this.model, (schemaPath) => this.applySchema(schemaPath), {
     submission: {
       action: async () => {
-        await this.save();
+        switch (this.mode()) {
+          case 'create':
+            return this.createItem();
+          case 'detail':
+            return this.updateItem();
+        }
       }
     }
   });
+
+  async createItem(): Promise<void> {
+    const payload = Object.fromEntries(
+      Object.entries(this.model()).filter(([, value]) => value !== '' && value !== null)
+    ) as TCreate;
+
+    const { data, error } = await tryCatch(this.create.mutateAsync(payload));
+    if (error) return;
+
+    this.form().reset();
+    this.router.navigate(['../', data.id], { relativeTo: this.route });
+  }
+
+  async updateItem({ close = false } = {}): Promise<void> {
+    const { id } = this.baseData();
+    if (id === undefined) return;
+
+    const payload = Object.fromEntries(
+      Object.entries(this.model())
+        .filter(([key]) => this.form[key]?.().dirty())
+        .map(([key, value]) => [key, value === '' ? null : value])
+    ) as TUpdate;
+
+    const { error } = await tryCatch(this.update.mutateAsync({ id, payload }));
+    if (error) return;
+
+    this.form().reset();
+    if (close) this.close();
+  }
+
+  saveAndClose() {
+    return submit(this.form, {
+      action: () => this.updateItem({ close: true })
+    });
+  }
 
   hasUnsavedChanges = () => this.form().dirty();
 
   constructor() {
     this.unsavedChangesService.register(this.hasUnsavedChanges);
     this.destroyRef.onDestroy(() => this.unsavedChangesService.unregister(this.hasUnsavedChanges));
-  }
-
-  private async save(): Promise<boolean> {
-    switch (this.mode()) {
-      case 'create': {
-        const changes = Object.entries(this.model()).filter(([key, value]) => value !== '' && value !== null);
-        const payload = Object.fromEntries(changes) as TCreate;
-
-        const { data, error } = await tryCatch(this.create.mutateAsync(payload));
-        if (error) return false;
-
-        this.form().reset();
-        this.router.navigate(['../', data.id], { relativeTo: this.route });
-        return true;
-      }
-      case 'detail': {
-        const { id } = this.baseData();
-        if (id === undefined) return false;
-
-        const changes = Object.entries(this.model())
-          .filter(([key]) => this.form[key]?.().dirty())
-          .map(([key, value]) => [key, value === '' ? null : value]);
-        const payload = Object.fromEntries(changes) as TUpdate;
-
-        const { error } = await tryCatch(this.update.mutateAsync({ id, payload }));
-        if (error) return false;
-
-        this.form().reset();
-        return true;
-      }
-    }
-  }
-
-  async saveAndClose() {
-    await submit(this.form, {
-      action: async () => {
-        const saved = await this.save();
-        if (saved) {
-          this.close();
-        }
-      }
-    });
   }
 
   close() {
