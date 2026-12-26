@@ -1,4 +1,4 @@
-import { Component, computed, inject, input, linkedSignal } from '@angular/core';
+import { Component, computed, DestroyRef, inject, input, linkedSignal } from '@angular/core';
 import {
   applyEach,
   disabled,
@@ -17,6 +17,7 @@ import { DataFieldValue, DataFormLayout } from '@shared/components/form/componen
 import { TextField } from '@shared/components/form/fields/text-field';
 import { TextareaField } from '@shared/components/form/fields/textarea-field';
 import { BaseDataQueries } from '@shared/queries/base-data.queries';
+import { UnsavedChangesService } from '@shared/services/unsaved-changes.service';
 import { tryCatch } from '@shared/utils/try-catch';
 import { injectMutation } from '@tanstack/angular-query';
 import { NumberField } from '../../fields/number-field';
@@ -30,6 +31,8 @@ import { NumberField } from '../../fields/number-field';
 export class DataForm<T extends { id: number }, TCreate extends object, TUpdate extends object> {
   private route = inject(ActivatedRoute);
   private router = inject(Router);
+  private unsavedChangesService = inject(UnsavedChangesService);
+  private destroyRef = inject(DestroyRef);
 
   formLayout = input.required<DataFormLayout<T>>();
   baseData = input<Partial<T>>({});
@@ -45,28 +48,35 @@ export class DataForm<T extends { id: number }, TCreate extends object, TUpdate 
 
   protected form = form(this.model, (schemaPath) => this.applySchema(schemaPath), {
     submission: {
-      action: async () => this.save()
+      action: async () => {
+        await this.save();
+      }
     }
   });
 
-  private async save(): Promise<void> {
+  hasUnsavedChanges = () => this.form().dirty();
+
+  constructor() {
+    this.unsavedChangesService.register(this.hasUnsavedChanges);
+    this.destroyRef.onDestroy(() => this.unsavedChangesService.unregister(this.hasUnsavedChanges));
+  }
+
+  private async save(): Promise<boolean> {
     switch (this.mode()) {
-      case 'create':
-        {
-          const changes = Object.entries(this.model()).filter(([key, value]) => value !== '' && value !== null);
-          const payload = Object.fromEntries(changes) as TCreate;
+      case 'create': {
+        const changes = Object.entries(this.model()).filter(([key, value]) => value !== '' && value !== null);
+        const payload = Object.fromEntries(changes) as TCreate;
 
-          const { data, error } = await tryCatch(this.create.mutateAsync(payload));
-          if (error) return;
+        const { data, error } = await tryCatch(this.create.mutateAsync(payload));
+        if (error) return false;
 
-          this.router.navigate(['../', data.id], { relativeTo: this.route });
-        }
-        break;
+        this.form().reset();
+        this.router.navigate(['../', data.id], { relativeTo: this.route });
+        return true;
+      }
       case 'detail': {
-        if (!this.form().dirty()) return;
-
         const { id } = this.baseData();
-        if (id === undefined) return;
+        if (id === undefined) return false;
 
         const changes = Object.entries(this.model())
           .filter(([key]) => this.form[key]?.().dirty())
@@ -74,16 +84,23 @@ export class DataForm<T extends { id: number }, TCreate extends object, TUpdate 
         const payload = Object.fromEntries(changes) as TUpdate;
 
         const { error } = await tryCatch(this.update.mutateAsync({ id, payload }));
-        if (error) return;
+        if (error) return false;
 
         this.form().reset();
+        return true;
       }
     }
   }
 
   async saveAndClose() {
-    await submit(this.form);
-    this.close();
+    await submit(this.form, {
+      action: async () => {
+        const saved = await this.save();
+        if (saved) {
+          this.close();
+        }
+      }
+    });
   }
 
   close() {
@@ -106,7 +123,6 @@ export class DataForm<T extends { id: number }, TCreate extends object, TUpdate 
   private applySchema(schemaPath: SchemaPathTree<Record<string, DataFieldValue>>) {
     applyEach(schemaPath, (field) => {
       required(field, {
-        message: 'Required',
         when: ({ key }) => {
           const field = this.fields().find((field) => field.key === key());
           const required = field?.required;

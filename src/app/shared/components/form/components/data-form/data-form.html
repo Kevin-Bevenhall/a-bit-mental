@@ -9,37 +9,38 @@
             {{ t(section.title) }}
           </mat-panel-title>
         </mat-expansion-panel-header>
+        <div class="fields">
+          @for (item of section.fields; track item.key; let firstField = $first) {
+            @let field = $any(form)[item.key];
+            @let focusInitial = firstSection && firstField;
 
-        @for (item of section.fields; track item.key; let firstField = $first) {
-          @let field = $any(form)[item.key];
-          @let focusInitial = firstSection && firstField;
-
-          @switch (item.kind) {
-            @case ('text') {
-              <app-text-field
-                [field]="field"
-                [label]="item.label"
-                [focusInitial]="focusInitial">
-              </app-text-field>
-            }
-            @case ('textarea') {
-              <app-textarea-field
-                [field]="field"
-                [label]="item.label"
-                [focusInitial]="focusInitial">
-              </app-textarea-field>
-            }
-            @case ('number') {
-              <app-number-field
-                [field]="field"
-                [label]="item.label"
-                [prefix]="item.prefix"
-                [suffix]="item.suffix"
-                [focusInitial]="focusInitial">
-              </app-number-field>
+            @switch (item.kind) {
+              @case ('text') {
+                <app-text-field
+                  [field]="field"
+                  [label]="item.label"
+                  [focusInitial]="focusInitial">
+                </app-text-field>
+              }
+              @case ('textarea') {
+                <app-textarea-field
+                  [field]="field"
+                  [label]="item.label"
+                  [focusInitial]="focusInitial">
+                </app-textarea-field>
+              }
+              @case ('number') {
+                <app-number-field
+                  [field]="field"
+                  [label]="item.label"
+                  [prefix]="item.prefix"
+                  [suffix]="item.suffix"
+                  [focusInitial]="focusInitial">
+                </app-number-field>
+              }
             }
           }
-        }
+        </div>
       </mat-expansion-panel>
     }
   </mat-accordion>
@@ -49,6 +50,7 @@
       @case ('create') {
         <button
           matButton="filled"
+          [disabled]="!form().dirty()"
           type="submit">
           {{ t('Create') }}
         </button>
@@ -62,11 +64,13 @@
       @case ('detail') {
         <button
           matButton="filled"
+          [disabled]="!form().dirty()"
           type="submit">
           {{ t('Save') }}
         </button>
         <button
           matButton="text"
+          [disabled]="!form().dirty()"
           (click)="saveAndClose()"
           type="button">
           {{ t('SaveAndClose') }}
@@ -75,7 +79,7 @@
           matButton="text"
           (click)="close()"
           type="button">
-          {{ t('Cancel') }}
+          {{ t('Close') }}
         </button>
       }
     }
