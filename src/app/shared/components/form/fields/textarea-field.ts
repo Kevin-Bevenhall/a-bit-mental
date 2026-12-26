@@ -6,7 +6,7 @@ import { BaseField } from '@shared/components/form/fields/base-field';
 
 @Component({
   imports: [FormField, MatFormFieldModule, MatInputModule],
-  selector: 'app-text-field',
+  selector: 'app-textarea-field',
   styles: `
     mat-form-field {
       width: 100%;
