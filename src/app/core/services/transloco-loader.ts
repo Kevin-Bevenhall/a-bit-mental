@@ -1,12 +1,17 @@
-import { inject, Injectable } from '@angular/core';
-import { Translation, TranslocoLoader } from '@jsverse/transloco';
-import { HttpClient } from '@angular/common/http';
+import { Service } from '@angular/core';
+import { TranslocoLoader } from '@jsverse/transloco';
+import { Language, TRANSLATIONS, TranslationText } from '@shared/services/localization.service';
 
-@Injectable({ providedIn: 'root' })
+@Service()
 export class TranslocoHttpLoader implements TranslocoLoader {
-  private http = inject(HttpClient);
-
-  getTranslation(lang: string) {
-    return this.http.get<Translation>(`/i18n/${lang}.json`);
+  getTranslation(language: Language) {
+    return Promise.resolve(
+      Object.fromEntries(
+        Object.entries<TranslationText>(TRANSLATIONS).map(([key, text]) => [
+          key,
+          text[language] ?? key,
+        ]),
+      ),
+    );
   }
 }

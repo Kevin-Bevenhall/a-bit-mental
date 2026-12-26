@@ -1,9 +1,16 @@
 {
+  "angular.inlayHints.variableTypes.ifAliasTypes": true,
+  "angular.inlayHints.variableTypes.forLoopVariableTypes": true,
   "editor.formatOnSave": true,
   "editor.defaultFormatter": "esbenp.prettier-vscode",
   "[jsonc]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
   "js/ts.preferences.includePackageJsonAutoImports": "on",
-  "js/ts.preferences.importModuleSpecifier": "non-relative"
+  "js/ts.preferences.importModuleSpecifier": "non-relative",
+  "[typescript]": {
+    "editor.quickSuggestions": {
+      "strings": "on"
+    }
+  }
 }
