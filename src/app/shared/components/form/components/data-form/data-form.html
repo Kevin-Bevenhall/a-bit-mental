@@ -43,4 +43,19 @@
       </mat-expansion-panel>
     }
   </mat-accordion>
+
+  <div class="buttons">
+    @if (mode() === 'create') {
+      <button
+        matButton="filled"
+        type="submit">
+        {{ t('Create') }}
+      </button>
+      <button
+        matButton="text"
+        type="button">
+        {{ t('Cancel') }}
+      </button>
+    }
+  </div>
 </form>

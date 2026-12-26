@@ -1,6 +1,8 @@
-import { Component, computed, input, linkedSignal } from '@angular/core';
+import { Component, computed, inject, input, linkedSignal } from '@angular/core';
 import { applyEach, disabled, form, FormRoot, readonly, required, SchemaPathTree } from '@angular/forms/signals';
+import { MatAnchor } from '@angular/material/button';
 import { MatExpansionModule } from '@angular/material/expansion';
+import { ActivatedRoute, Router } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { DataFieldValue, DataFormLayout } from '@shared/components/form/components/data-form/data-form.types';
 import { TextField } from '@shared/components/form/fields/text-field';
@@ -8,14 +10,18 @@ import { TextareaField } from '@shared/components/form/fields/textarea-field';
 import { NumberField } from '../../fields/number-field';
 
 @Component({
-  imports: [FormRoot, TranslocoDirective, MatExpansionModule, TextField, TextareaField, NumberField],
+  imports: [FormRoot, TranslocoDirective, MatExpansionModule, TextField, TextareaField, NumberField, MatAnchor],
   selector: 'app-data-form',
   styleUrl: './data-form.scss',
   templateUrl: './data-form.html'
 })
 export class DataForm<T> {
+  private route = inject(ActivatedRoute);
+  private router = inject(Router);
+
   formLayout = input.required<DataFormLayout<T>>();
   baseData = input<Partial<T>>({});
+  mode = input.required<'create' | 'detail'>();
 
   fields = computed(() => this.formLayout().flatMap((section) => section.fields));
 
@@ -28,6 +34,8 @@ export class DataForm<T> {
       }
     }
   });
+
+  cancel() {}
 
   private initializeModel() {
     const defaultValues = Object.fromEntries(

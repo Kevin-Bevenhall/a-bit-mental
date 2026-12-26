@@ -6,11 +6,14 @@ export type Language = 'en' | 'sv';
 export class LocalizationService {}
 
 export const TRANSLATIONS = {
+  Cancel: { sv: 'Avbryt' },
+  Create: { sv: 'Skapa' },
+  Information: { sv: 'Information' },
   Search: { sv: 'Sök' },
   Products: { sv: 'Produkter' },
   Orders: { sv: 'Beställningar' },
   PinMenu: { en: 'Pin menu', sv: 'Fäst meny' },
-  UnpinMenu: { en: 'Unpin menu', sv: 'Lossa meny' },
+  UnpinMenu: { en: 'Unpin menu', sv: 'Lossa meny' }
 } satisfies Record<string, TranslationText>;
 
 export type TranslationText = { sv: string; en?: string };

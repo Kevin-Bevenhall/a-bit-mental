@@ -8,6 +8,7 @@ import { DataFormLayout } from '@shared/components/form/components/data-form/dat
   selector: 'app-product-create-page',
   template: `
     <app-data-form
+      mode="create"
       [formLayout]="formLayout"
       [baseData]="baseData">
     </app-data-form>
