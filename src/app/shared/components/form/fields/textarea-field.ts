@@ -19,12 +19,12 @@ import { BaseField } from '@shared/components/form/fields/base-field';
         matInput
         cdkTextareaAutosize
         cdkAutosizeMinRows="1"
-        cdkAutosizeMaxRows="10"
+        cdkAutosizeMaxRows="20"
         [formField]="field()"
         [attr.cdkFocusInitial]="focusInitial() ? '' : null">
       </textarea>
       @if (maxLength()) {
-        <mat-hint align="end"> {{ field()().value?.length ?? 0 }} / {{ maxLength() }} </mat-hint>
+        <mat-hint align="end"> {{ field()().value()?.length ?? 0 }} / {{ maxLength() }} </mat-hint>
       }
     </mat-form-field>
   `

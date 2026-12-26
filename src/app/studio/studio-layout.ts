@@ -9,8 +9,9 @@ import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
+import { TRANSLATIONS } from '@shared/services/localization.service';
 
-type MenuItem = { label: string; route: string; icon: string };
+type MenuItem = { label: keyof typeof TRANSLATIONS; route: string; icon: string };
 type SidenavState = 'expanded' | 'collapsed' | 'pinned';
 
 @Component({
@@ -95,6 +96,10 @@ type SidenavState = 'expanded' | 'collapsed' | 'pinned';
           icon-color: var(--mat-sys-on-primary-container)
         )
       );
+    }
+
+    mat-nav-list {
+      padding-top: 0px;
     }
 
     mat-sidenav-content {
@@ -275,7 +280,10 @@ export class StudioLayout {
 
   menuItems = computed(() => {
     const searchTerm = this.searchTerm().toLowerCase();
-    return this._menuItems.filter((item) => item.label.toLowerCase().includes(searchTerm));
+    return this._menuItems.filter((item) => {
+      const labels = [item.label, ...Object.values(TRANSLATIONS[item.label])];
+      return labels.some((label) => label.toLowerCase().includes(searchTerm));
+    });
   });
 
   constructor() {

@@ -4,8 +4,12 @@ import {
   disabled,
   form,
   FormRoot,
+  maxLength,
+  PathKind,
   readonly,
   required,
+  SchemaPath,
+  SchemaPathRules,
   SchemaPathTree,
   submit
 } from '@angular/forms/signals';
@@ -157,6 +161,11 @@ export class DataForm<T extends { id: number }, TCreate extends object, TUpdate 
 
           return !!disabled;
         }
+      });
+
+      maxLength(field as SchemaPath<string, SchemaPathRules.Supported, PathKind.Item>, ({ key }) => {
+        const field = this.fields().find((field) => field.key === key());
+        return field?.kind === 'textarea' ? field.maxLength : undefined;
       });
     });
   }
