@@ -1,0 +1,40 @@
+<table *transloco="let t">
+  <thead>
+    @for (headerGroup of table.getHeaderGroups(); track headerGroup.id) {
+      <tr>
+        @for (header of headerGroup.headers; track header.id) {
+          @let sorted = header.column.getIsSorted();
+          <th
+            scope="col"
+            [style.--column-width.px]="header.getSize()"
+            [attr.aria-sort]="sorted ? (sorted === 'asc' ? 'ascending' : 'descending') : null">
+            <button
+              type="button"
+              [disabled]="!header.column.getCanSort()"
+              (click)="header.column.getToggleSortingHandler()?.($event)">
+              <ng-container *flexRenderHeader="header; let headerCell">
+                {{ headerCell }}
+              </ng-container>
+              @if (sorted) {
+                <mat-icon class="sort-icon">{{ sorted === 'asc' ? 'arrow_upward' : 'arrow_downward' }}</mat-icon>
+              }
+            </button>
+          </th>
+        }
+      </tr>
+    }
+  </thead>
+  <tbody>
+    @for (row of table.getRowModel().rows; track row.id) {
+      <tr>
+        @for (cell of row.getAllCells(); track cell.id) {
+          <td>
+            <ng-container *flexRenderCell="cell; let renderCell">
+              {{ renderCell }}
+            </ng-container>
+          </td>
+        }
+      </tr>
+    }
+  </tbody>
+</table>

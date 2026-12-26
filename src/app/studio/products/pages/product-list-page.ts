@@ -1,29 +1,45 @@
 import { Component, inject } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
-import { ActivatedRoute, Router } from '@angular/router';
+import { Product } from '@shared/api/product.types';
+import { DataGrid } from '@shared/components/data-grid/data-grid';
+import { DataGridColumn } from '@shared/components/data-grid/data-grid.types';
 import { ProductQueries } from '@studio/products/_data-access/product.queries';
-import { injectQuery } from '@tanstack/angular-query';
 
 @Component({
-  imports: [MatButtonModule],
+  imports: [MatButtonModule, DataGrid],
   selector: 'app-product-list-page',
+  styles: `
+    :host {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+  `,
   template: `
-    <button
-      matButton="filled"
-      (click)="routex()">
-      Create product
-    </button>
+    <app-data-grid
+      [queries]="productQueries"
+      [columns]="columns">
+    </app-data-grid>
   `
 })
 export class ProductListPage {
-  private router = inject(Router);
-  private route = inject(ActivatedRoute);
+  protected productQueries = inject(ProductQueries);
 
-  private productQueries = inject(ProductQueries);
-
-  list = injectQuery(() => this.productQueries.list());
-
-  routex() {
-    this.router.navigate(['create'], { relativeTo: this.route.parent });
-  }
+  columns: DataGridColumn<Product>[] = [
+    {
+      accessorKey: 'name_sv',
+      header: 'NameSv',
+      size: 300
+    },
+    {
+      accessorKey: 'price',
+      header: 'Price',
+      size: 200
+    },
+    {
+      accessorKey: 'status',
+      header: 'Status',
+      size: 150
+    }
+  ];
 }

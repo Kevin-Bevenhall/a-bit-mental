@@ -1,6 +1,6 @@
 {
-  "angular.inlayHints.variableTypes.ifAliasTypes": true,
-  "angular.inlayHints.variableTypes.forLoopVariableTypes": true,
+  /*   "angular.inlayHints.variableTypes.ifAliasTypes": true,
+  "angular.inlayHints.variableTypes.forLoopVariableTypes": true, */
   "editor.formatOnSave": true,
   "editor.defaultFormatter": "esbenp.prettier-vscode",
   "[jsonc]": {

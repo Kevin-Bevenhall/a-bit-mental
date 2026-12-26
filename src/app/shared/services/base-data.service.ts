@@ -2,6 +2,7 @@ import { inject } from '@angular/core';
 import { SupabaseService } from '@core/services/supabase.service';
 import { Database } from '@shared/api/_database.types';
 import { SupabaseClient } from '@supabase/supabase-js';
+import { SortingState } from '@tanstack/angular-table';
 
 type TableName = keyof Database['public']['Tables'];
 
@@ -16,8 +17,15 @@ export abstract class BaseDataService<
 
   protected abstract tableName: TableName;
 
-  async getAll(): Promise<T[]> {
-    const { data, error } = await this.db.from(this.tableName).select('*').order('id', { ascending: false });
+  async getAll(sorting: SortingState = []): Promise<T[]> {
+    let query = this.db.from(this.tableName).select('*');
+
+    for (const { id, desc } of sorting) {
+      query = query.order(id, { ascending: !desc, nullsFirst: false });
+    }
+
+    const { data, error } = await query.order('id', { ascending: false });
+
     if (error) throw error;
 
     return data;
