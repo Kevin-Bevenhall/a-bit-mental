@@ -5,7 +5,7 @@ import { DataGrid } from '@shared/components/data-grid/data-grid';
 import { DataGridColumn } from '@shared/components/data-grid/data-grid.types';
 import { ListPageLayout } from '@shared/layouts/list-page-layout/list-page-layout';
 import { formatPrice } from '@shared/utils/format';
-import { toOptions } from '@shared/utils/options';
+import { toSortedOptions } from '@shared/utils/options';
 import { ProductQueries } from '@studio/products/_data-access/product.queries';
 
 @Component({
@@ -38,12 +38,12 @@ export class ProductListPage {
     {
       accessorKey: 'status',
       header: 'Status',
-      options: toOptions(PRODUCT_STATUSES)
+      options: toSortedOptions(PRODUCT_STATUSES)
     },
     {
       accessorKey: 'category',
       header: 'Category',
-      options: toOptions(PRODUCT_CATEGORIES)
+      options: toSortedOptions(PRODUCT_CATEGORIES)
     },
     {
       accessorKey: 'price',

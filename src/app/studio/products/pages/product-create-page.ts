@@ -1,8 +1,9 @@
 import { Component, inject } from '@angular/core';
-import { Product } from '@shared/api/product.types';
+import { Product, PRODUCT_CATEGORIES, PRODUCT_STATUSES } from '@shared/api/product.types';
 import { DataForm } from '@shared/components/data-form/data-form';
 import { DataFormLayout } from '@shared/components/data-form/data-form.types';
 import { CreatePageLayout } from '@shared/layouts/create-page-layout/create-page-layout';
+import { toOptions, toSortedOptions } from '@shared/utils/options';
 import { ProductQueries } from '@studio/products/_data-access/product.queries';
 
 @Component({
@@ -23,7 +24,7 @@ export class ProductCreatePage {
   protected productQueries = inject(ProductQueries);
 
   baseData: Partial<Product> = {
-    price: 500
+    status: 'draft'
   };
 
   formLayout: DataFormLayout<Product> = [
@@ -47,6 +48,19 @@ export class ProductCreatePage {
           kind: 'number',
           suffix: 'SEK',
           required: true
+        },
+        {
+          key: 'status',
+          label: 'Status',
+          kind: 'select',
+          disabled: true,
+          options: toOptions(PRODUCT_STATUSES)
+        },
+        {
+          key: 'category',
+          label: 'Category',
+          kind: 'select',
+          options: toSortedOptions(PRODUCT_CATEGORIES)
         }
       ]
     },

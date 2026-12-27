@@ -39,6 +39,14 @@
                   [focusInitial]="focusInitial">
                 </app-number-field>
               }
+              @case ('select') {
+                <app-select-field
+                  [field]="field"
+                  [label]="t(item.label)"
+                  [options]="item.options"
+                  [focusInitial]="focusInitial">
+                </app-select-field>
+              }
             }
           }
         </div>

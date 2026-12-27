@@ -131,6 +131,13 @@ body {
       active-indicator-shape: var(--mat-sys-corner-none)
     )
   );
+
+  @include mat.select-overrides(
+    (
+      disabled-trigger-text-color: var(--mat-sys-on-surface),
+      disabled-arrow-color: transparent
+    )
+  );
 }
 
 ::-webkit-scrollbar {

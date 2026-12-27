@@ -17,17 +17,27 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatExpansionModule } from '@angular/material/expansion';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
+import { DataFieldValue, DataFormLayout } from '@shared/components/data-form/data-form.types';
 import { NumberField } from '@shared/components/data-form/fields/number-field';
 import { TextField } from '@shared/components/data-form/fields/text-field';
 import { TextareaField } from '@shared/components/data-form/fields/textarea-field';
-import { DataFieldValue, DataFormLayout } from '@shared/components/data-form/data-form.types';
 import { BaseDataQueries } from '@shared/queries/base-data.queries';
 import { UnsavedChangesService } from '@shared/services/unsaved-changes.service';
 import { tryCatch } from '@shared/utils/try-catch';
 import { injectMutation } from '@tanstack/angular-query';
+import { SelectField } from './fields/select-field';
 
 @Component({
-  imports: [FormRoot, TranslocoDirective, MatExpansionModule, TextField, TextareaField, NumberField, MatButtonModule],
+  imports: [
+    FormRoot,
+    TranslocoDirective,
+    MatExpansionModule,
+    TextField,
+    TextareaField,
+    NumberField,
+    MatButtonModule,
+    SelectField
+  ],
   selector: 'app-data-form',
   styleUrl: './data-form.scss',
   templateUrl: './data-form.html'

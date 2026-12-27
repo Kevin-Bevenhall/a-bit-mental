@@ -1,3 +1,5 @@
+import { SelectOption } from '@shared/utils/options';
+
 export type DataFieldValue = string | number | null;
 
 // prettier-ignore
@@ -11,6 +13,7 @@ export type DataField<T> = {
   | { kind: 'text' }
   | { kind: 'textarea', maxLength?: number }
   | { kind: 'number', prefix?: string; suffix?: string; }
+  | { kind: 'select', options: SelectOption[] }
 );
 
 export type DataSection<T> = {
