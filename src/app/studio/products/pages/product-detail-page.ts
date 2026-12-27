@@ -1,8 +1,9 @@
 import { Component, computed, inject, input } from '@angular/core';
-import { Product } from '@shared/api/product.types';
+import { Product, PRODUCT_CATEGORIES, PRODUCT_STATUSES } from '@shared/api/product.types';
 import { DataForm } from '@shared/components/data-form/data-form';
 import { DataFormLayout } from '@shared/components/data-form/data-form.types';
 import { DetailPageLayout } from '@shared/layouts/detail-page-layout/detail-page-layout';
+import { toSortedOptions } from '@shared/utils/options';
 import { ProductQueries } from '@studio/products/_data-access/product.queries';
 
 @Component({
@@ -33,7 +34,8 @@ export class ProductDetailPage {
         {
           key: 'nameSv',
           label: 'NameSv',
-          kind: 'text'
+          kind: 'text',
+          required: true
         },
         {
           key: 'nameEn',
@@ -47,6 +49,19 @@ export class ProductDetailPage {
           kind: 'number',
           suffix: 'SEK',
           required: true
+        },
+        {
+          key: 'status',
+          label: 'Status',
+          kind: 'select',
+          required: true,
+          options: toSortedOptions(PRODUCT_STATUSES)
+        },
+        {
+          key: 'category',
+          label: 'Category',
+          kind: 'select',
+          options: toSortedOptions(PRODUCT_CATEGORIES)
         }
       ]
     }

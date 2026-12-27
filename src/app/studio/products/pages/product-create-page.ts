@@ -34,7 +34,8 @@ export class ProductCreatePage {
         {
           key: 'nameSv',
           label: 'NameSv',
-          kind: 'text'
+          kind: 'text',
+          required: true
         },
         {
           key: 'nameEn',
@@ -53,8 +54,8 @@ export class ProductCreatePage {
           key: 'status',
           label: 'Status',
           kind: 'select',
-          disabled: true,
-          options: toOptions(PRODUCT_STATUSES)
+          options: toOptions(PRODUCT_STATUSES),
+          disabled: true
         },
         {
           key: 'category',

@@ -1,11 +1,24 @@
 import { inject } from '@angular/core';
 import { TranslocoService } from '@jsverse/transloco';
+import { ProductCategory, ProductStatus } from '@shared/api/product.types';
 import { camelCase, upperFirst } from 'lodash-es';
 
-export type SelectOption = { value: string; label: string };
+type OptionIcon = { icon: string; color: string; filled?: boolean };
+export type SelectOption = { value: string; label: string } & Partial<OptionIcon>;
+
+const OPTION_ICONS: Record<string, OptionIcon> = {
+  draft: { icon: 'square', color: 'oklch(0.55 0.04 257)', filled: true }, // slate-500
+  published: { icon: 'square', color: 'oklch(0.72 0.19 150)', filled: true }, // green-500
+  sold: { icon: 'square', color: 'oklch(0.63 0.23 304)', filled: true }, // purple-500
+  discontinued: { icon: 'square', color: 'oklch(0.64 0.21 25)', filled: true }, // red-500
+
+  bag: { icon: 'shopping_bag', color: '#a855f7' },
+  accessory: { icon: 'diamond', color: '#0d9488' },
+  decor: { icon: 'chair', color: '#d9730d' }
+} satisfies Record<ProductStatus | ProductCategory, OptionIcon>;
 
 export function toOptions(values: readonly string[]): SelectOption[] {
-  return values.map((value) => ({ value, label: upperFirst(camelCase(value)) }));
+  return values.map((value) => ({ value, label: upperFirst(camelCase(value)), ...OPTION_ICONS[value] }));
 }
 
 export function toSortedOptions(values: readonly string[]) {

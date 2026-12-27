@@ -132,6 +132,14 @@
               <td>
                 <ng-container *flexRenderCell="cell; let renderCell">
                   @let option = getOption(cell.column.id, renderCell);
+                  @if (option?.icon) {
+                    <mat-icon
+                      class="option-icon"
+                      [class.filled]="option?.filled"
+                      [style.color]="option?.color">
+                      {{ option?.icon }}
+                    </mat-icon>
+                  }
                   {{ option ? t(option.label) : renderCell }}
                 </ng-container>
               </td>

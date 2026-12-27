@@ -77,7 +77,8 @@ export const TRANSLATIONS = {
     sv: 'Är du säker på att du vill ta bort de valda objekten? Åtgärden går inte att ångra.'
   },
   CreateProduct: { en: 'Create product', sv: 'Skapa produkt' },
-  None: { sv: 'Ingen' }
+  None: { sv: 'Ingen' },
+  Clear: { sv: 'Rensa' }
 } satisfies Record<string, TranslationText>;
 
 export type TranslationText = { sv: string; en?: string };

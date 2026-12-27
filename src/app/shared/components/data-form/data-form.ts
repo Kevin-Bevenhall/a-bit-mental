@@ -121,7 +121,7 @@ export class DataForm<T extends { id: number }, TCreate extends object, TUpdate 
 
   private initializeModel() {
     const defaultValues = Object.fromEntries(
-      this.fields().map((field) => [field.key, field.kind === 'number' ? null : ''])
+      this.fields().map((field) => [field.key, field.kind === 'number' || field.kind === 'select' ? null : ''])
     );
 
     const baseData = this.baseData();
