@@ -1,4 +1,4 @@
-import { Component, computed, effect, signal } from '@angular/core';
+import { Component, computed, effect, inject, signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
@@ -7,7 +7,7 @@ import { MatListModule } from '@angular/material/list';
 import { MatDrawerMode, MatSidenavModule } from '@angular/material/sidenav';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatTooltipModule } from '@angular/material/tooltip';
-import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { TRANSLATIONS } from '@shared/services/localization.service';
 
@@ -66,6 +66,31 @@ type SidenavState = 'expanded' | 'collapsed' | 'pinned';
     :host([data-sidenav-state='pinned']) {
       mat-sidenav-content {
         margin-left: 300px !important;
+      }
+    }
+
+    .loading-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 10;
+      width: 100%;
+      height: 4px;
+      background-color: var(--mat-sys-primary);
+      transform-origin: left;
+      transform: scaleX(0.9);
+      transition: transform 10s cubic-bezier(0.1, 0.7, 0.1, 1);
+
+      @starting-style {
+        transform: scaleX(0);
+      }
+
+      &.done {
+        transform: scaleX(1);
+        opacity: 0;
+        transition:
+          transform 200ms ease-out,
+          opacity 200ms 200ms;
       }
     }
 
@@ -178,6 +203,13 @@ type SidenavState = 'expanded' | 'collapsed' | 'pinned';
   `,
   template: `
     <ng-container *transloco="let t">
+      @if (isNavigating()) {
+        <div
+          class="loading-bar"
+          role="progressbar"
+          animate.leave="done"
+          [attr.aria-label]="t('Loading')"></div>
+      }
       <mat-toolbar>
         <div>
           <button
@@ -269,10 +301,14 @@ type SidenavState = 'expanded' | 'collapsed' | 'pinned';
   `
 })
 export class StudioLayout {
+  private router = inject(Router);
+
   state = signal<SidenavState>(localStorage.getItem('studio-sidenav') === 'pinned' ? 'pinned' : 'collapsed');
   mode = computed<MatDrawerMode>(() => (this.state() === 'expanded' ? 'over' : 'side'));
 
   searchTerm = signal('');
+
+  isNavigating = computed(() => this.router.currentNavigation() !== null);
 
   private readonly _menuItems: MenuItem[] = [
     { label: 'Products', route: 'products', icon: 'shopping_bag' },
