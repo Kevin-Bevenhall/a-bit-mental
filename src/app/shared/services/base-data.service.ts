@@ -6,6 +6,11 @@ import { SortingState } from '@tanstack/angular-table';
 
 type TableName = keyof Database['public']['Tables'];
 
+export type ListParams = {
+  sorting?: SortingState;
+  includeInactive?: boolean;
+};
+
 export abstract class BaseDataService<
   T extends { id: number },
   TCreate extends object = Partial<T>,
@@ -17,8 +22,12 @@ export abstract class BaseDataService<
 
   protected abstract tableName: TableName;
 
-  async getAll(sorting: SortingState = []): Promise<T[]> {
+  async getAll({ sorting = [], includeInactive = false }: ListParams = {}): Promise<T[]> {
     let query = this.db.from(this.tableName).select('*');
+
+    if (!includeInactive) {
+      query = query.eq('is_active', true);
+    }
 
     for (const { id, desc } of sorting) {
       query = query.order(id, { ascending: !desc, nullsFirst: false });

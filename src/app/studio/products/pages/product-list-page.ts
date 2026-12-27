@@ -8,17 +8,11 @@ import { ProductQueries } from '@studio/products/_data-access/product.queries';
 @Component({
   imports: [MatButtonModule, DataGrid],
   selector: 'app-product-list-page',
-  styles: `
-    :host {
-      display: flex;
-      flex-direction: column;
-      height: 100%;
-    }
-  `,
   template: `
     <app-data-grid
       [queries]="productQueries"
-      [columns]="columns">
+      [columns]="columns"
+      [useIncludeInactive]="true">
     </app-data-grid>
   `
 })

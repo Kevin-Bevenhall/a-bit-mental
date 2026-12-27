@@ -1,7 +1,6 @@
 import { inject } from '@angular/core';
-import { BaseDataService } from '@shared/services/base-data.service';
+import { BaseDataService, ListParams } from '@shared/services/base-data.service';
 import { keepPreviousData, mutationOptions, QueryClient, queryOptions } from '@tanstack/angular-query';
-import { SortingState } from '@tanstack/angular-table';
 
 export abstract class BaseDataQueries<
   T extends { id: number },
@@ -16,10 +15,10 @@ export abstract class BaseDataQueries<
 
   // queries
 
-  list = (sorting: SortingState = []) => {
+  list = (params: ListParams = {}) => {
     return queryOptions({
-      queryKey: [this.queryKey, 'list', sorting] as const,
-      queryFn: () => this.dataService.getAll(sorting),
+      queryKey: [this.queryKey, 'list', params] as const,
+      queryFn: () => this.dataService.getAll(params),
       placeholderData: keepPreviousData
     });
   };

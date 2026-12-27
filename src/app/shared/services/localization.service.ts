@@ -6,6 +6,10 @@ export type Language = 'en' | 'sv';
 export class LocalizationService {}
 
 export const TRANSLATIONS = {
+  IncludeInactive: { en: 'Include inactive', sv: 'Inkludera inaktiva' },
+  Delete: { sv: 'Ta bort' },
+  Edit: { sv: 'Redigera' },
+  Refresh: { sv: 'Uppdatera' },
   Cancel: { sv: 'Avbryt' },
   Close: { sv: 'Stäng' },
   CloseMenu: { en: 'Close menu', sv: 'Stäng meny' },

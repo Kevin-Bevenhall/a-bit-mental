@@ -1,6 +1,8 @@
 <app-data-grid-toolbar
   [isFetching]="list.isFetching()"
-  [includeInactive]="includeInactive()"
+  [useIncludeInactive]="useIncludeInactive()"
+  [(includeInactive)]="includeInactive"
+  (includeInactiveChange)="table.setRowSelection({})"
   [selectionCount]="selectedIds().length"
   (createClicked)="create()"
   (refreshClicked)="refetch()"

@@ -21,11 +21,19 @@ export class DataGrid<T extends { id: number }, TCreate extends object, TUpdate 
 
   queries = input.required<BaseDataQueries<T, TCreate, TUpdate>>();
   columns = input.required<DataGridColumn<T>[]>();
+  useIncludeInactive = input(false);
 
   private deleteMutation = injectMutation(() => this.queries().delete());
 
+  includeInactive = signal(false);
   sorting = signal<SortingState>([]);
-  list = injectQuery(() => this.queries().list(this.sorting()));
+
+  list = injectQuery(() =>
+    this.queries().list({
+      sorting: this.sorting(),
+      includeInactive: this.includeInactive()
+    })
+  );
 
   table = injectTable(() => ({
     features: features,
@@ -42,7 +50,6 @@ export class DataGrid<T extends { id: number }, TCreate extends object, TUpdate 
     }
   }));
 
-  includeInactive = signal(false);
   selectedIds = computed(() => this.table.getSelectedRowIds().map(Number));
 
   openSelected(id?: number) {
