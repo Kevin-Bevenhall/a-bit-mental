@@ -18,5 +18,7 @@ export const features = tableFeatures({
 
 export type DataGridColumn<T extends object> = ColumnDef<typeof features, T> & {
   accessorKey: keyof T & string;
+  header: string;
   visible?: boolean;
+  allowFiltering?: boolean;
 };

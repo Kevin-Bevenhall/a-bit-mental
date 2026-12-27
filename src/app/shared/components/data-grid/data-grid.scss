@@ -1,8 +1,7 @@
 :host {
   display: flex;
   flex-direction: column;
-  flex: 1;
-  min-height: 0;
+  height: 100%;
   gap: 16px;
 }
 
@@ -20,6 +19,12 @@ table {
   border-spacing: 0;
 }
 
+thead {
+  z-index: 1;
+  top: 0;
+  position: sticky;
+}
+
 th,
 td {
   padding: 12px 16px;
@@ -27,11 +32,8 @@ td {
 }
 
 th {
-  z-index: 1;
   width: var(--column-width);
-  top: 0;
-  position: sticky;
-  height: 64px;
+  position: relative;
   color: var(--mat-sys-on-surface-variant);
   font: var(--mat-sys-title-small);
   letter-spacing: var(--mat-sys-title-small-tracking);
@@ -129,5 +131,52 @@ th button .sort-icon.active {
   &:active {
     border-color: var(--mat-sys-primary);
     border-width: 3px;
+  }
+}
+
+.grid-footer {
+  p {
+    color: color-mix(in srgb, var(--mat-sys-on-surface-variant) 80%, transparent);
+    font: var(--mat-sys-label-medium);
+    letter-spacing: var(--mat-sys-label-medium-tracking);
+  }
+}
+
+.filter-row td {
+  position: relative;
+  height: 40px;
+  padding: 0;
+  background-color: var(--mat-sys-surface);
+  border-right: 2px solid var(--mat-sys-outline-variant);
+
+  &:first-child,
+  &:last-child {
+    border-right: none;
+  }
+
+  mat-icon {
+    position: absolute;
+    top: 10px;
+    left: 16px;
+    width: 20px;
+    height: 20px;
+    font-size: 20px;
+    color: var(--mat-sys-on-surface-variant);
+    pointer-events: none;
+  }
+
+  input {
+    display: block;
+    height: 100%;
+    width: 100%;
+    padding: 0 16px 0 44px;
+    border: none;
+    background: none;
+    color: inherit;
+
+    &:focus {
+      outline: 2px solid var(--mat-sys-primary);
+      outline-offset: -2px;
+    }
   }
 }

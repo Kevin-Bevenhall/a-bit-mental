@@ -1,4 +1,4 @@
-import { Component, computed, inject, input, signal } from '@angular/core';
+import { Component, computed, debounced, inject, input, signal } from '@angular/core';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatIconModule } from '@angular/material/icon';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -27,11 +27,14 @@ export class DataGrid<T extends { id: number }, TCreate extends object, TUpdate 
 
   includeInactive = signal(false);
   sorting = signal<SortingState>([]);
+  filters = signal<Record<string, string>>({});
+  debouncedFilters = debounced(this.filters, 300);
 
   list = injectQuery(() =>
     this.queries().list({
+      includeInactive: this.includeInactive(),
       sorting: this.sorting(),
-      includeInactive: this.includeInactive()
+      filters: this.debouncedFilters.value()
     })
   );
 
@@ -61,7 +64,7 @@ export class DataGrid<T extends { id: number }, TCreate extends object, TUpdate 
   }
 
   refetch() {
-    this.list.refetch();
+    this.list.refetch({ cancelRefetch: false });
   }
 
   create() {
@@ -70,5 +73,19 @@ export class DataGrid<T extends { id: number }, TCreate extends object, TUpdate 
 
   deleteSelection() {
     // delete selection later
+  }
+
+  isFilterable(column: string) {
+    return this.columns().some((c) => c.accessorKey === column && c.allowFiltering !== false);
+  }
+
+  setFilter(column: string, text: string) {
+    this.filters.update((filters) => ({ ...filters, [column]: text }));
+    this.table.setRowSelection({});
+  }
+
+  toggleColumn(column: string) {
+    this.table.getColumn(column)?.toggleVisibility();
+    if (this.filters()[column]) this.setFilter(column, '');
   }
 }

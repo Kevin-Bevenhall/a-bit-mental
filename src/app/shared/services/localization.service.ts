@@ -6,6 +6,7 @@ export type Language = 'en' | 'sv';
 export class LocalizationService {}
 
 export const TRANSLATIONS = {
+  ChooseColumns: { en: 'Choose columns', sv: 'Välj kolumner' },
   IncludeInactive: { en: 'Include inactive', sv: 'Inkludera inaktiva' },
   Delete: { sv: 'Ta bort' },
   Edit: { sv: 'Redigera' },
@@ -34,7 +35,13 @@ export const TRANSLATIONS = {
   NameEn: { en: 'Name (en)', sv: 'Namn (eng)' },
   Status: { sv: 'Status' },
   SelectAll: { en: 'Select all', sv: 'Markera alla' },
-  SelectRow: { en: 'Select row', sv: 'Markera rad' }
+  SelectRow: { en: 'Select row', sv: 'Markera rad' },
+  FromDescriptionSv: { en: 'Description, from (sv)', sv: 'Beskrivning, från (sv)' },
+  FromDescriptionEn: { en: 'Description, from (en)', sv: 'Beskrivning, från (eng)' },
+  ToDescriptionSv: { en: 'Description, to (sv)', sv: 'Beskrivning, till (sv)' },
+  ToDescriptionEn: { en: 'Description, to (en)', sv: 'Beskrivning, till (eng)' },
+  ShowingCount: { en: 'Showing {{ count }} objects', sv: 'Visar {{ count }} objekt' },
+  SelectedCount: { en: 'Selected: {{ count }}', sv: 'Markerade: {{ count }}' }
 } satisfies Record<string, TranslationText>;
 
 export type TranslationText = { sv: string; en?: string };

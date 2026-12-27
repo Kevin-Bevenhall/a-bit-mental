@@ -28,12 +28,19 @@ export class ProductListPage {
     {
       accessorKey: 'price',
       header: 'Price',
-      size: 200
+      size: 200,
+      allowFiltering: false
     },
     {
       accessorKey: 'status',
       header: 'Status',
       size: 150
+    },
+    {
+      accessorKey: 'from_description_en',
+      header: 'FromDescriptionEn',
+      size: 300,
+      visible: false
     }
   ];
 }

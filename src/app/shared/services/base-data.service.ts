@@ -9,6 +9,7 @@ type TableName = keyof Database['public']['Tables'];
 export type ListParams = {
   sorting?: SortingState;
   includeInactive?: boolean;
+  filters?: Record<string, string>;
 };
 
 export abstract class BaseDataService<
@@ -22,11 +23,17 @@ export abstract class BaseDataService<
 
   protected abstract tableName: TableName;
 
-  async getAll({ sorting = [], includeInactive = false }: ListParams = {}): Promise<T[]> {
+  async getAll({ sorting = [], includeInactive = false, filters = {} }: ListParams = {}): Promise<T[]> {
     let query = this.db.from(this.tableName).select('*');
 
     if (!includeInactive) {
       query = query.eq('is_active', true);
+    }
+
+    for (const [column, text] of Object.entries(filters)) {
+      if (text.trim()) {
+        query = query.ilike(column, `%${text.trim()}%`);
+      }
     }
 
     for (const { id, desc } of sorting) {
