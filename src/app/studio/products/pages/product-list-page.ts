@@ -21,7 +21,7 @@ export class ProductListPage {
 
   columns: DataGridColumn<Product>[] = [
     {
-      accessorKey: 'name_sv',
+      accessorKey: 'nameSv',
       header: 'NameSv',
       size: 300
     },
@@ -38,7 +38,7 @@ export class ProductListPage {
       options: PRODUCT_STATUSES
     },
     {
-      accessorKey: 'from_description_en',
+      accessorKey: 'fromDescriptionEn',
       header: 'FromDescriptionEn',
       size: 300,
       visible: false

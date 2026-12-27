@@ -1,8 +1,10 @@
 import { inject } from '@angular/core';
 import { SupabaseService } from '@core/services/supabase.service';
 import { Database } from '@shared/api/_database.types';
+import { toCamelCase, toSnakeCase } from '@shared/utils/case';
 import { SupabaseClient } from '@supabase/supabase-js';
 import { SortingState } from '@tanstack/angular-table';
+import { snakeCase } from 'lodash-es';
 
 type TableName = keyof Database['public']['Tables'];
 
@@ -35,47 +37,51 @@ export abstract class BaseDataService<
 
     for (const [column, text] of Object.entries(filters)) {
       if (text.trim()) {
-        query = query.ilike(column, `%${text.trim()}%`);
+        query = query.ilike(snakeCase(column), `%${text.trim()}%`);
       }
     }
 
     for (const [column, options] of Object.entries(optionFilters)) {
       if (options.length) {
-        query = query.in(column, options);
+        query = query.in(snakeCase(column), options);
       }
     }
 
     for (const { id, desc } of sorting) {
-      query = query.order(id, { ascending: !desc, nullsFirst: false });
+      query = query.order(snakeCase(id), { ascending: !desc, nullsFirst: false });
     }
 
     const { data, error } = await query.order('id', { ascending: false });
 
     if (error) throw error;
 
-    return data;
+    return data.map((row) => toCamelCase<T>(row));
   }
 
   async getById(id: number): Promise<T> {
     const { data, error } = await this.db.from(this.tableName).select('*').eq('id', id).single();
     if (error) throw error;
 
-    return data;
+    return toCamelCase<T>(data);
   }
 
   async create(payload: TCreate): Promise<T> {
-    const { data, error } = await this.db.from(this.tableName).insert(payload).select('*').single();
+    const snaked = toSnakeCase(payload);
+
+    const { data, error } = await this.db.from(this.tableName).insert(snaked).select('*').single();
     if (error) throw error;
 
-    return data;
+    return toCamelCase<T>(data);
   }
 
   async update(id: number, payload: TUpdate): Promise<T> {
-    const { data, error } = await this.db.from(this.tableName).update(payload).eq('id', id).select().single();
+    const snaked = toSnakeCase(payload);
+
+    const { data, error } = await this.db.from(this.tableName).update(snaked).eq('id', id).select().single();
 
     if (error) throw error;
 
-    return data;
+    return toCamelCase<T>(data);
   }
 
   async delete(id: number): Promise<void> {

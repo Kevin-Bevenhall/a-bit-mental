@@ -28,12 +28,12 @@ export class ProductCreatePage {
       title: 'Information',
       fields: [
         {
-          key: 'name_sv',
+          key: 'nameSv',
           label: 'NameSv',
           kind: 'text'
         },
         {
-          key: 'name_en',
+          key: 'nameEn',
           label: 'NameEn',
           kind: 'text',
           required: true
@@ -51,25 +51,25 @@ export class ProductCreatePage {
       title: 'Descriptions',
       fields: [
         {
-          key: 'from_description_sv',
+          key: 'fromDescriptionSv',
           label: 'FromDescriptionSv',
           kind: 'textarea',
           maxLength: 500
         },
         {
-          key: 'to_description_sv',
+          key: 'toDescriptionSv',
           label: 'ToDescriptionSv',
           kind: 'textarea',
           maxLength: 500
         },
         {
-          key: 'from_description_en',
+          key: 'fromDescriptionEn',
           label: 'FromDescriptionEn',
           kind: 'textarea',
           maxLength: 500
         },
         {
-          key: 'to_description_en',
+          key: 'toDescriptionEn',
           label: 'ToDescriptionEn',
           kind: 'textarea',
           maxLength: 500

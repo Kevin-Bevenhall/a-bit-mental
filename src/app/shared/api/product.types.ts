@@ -1,8 +1,9 @@
+import { CamelCasedProperties } from 'type-fest';
 import { Constants, Enums, Tables, TablesInsert, TablesUpdate } from './_database.types';
 
-export type Product = Tables<'products'>;
-export type ProductCreate = TablesInsert<'products'>;
-export type ProductUpdate = TablesUpdate<'products'>;
+export type Product = CamelCasedProperties<Tables<'products'>>;
+export type ProductCreate = CamelCasedProperties<TablesInsert<'products'>>;
+export type ProductUpdate = CamelCasedProperties<TablesUpdate<'products'>>;
 
 export type ProductStatus = Enums<'product_status'>;
 export type ProductCategory = Enums<'product_category'>;
