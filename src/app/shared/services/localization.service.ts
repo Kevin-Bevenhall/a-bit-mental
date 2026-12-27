@@ -42,7 +42,11 @@ export const TRANSLATIONS = {
   ToDescriptionSv: { en: 'Description, to (sv)', sv: 'Beskrivning, till (sv)' },
   ToDescriptionEn: { en: 'Description, to (en)', sv: 'Beskrivning, till (eng)' },
   ShowingCount: { en: 'Showing {{ count }} objects', sv: 'Visar {{ count }} objekt' },
-  SelectedCount: { en: 'Selected: {{ count }}', sv: 'Markerade: {{ count }}' }
+  SelectedCount: { en: 'Selected: {{ count }}', sv: 'Markerade: {{ count }}' },
+  Draft: { sv: 'Utkast' },
+  Published: { sv: 'Publicerad' },
+  Discontinued: { sv: 'Avvecklad' },
+  Sold: { sv: 'Såld' }
 } satisfies Record<string, TranslationText>;
 
 export type TranslationText = { sv: string; en?: string };

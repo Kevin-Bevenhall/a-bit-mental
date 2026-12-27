@@ -74,20 +74,27 @@
                   [attr.aria-labelledby]="'column-' + column.id + ' filter-' + column.id"
                   [matMenuTriggerFor]="optionMenu">
                   <span [id]="'filter-' + column.id">
-                    {{ selected.map((option) => t(option)).join(', ') }}
+                    {{
+                      options
+                        .filter((option) => selected.includes(option.value))
+                        .map((option) => t(option.label))
+                        .join(', ')
+                    }}
                   </span>
                   <mat-icon>arrow_drop_down</mat-icon>
                 </button>
 
                 <mat-menu #optionMenu="matMenu">
-                  @for (option of options; track option) {
+                  @for (option of options; track option.value) {
                     <button
                       mat-menu-item
                       role="menuitemcheckbox"
-                      [attr.aria-checked]="selected.includes(option)"
-                      (click)="toggleOption(column.id, option); $event.stopPropagation()">
-                      <mat-icon>{{ selected.includes(option) ? 'check_box' : 'check_box_outline_blank' }}</mat-icon>
-                      <span>{{ t(option) }}</span>
+                      [attr.aria-checked]="selected.includes(option.value)"
+                      (click)="toggleOption(column.id, option.value); $event.stopPropagation()">
+                      <mat-icon>{{
+                        selected.includes(option.value) ? 'check_box' : 'check_box_outline_blank'
+                      }}</mat-icon>
+                      <span>{{ t(option.label) }}</span>
                     </button>
                   }
                 </mat-menu>
@@ -124,7 +131,8 @@
             @for (cell of row.getVisibleCells(); track cell.id) {
               <td>
                 <ng-container *flexRenderCell="cell; let renderCell">
-                  {{ renderCell }}
+                  @let option = getOption(cell.column.id, renderCell);
+                  {{ option ? t(option.label) : renderCell }}
                 </ng-container>
               </td>
             }

@@ -27,12 +27,12 @@ export class ProductDetailPage {
       fields: [
         {
           key: 'nameSv',
-          label: 'Name (sv)',
+          label: 'NameSv',
           kind: 'text'
         },
         {
           key: 'nameEn',
-          label: 'Name (en)',
+          label: 'NameEn',
           kind: 'text',
           required: true
         },

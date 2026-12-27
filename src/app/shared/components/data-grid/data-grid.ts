@@ -8,6 +8,7 @@ import { DataGridColumn, features } from '@shared/components/data-grid/data-grid
 import { BaseDataQueries } from '@shared/queries/base-data.queries';
 import { injectMutation, injectQuery } from '@tanstack/angular-query';
 import { FlexRender, injectTable, SortingState } from '@tanstack/angular-table';
+import { pickBy } from 'lodash-es';
 import { DataGridToolbar } from './components/data-grid-toolbar';
 
 @Component({
@@ -83,12 +84,12 @@ export class DataGrid<T extends { id: number }, TCreate extends object, TUpdate 
   }
 
   setFilter(column: string, text: string) {
-    this.filters.update((filters) => ({ ...filters, [column]: text }));
+    this.filters.update((filters) => pickBy({ ...filters, [column]: text }, (value) => value.length));
     this.table.setRowSelection({});
   }
 
   setOptionFilter(column: string, options: string[]) {
-    this.optionFilters.update((filters) => ({ ...filters, [column]: options }));
+    this.optionFilters.update((filters) => pickBy({ ...filters, [column]: options }, (value) => value.length));
     this.table.setRowSelection({});
   }
 
@@ -97,7 +98,7 @@ export class DataGrid<T extends { id: number }, TCreate extends object, TUpdate 
 
     this.setOptionFilter(
       column,
-      selected.includes(option) ? selected.filter((o) => o !== option) : [...selected, option]
+      selected.includes(option) ? selected.filter((o) => o !== option) : [...selected, option].sort()
     );
   }
 
@@ -105,5 +106,9 @@ export class DataGrid<T extends { id: number }, TCreate extends object, TUpdate 
     this.table.getColumn(column)?.toggleVisibility();
     if (this.filters()[column]) this.setFilter(column, '');
     if (this.optionFilters()[column]?.length) this.setOptionFilter(column, []);
+  }
+
+  getOption(column: string, value: unknown) {
+    return this.getColumn(column)?.options?.find((option) => option.value === value);
   }
 }

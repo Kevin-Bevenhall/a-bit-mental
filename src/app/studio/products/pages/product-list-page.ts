@@ -3,6 +3,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { Product, PRODUCT_STATUSES } from '@shared/api/product.types';
 import { DataGrid } from '@shared/components/data-grid/data-grid';
 import { DataGridColumn } from '@shared/components/data-grid/data-grid.types';
+import { toOptions } from '@shared/utils/options';
 import { ProductQueries } from '@studio/products/_data-access/product.queries';
 
 @Component({
@@ -35,7 +36,7 @@ export class ProductListPage {
       accessorKey: 'status',
       header: 'Status',
       size: 150,
-      options: PRODUCT_STATUSES
+      options: toOptions(PRODUCT_STATUSES)
     },
     {
       accessorKey: 'fromDescriptionEn',
