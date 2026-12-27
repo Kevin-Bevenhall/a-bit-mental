@@ -70,7 +70,12 @@ export const TRANSLATIONS = {
   Decor: { sv: 'Dekor' },
   No: { sv: 'Nej' },
   Descriptions: { sv: 'Beskrivningar' },
-  Loading: { sv: 'Laddar' }
+  Loading: { sv: 'Laddar' },
+  DeleteSelectedObjects: { en: 'Delete selected objects', sv: 'Ta bort valda objekt' },
+  DeleteSelectedObjectsConfirm: {
+    en: 'Are you sure you want to delete the selected objects? This action cannot be undone.',
+    sv: 'Är du säker på att du vill ta bort de valda objekten? Åtgärden går inte att ångra.'
+  }
 } satisfies Record<string, TranslationText>;
 
 export type TranslationText = { sv: string; en?: string };

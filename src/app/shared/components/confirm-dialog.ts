@@ -8,11 +8,19 @@ export type ConfirmDialogData = {
   message: string;
   confirmLabel?: string;
   cancelLabel?: string;
+  kind?: 'neutral' | 'destructive';
 };
 
 @Component({
   imports: [TranslocoDirective, MatButtonModule, MatDialogModule],
   selector: 'app-confirm-dialog',
+  styles: `
+    mat-dialog-content {
+      width: 400px;
+      max-width: 100%;
+      text-wrap: pretty;
+    }
+  `,
   template: `
     <ng-container *transloco="let t">
       <h2 mat-dialog-title>{{ t(data.title) }}</h2>
@@ -25,6 +33,7 @@ export type ConfirmDialogData = {
         </button>
         <button
           matButton="filled"
+          [class.destructive]="data.kind === 'destructive'"
           [mat-dialog-close]="true">
           {{ t(data.confirmLabel ?? 'Yes') }}
         </button>

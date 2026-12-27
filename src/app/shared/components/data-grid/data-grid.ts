@@ -1,14 +1,18 @@
 import { Component, computed, debounced, inject, input, signal } from '@angular/core';
 import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MatDialog } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
+import { ConfirmDialog, ConfirmDialogData } from '@shared/components/confirm-dialog';
 import { DataGridColumn, features } from '@shared/components/data-grid/data-grid.types';
 import { BaseDataQueries } from '@shared/queries/base-data.queries';
+import { tryCatch } from '@shared/utils/try-catch';
 import { injectMutation, injectQuery } from '@tanstack/angular-query';
 import { FlexRender, injectTable, SortingState } from '@tanstack/angular-table';
 import { pickBy } from 'lodash-es';
+import { firstValueFrom } from 'rxjs';
 import { DataGridToolbar } from './components/data-grid-toolbar';
 
 @Component({
@@ -20,6 +24,7 @@ import { DataGridToolbar } from './components/data-grid-toolbar';
 export class DataGrid<T extends { id: number }, TCreate extends object, TUpdate extends object> {
   private router = inject(Router);
   private route = inject(ActivatedRoute);
+  private dialog = inject(MatDialog);
 
   queries = input.required<BaseDataQueries<T, TCreate, TUpdate>>();
   columns = input.required<DataGridColumn<T>[]>();
@@ -75,8 +80,26 @@ export class DataGrid<T extends { id: number }, TCreate extends object, TUpdate 
     this.router.navigate(['create'], { relativeTo: this.route.parent });
   }
 
-  deleteSelection() {
-    // delete selection later
+  async deleteSelection() {
+    const ids = this.selectedIds();
+    if (!ids.length) return;
+
+    const dialogRef = this.dialog.open<ConfirmDialog, ConfirmDialogData, boolean>(ConfirmDialog, {
+      data: {
+        title: 'DeleteSelectedObjects',
+        message: 'DeleteSelectedObjectsConfirm',
+        confirmLabel: 'Delete',
+        kind: 'destructive'
+      }
+    });
+
+    const confirmed = await firstValueFrom(dialogRef.afterClosed());
+    if (!confirmed) return;
+
+    const { error } = await tryCatch(this.deleteMutation.mutateAsync(ids));
+    if (error) return;
+
+    this.table.setRowSelection({});
   }
 
   getColumn(id: string) {
