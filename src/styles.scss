@@ -177,6 +177,23 @@ body {
   }
 }
 
+.grid-column-menu.mat-mdc-menu-panel {
+  max-width: min(720px, calc(100vw - 32px));
+
+  .mat-mdc-menu-item[aria-checked='true'],
+  .mat-mdc-menu-item[aria-checked='true'] mat-icon {
+    color: var(--mat-sys-primary);
+  }
+
+  .mat-mdc-menu-content {
+    columns: 3 220px;
+  }
+
+  .mat-mdc-menu-item {
+    break-inside: avoid;
+  }
+}
+
 .destructive {
   @include mat.button-overrides(
     (

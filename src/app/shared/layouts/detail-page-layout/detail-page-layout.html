@@ -1,0 +1,16 @@
+<div
+  *transloco="let t"
+  class="header">
+  <h1>{{ heading() }}</h1>
+  <button
+    matIconButton
+    type="button"
+    [attr.aria-label]="t('Close')"
+    (click)="close()">
+    <mat-icon>close</mat-icon>
+  </button>
+</div>
+
+<div class="content">
+  <ng-content />
+</div>

@@ -1,0 +1,28 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px 24px 0;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  h1 {
+    font: var(--mat-sys-headline-small);
+    font-weight: 600;
+    letter-spacing: var(--mat-sys-headline-small-tracking);
+  }
+
+  button {
+    flex-shrink: 0;
+  }
+}
+
+.content {
+  flex: 1;
+  min-height: 0;
+}

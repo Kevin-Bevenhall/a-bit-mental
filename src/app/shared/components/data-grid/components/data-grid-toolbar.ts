@@ -83,7 +83,9 @@ import { TranslocoDirective } from '@jsverse/transloco';
           <mat-icon>view_column</mat-icon>
         </button>
 
-        <mat-menu #columnMenu="matMenu">
+        <mat-menu
+          #columnMenu="matMenu"
+          class="grid-column-menu">
           @for (column of sortedColumns(t); track column.accessorKey) {
             <button
               mat-menu-item

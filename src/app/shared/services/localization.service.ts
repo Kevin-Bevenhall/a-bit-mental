@@ -75,7 +75,8 @@ export const TRANSLATIONS = {
   DeleteSelectedObjectsConfirm: {
     en: 'Are you sure you want to delete the selected objects? This action cannot be undone.',
     sv: 'Är du säker på att du vill ta bort de valda objekten? Åtgärden går inte att ångra.'
-  }
+  },
+  CreateProduct: { en: 'Create product', sv: 'Skapa produkt' }
 } satisfies Record<string, TranslationText>;
 
 export type TranslationText = { sv: string; en?: string };
