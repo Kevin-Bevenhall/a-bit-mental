@@ -84,8 +84,8 @@ export abstract class BaseDataService<
     return toCamelCase<T>(data);
   }
 
-  async delete(id: number): Promise<void> {
-    const { error } = await this.db.from(this.tableName).delete().eq('id', id);
+  async delete(ids: number[]): Promise<void> {
+    const { error } = await this.db.from(this.tableName).delete().in('id', ids);
     if (error) throw error;
   }
 }

@@ -1,4 +1,5 @@
 import { Component, computed, effect, inject, signal } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
@@ -7,9 +8,19 @@ import { MatListModule } from '@angular/material/list';
 import { MatDrawerMode, MatSidenavModule } from '@angular/material/sidenav';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatTooltipModule } from '@angular/material/tooltip';
-import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import {
+  GuardsCheckEnd,
+  NavigationCancel,
+  NavigationEnd,
+  NavigationError,
+  Router,
+  RouterLink,
+  RouterLinkActive,
+  RouterOutlet
+} from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { TRANSLATIONS } from '@shared/services/localization.service';
+import { filter, map } from 'rxjs';
 
 type MenuItem = { label: keyof typeof TRANSLATIONS; route: string; icon: string };
 type SidenavState = 'expanded' | 'collapsed' | 'pinned';
@@ -308,8 +319,19 @@ export class StudioLayout {
 
   searchTerm = signal('');
 
-  isNavigating = computed(() => this.router.currentNavigation() !== null);
-
+  isNavigating = toSignal(
+    this.router.events.pipe(
+      filter(
+        (event) =>
+          event instanceof GuardsCheckEnd ||
+          event instanceof NavigationEnd ||
+          event instanceof NavigationCancel ||
+          event instanceof NavigationError
+      ),
+      map((event) => event instanceof GuardsCheckEnd)
+    ),
+    { initialValue: false }
+  );
   private readonly _menuItems: MenuItem[] = [
     { label: 'Products', route: 'products', icon: 'shopping_bag' },
     { label: 'Orders', route: 'orders', icon: 'receipt_long' }

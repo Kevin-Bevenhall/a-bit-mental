@@ -18,14 +18,14 @@
               @case ('text') {
                 <app-text-field
                   [field]="field"
-                  [label]="item.label"
+                  [label]="t(item.label)"
                   [focusInitial]="focusInitial">
                 </app-text-field>
               }
               @case ('textarea') {
                 <app-textarea-field
                   [field]="field"
-                  [label]="item.label"
+                  [label]="t(item.label)"
                   [maxLength]="item.maxLength"
                   [focusInitial]="focusInitial">
                 </app-textarea-field>
@@ -33,7 +33,7 @@
               @case ('number') {
                 <app-number-field
                   [field]="field"
-                  [label]="item.label"
+                  [label]="t(item.label)"
                   [prefix]="item.prefix"
                   [suffix]="item.suffix"
                   [focusInitial]="focusInitial">

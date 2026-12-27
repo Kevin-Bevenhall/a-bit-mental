@@ -46,7 +46,31 @@ export const TRANSLATIONS = {
   Draft: { sv: 'Utkast' },
   Published: { sv: 'Publicerad' },
   Discontinued: { sv: 'Avvecklad' },
-  Sold: { sv: 'Såld' }
+  Sold: { sv: 'Såld' },
+  Active: { sv: 'Aktiv' },
+  Category: { sv: 'Kategori' },
+  CreatedAt: { en: 'Created', sv: 'Skapad' },
+  Depth: { sv: 'Djup' },
+  DepthNoteSv: { en: 'Depth note (sv)', sv: 'Djupanteckning (sv)' },
+  DepthNoteEn: { en: 'Depth note (en)', sv: 'Djupanteckning (eng)' },
+  Height: { sv: 'Höjd' },
+  HeightNoteSv: { en: 'Height note (sv)', sv: 'Höjdanteckning (sv)' },
+  HeightNoteEn: { en: 'Height note (en)', sv: 'Höjdanteckning (eng)' },
+  Id: { sv: 'Id' },
+  ImageCount: { en: 'Images', sv: 'Bilder' },
+  Length: { sv: 'Längd' },
+  LengthNoteSv: { en: 'Length note (sv)', sv: 'Längdanteckning (sv)' },
+  LengthNoteEn: { en: 'Length note (en)', sv: 'Längdanteckning (eng)' },
+  ModifiedAt: { en: 'Modified', sv: 'Ändrad' },
+  Width: { sv: 'Bredd' },
+  WidthNoteSv: { en: 'Width note (sv)', sv: 'Breddanteckning (sv)' },
+  WidthNoteEn: { en: 'Width note (en)', sv: 'Breddanteckning (eng)' },
+  Bag: { sv: 'Väska' },
+  Accessory: { sv: 'Accessoar' },
+  Decor: { sv: 'Dekor' },
+  No: { sv: 'Nej' },
+  Descriptions: { sv: 'Beskrivningar' },
+  Loading: { sv: 'Laddar' }
 } satisfies Record<string, TranslationText>;
 
 export type TranslationText = { sv: string; en?: string };

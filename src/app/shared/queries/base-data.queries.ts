@@ -51,9 +51,11 @@ export abstract class BaseDataQueries<
 
   delete = () => {
     return mutationOptions({
-      mutationFn: (id: number) => this.dataService.delete(id),
-      onSuccess: (_, id) => {
-        this.queryClient.removeQueries({ queryKey: this.detail(id).queryKey });
+      mutationFn: (ids: number[]) => this.dataService.delete(ids),
+      onSuccess: (_, ids) => {
+        for (const id of ids) {
+          this.queryClient.removeQueries({ queryKey: this.detail(id).queryKey });
+        }
         return this.queryClient.invalidateQueries({ queryKey: [this.queryKey, 'list'] });
       }
     });

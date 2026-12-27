@@ -1,6 +1,12 @@
 import { provideHttpClient } from '@angular/common/http';
-import { ApplicationConfig, isDevMode, provideBrowserGlobalErrorListeners } from '@angular/core';
-import { provideRouter, withComponentInputBinding, withRouterConfig, withViewTransitions } from '@angular/router';
+import { ApplicationConfig, inject, isDevMode, provideBrowserGlobalErrorListeners } from '@angular/core';
+import {
+  provideRouter,
+  Router,
+  withComponentInputBinding,
+  withRouterConfig,
+  withViewTransitions
+} from '@angular/router';
 import { provideTransloco } from '@jsverse/transloco';
 import { provideTranslocoPersistLang } from '@jsverse/transloco-persist-lang';
 import { provideTanStackQuery, QueryClient } from '@tanstack/angular-query';
@@ -13,9 +19,21 @@ export const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
     provideRouter(
       routes,
-      withViewTransitions(),
+      withRouterConfig({ paramsInheritanceStrategy: 'always' }),
       withComponentInputBinding(),
-      withRouterConfig({ paramsInheritanceStrategy: 'always' })
+      withViewTransitions({
+        onViewTransitionCreated: ({ transition }) => {
+          const router = inject(Router);
+          const targetUrl = router.currentNavigation()?.finalUrl?.toString() ?? '';
+
+          const current = router.url.split(/[/?#]/).slice(0, 3);
+          const target = targetUrl.split(/[/?#]/).slice(0, 3);
+
+          if (current.join() === target.join()) {
+            transition.skipTransition();
+          }
+        }
+      })
     ),
     //provideClientHydration(),
     provideHttpClient(),
