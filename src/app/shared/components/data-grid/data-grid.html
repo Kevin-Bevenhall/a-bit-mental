@@ -1,7 +1,19 @@
-<table *transloco="let t">
+<table
+  *transloco="let t"
+  [style.--table-width.px]="table.getTotalSize()">
   <thead>
     @for (headerGroup of table.getHeaderGroups(); track headerGroup.id) {
       <tr>
+        <th
+          scope="col"
+          class="select-cell">
+          <mat-checkbox
+            [aria-label]="t('SelectAll')"
+            [checked]="table.getIsAllRowsSelected()"
+            [indeterminate]="table.getIsSomeRowsSelected() && !table.getIsAllRowsSelected()"
+            (change)="table.toggleAllRowsSelected($event.checked)">
+          </mat-checkbox>
+        </th>
         @for (header of headerGroup.headers; track header.id) {
           @let sorted = header.column.getIsSorted();
           <th
@@ -13,12 +25,25 @@
               [disabled]="!header.column.getCanSort()"
               (click)="header.column.getToggleSortingHandler()?.($event)">
               <ng-container *flexRenderHeader="header; let headerCell">
-                {{ headerCell }}
+                {{ t(headerCell) }}
               </ng-container>
-              @if (sorted) {
-                <mat-icon class="sort-icon">{{ sorted === 'asc' ? 'arrow_upward' : 'arrow_downward' }}</mat-icon>
+              @if (header.column.getCanSort()) {
+                <mat-icon
+                  class="sort-icon"
+                  [class.active]="sorted">
+                  {{ (sorted || header.column.getFirstSortDir()) === 'asc' ? 'arrow_upward' : 'arrow_downward' }}
+                </mat-icon>
               }
             </button>
+            @if (!$last) {
+              <span
+                class="resize-handle"
+                [class.active]="header.column.getIsResizing()"
+                (mousedown)="header.getResizeHandler()($event)"
+                (touchstart)="header.getResizeHandler()($event)"
+                (dblclick)="header.column.resetSize()">
+              </span>
+            }
           </th>
         }
       </tr>
@@ -26,7 +51,21 @@
   </thead>
   <tbody>
     @for (row of table.getRowModel().rows; track row.id) {
-      <tr>
+      <tr
+        [tabIndex]="0"
+        (dblclick)="open(row.original.id)"
+        [class.selected]="row.getIsSelected()"
+        [attr.aria-selected]="row.getIsSelected()"
+        (keydown.space)="row.toggleSelected(); $event.preventDefault()">
+        <td
+          class="select-cell"
+          (click)="$event.stopPropagation()">
+          <mat-checkbox
+            [aria-label]="t('SelectRow')"
+            [checked]="row.getIsSelected()"
+            (click)="row.getToggleSelectedHandler()($event)">
+          </mat-checkbox>
+        </td>
         @for (cell of row.getAllCells(); track cell.id) {
           <td>
             <ng-container *flexRenderCell="cell; let renderCell">

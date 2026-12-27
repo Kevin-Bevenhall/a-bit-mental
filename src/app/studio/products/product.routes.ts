@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { DrawerLayout } from '@shared/components/layout/drawer-layout/drawer-layout';
+import { DrawerLayout } from '@shared/components/_layout/drawer-layout/drawer-layout';
 import { unsavedChangesGuard } from '@shared/guards/unsaved-changes.guard';
 import { detailResolver } from '@shared/utils/detail-resolver';
 import { ProductQueries } from '@studio/products/_data-access/product.queries';

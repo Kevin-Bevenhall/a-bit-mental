@@ -181,6 +181,7 @@ type SidenavState = 'expanded' | 'collapsed' | 'pinned';
       <mat-toolbar>
         <div>
           <button
+            [matTooltip]="state() === 'collapsed' ? t('OpenMenu') : t('CloseMenu')"
             matIconButton
             (click)="toggle()">
             <mat-icon>menu</mat-icon>
@@ -268,7 +269,7 @@ type SidenavState = 'expanded' | 'collapsed' | 'pinned';
   `
 })
 export class StudioLayout {
-  state = signal<SidenavState>('collapsed');
+  state = signal<SidenavState>(localStorage.getItem('studio-sidenav') === 'pinned' ? 'pinned' : 'collapsed');
   mode = computed<MatDrawerMode>(() => (this.state() === 'expanded' ? 'over' : 'side'));
 
   searchTerm = signal('');
@@ -288,7 +289,7 @@ export class StudioLayout {
 
   constructor() {
     effect(() => {
-      // local storage later
+      localStorage.setItem('studio-sidenav', this.state());
     });
   }
 

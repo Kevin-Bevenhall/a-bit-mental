@@ -8,6 +8,7 @@ export class LocalizationService {}
 export const TRANSLATIONS = {
   Cancel: { sv: 'Avbryt' },
   Close: { sv: 'Stäng' },
+  CloseMenu: { en: 'Close menu', sv: 'Stäng meny' },
   Create: { sv: 'Skapa' },
   Information: { sv: 'Information' },
   Save: { sv: 'Spara' },
@@ -15,14 +16,21 @@ export const TRANSLATIONS = {
   Search: { sv: 'Sök' },
   Products: { sv: 'Produkter' },
   Orders: { sv: 'Ordrar' },
+  OpenMenu: { en: 'Open menu', sv: 'Öppna meny' },
   PinMenu: { en: 'Pin menu', sv: 'Fäst meny' },
+  Price: { sv: 'Pris' },
   UnpinMenu: { en: 'Unpin menu', sv: 'Lossa meny' },
   UnsavedChanges: { en: 'Unsaved changes', sv: 'Osparade ändringar' },
   UnsavedChangesConfirm: {
     en: 'There are unsaved changes, are you sure you want to discard them?',
     sv: 'Det finns osparade ändringar, är du säker på att du vill lämna? '
   },
-  Yes: { sv: 'Ja' }
+  Yes: { sv: 'Ja' },
+  NameSv: { en: 'Name (sv)', sv: 'Namn (sv)' },
+  NameEn: { en: 'Name (en)', sv: 'Namn (eng)' },
+  Status: { sv: 'Status' },
+  SelectAll: { en: 'Select all', sv: 'Markera alla' },
+  SelectRow: { en: 'Select row', sv: 'Markera rad' }
 } satisfies Record<string, TranslationText>;
 
 export type TranslationText = { sv: string; en?: string };

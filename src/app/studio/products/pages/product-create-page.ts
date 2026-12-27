@@ -1,7 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { Product } from '@shared/api/product.types';
-import { DataForm } from '@shared/components/form/components/data-form/data-form';
-import { DataFormLayout } from '@shared/components/form/components/data-form/data-form.types';
+import { DataForm } from '@shared/components/data-form/data-form';
+import { DataFormLayout } from '@shared/components/data-form/data-form.types';
 import { ProductQueries } from '@studio/products/_data-access/product.queries';
 
 @Component({

@@ -13,21 +13,21 @@ import {
   SchemaPathTree,
   submit
 } from '@angular/forms/signals';
-import { MatAnchor } from '@angular/material/button';
+import { MatButtonModule } from '@angular/material/button';
 import { MatExpansionModule } from '@angular/material/expansion';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
-import { DataFieldValue, DataFormLayout } from '@shared/components/form/components/data-form/data-form.types';
-import { TextField } from '@shared/components/form/fields/text-field';
-import { TextareaField } from '@shared/components/form/fields/textarea-field';
+import { NumberField } from '@shared/components/_form/fields/number-field';
+import { TextField } from '@shared/components/_form/fields/text-field';
+import { TextareaField } from '@shared/components/_form/fields/textarea-field';
+import { DataFieldValue, DataFormLayout } from '@shared/components/data-form/data-form.types';
 import { BaseDataQueries } from '@shared/queries/base-data.queries';
 import { UnsavedChangesService } from '@shared/services/unsaved-changes.service';
 import { tryCatch } from '@shared/utils/try-catch';
 import { injectMutation } from '@tanstack/angular-query';
-import { NumberField } from '../../fields/number-field';
 
 @Component({
-  imports: [FormRoot, TranslocoDirective, MatExpansionModule, TextField, TextareaField, NumberField, MatAnchor],
+  imports: [FormRoot, TranslocoDirective, MatExpansionModule, TextField, TextareaField, NumberField, MatButtonModule],
   selector: 'app-data-form',
   styleUrl: './data-form.scss',
   templateUrl: './data-form.html'
