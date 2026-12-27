@@ -41,6 +41,7 @@ import { TranslocoDirective } from '@jsverse/transloco';
       </button>
       <button
         matButton="text"
+        class="destructive"
         [disabled]="selectionCount() < 1"
         (click)="deleteClicked.emit()">
         {{ t('Delete') }}
