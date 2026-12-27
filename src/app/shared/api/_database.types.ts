@@ -57,7 +57,7 @@ export type Database = {
           height_note_sv?: string | null
           id?: never
           image_count?: number
-          is_active?: boolean
+          is_active?: never
           length?: number | null
           length_note_en?: string | null
           length_note_sv?: string | null
@@ -85,7 +85,7 @@ export type Database = {
           height_note_sv?: string | null
           id?: never
           image_count?: number
-          is_active?: boolean
+          is_active?: never
           length?: number | null
           length_note_en?: string | null
           length_note_sv?: string | null
@@ -111,7 +111,7 @@ export type Database = {
     }
     Enums: {
       product_category: "bag" | "accessory" | "decor"
-      product_status: "draft" | "active" | "sold" | "discontinued"
+      product_status: "draft" | "published" | "sold" | "discontinued"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -240,7 +240,7 @@ export const Constants = {
   public: {
     Enums: {
       product_category: ["bag", "accessory", "decor"],
-      product_status: ["draft", "active", "sold", "discontinued"],
+      product_status: ["draft", "published", "sold", "discontinued"],
     },
   },
 } as const
