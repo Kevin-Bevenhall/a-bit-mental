@@ -1,5 +1,12 @@
 :host {
-  display: block;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  gap: 16px;
+}
+
+.table-container {
   flex: 1;
   min-height: 0;
   overflow: auto;
@@ -20,6 +27,7 @@ td {
 }
 
 th {
+  z-index: 1;
   width: var(--column-width);
   top: 0;
   position: sticky;

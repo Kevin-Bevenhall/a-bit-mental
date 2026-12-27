@@ -1,15 +1,16 @@
-import { Component, inject, input, signal } from '@angular/core';
+import { Component, computed, inject, input, signal } from '@angular/core';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatIconModule } from '@angular/material/icon';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { DataGridColumn, features } from '@shared/components/data-grid/data-grid.types';
 import { BaseDataQueries } from '@shared/queries/base-data.queries';
-import { injectQuery } from '@tanstack/angular-query';
+import { injectMutation, injectQuery } from '@tanstack/angular-query';
 import { FlexRender, injectTable, SortingState } from '@tanstack/angular-table';
+import { DataGridToolbar } from './components/data-grid-toolbar';
 
 @Component({
-  imports: [FlexRender, MatIconModule, TranslocoDirective, MatCheckboxModule],
+  imports: [FlexRender, MatIconModule, TranslocoDirective, MatCheckboxModule, DataGridToolbar],
   selector: 'app-data-grid',
   styleUrl: './data-grid.scss',
   templateUrl: './data-grid.html'
@@ -20,6 +21,8 @@ export class DataGrid<T extends { id: number }, TCreate extends object, TUpdate 
 
   queries = input.required<BaseDataQueries<T, TCreate, TUpdate>>();
   columns = input.required<DataGridColumn<T>[]>();
+
+  private deleteMutation = injectMutation(() => this.queries().delete());
 
   sorting = signal<SortingState>([]);
   list = injectQuery(() => this.queries().list(this.sorting()));
@@ -39,7 +42,26 @@ export class DataGrid<T extends { id: number }, TCreate extends object, TUpdate 
     }
   }));
 
-  open(id: number) {
-    this.router.navigate([id], { relativeTo: this.route.parent });
+  includeInactive = signal(false);
+  selectedIds = computed(() => this.table.getSelectedRowIds().map(Number));
+
+  openSelected(id?: number) {
+    if (id === undefined && this.selectedIds().length !== 1) return;
+
+    const target = id ?? this.selectedIds()[0];
+
+    this.router.navigate([target], { relativeTo: this.route.parent });
+  }
+
+  refetch() {
+    this.list.refetch();
+  }
+
+  create() {
+    this.router.navigate(['create'], { relativeTo: this.route.parent });
+  }
+
+  deleteSelection() {
+    // delete selection later
   }
 }
