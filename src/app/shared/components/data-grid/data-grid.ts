@@ -1,6 +1,7 @@
 import { Component, computed, debounced, inject, input, signal } from '@angular/core';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatIconModule } from '@angular/material/icon';
+import { MatMenuModule } from '@angular/material/menu';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { DataGridColumn, features } from '@shared/components/data-grid/data-grid.types';
@@ -10,7 +11,7 @@ import { FlexRender, injectTable, SortingState } from '@tanstack/angular-table';
 import { DataGridToolbar } from './components/data-grid-toolbar';
 
 @Component({
-  imports: [FlexRender, MatIconModule, TranslocoDirective, MatCheckboxModule, DataGridToolbar],
+  imports: [FlexRender, MatIconModule, TranslocoDirective, MatCheckboxModule, DataGridToolbar, MatMenuModule],
   selector: 'app-data-grid',
   styleUrl: './data-grid.scss',
   templateUrl: './data-grid.html'
@@ -27,6 +28,7 @@ export class DataGrid<T extends { id: number }, TCreate extends object, TUpdate 
 
   includeInactive = signal(false);
   sorting = signal<SortingState>([]);
+  optionFilters = signal<Record<string, string[]>>({});
   filters = signal<Record<string, string>>({});
   debouncedFilters = debounced(this.filters, 300);
 
@@ -34,7 +36,8 @@ export class DataGrid<T extends { id: number }, TCreate extends object, TUpdate 
     this.queries().list({
       includeInactive: this.includeInactive(),
       sorting: this.sorting(),
-      filters: this.debouncedFilters.value()
+      filters: this.debouncedFilters.value(),
+      optionFilters: this.optionFilters()
     })
   );
 
@@ -75,8 +78,8 @@ export class DataGrid<T extends { id: number }, TCreate extends object, TUpdate 
     // delete selection later
   }
 
-  isFilterable(column: string) {
-    return this.columns().some((c) => c.accessorKey === column && c.allowFiltering !== false);
+  getColumn(id: string) {
+    return this.columns().find((c) => c.accessorKey === id);
   }
 
   setFilter(column: string, text: string) {
@@ -84,8 +87,23 @@ export class DataGrid<T extends { id: number }, TCreate extends object, TUpdate 
     this.table.setRowSelection({});
   }
 
+  setOptionFilter(column: string, options: string[]) {
+    this.optionFilters.update((filters) => ({ ...filters, [column]: options }));
+    this.table.setRowSelection({});
+  }
+
+  toggleOption(column: string, option: string) {
+    const selected = this.optionFilters()[column] ?? [];
+
+    this.setOptionFilter(
+      column,
+      selected.includes(option) ? selected.filter((o) => o !== option) : [...selected, option]
+    );
+  }
+
   toggleColumn(column: string) {
     this.table.getColumn(column)?.toggleVisibility();
     if (this.filters()[column]) this.setFilter(column, '');
+    if (this.optionFilters()[column]?.length) this.setOptionFilter(column, []);
   }
 }

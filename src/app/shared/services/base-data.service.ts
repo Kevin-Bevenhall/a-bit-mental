@@ -10,6 +10,7 @@ export type ListParams = {
   sorting?: SortingState;
   includeInactive?: boolean;
   filters?: Record<string, string>;
+  optionFilters?: Record<string, string[]>;
 };
 
 export abstract class BaseDataService<
@@ -23,7 +24,9 @@ export abstract class BaseDataService<
 
   protected abstract tableName: TableName;
 
-  async getAll({ sorting = [], includeInactive = false, filters = {} }: ListParams = {}): Promise<T[]> {
+  async getAll({ sorting = [], includeInactive = false, filters = {}, optionFilters = {} }: ListParams = {}): Promise<
+    T[]
+  > {
     let query = this.db.from(this.tableName).select('*');
 
     if (!includeInactive) {
@@ -33,6 +36,12 @@ export abstract class BaseDataService<
     for (const [column, text] of Object.entries(filters)) {
       if (text.trim()) {
         query = query.ilike(column, `%${text.trim()}%`);
+      }
+    }
+
+    for (const [column, options] of Object.entries(optionFilters)) {
+      if (options.length) {
+        query = query.in(column, options);
       }
     }
 

@@ -6,6 +6,7 @@ export type Language = 'en' | 'sv';
 export class LocalizationService {}
 
 export const TRANSLATIONS = {
+  All: { sv: 'Alla' },
   ChooseColumns: { en: 'Choose columns', sv: 'Välj kolumner' },
   IncludeInactive: { en: 'Include inactive', sv: 'Inkludera inaktiva' },
   Delete: { sv: 'Ta bort' },

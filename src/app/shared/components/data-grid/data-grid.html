@@ -51,15 +51,13 @@
                     </mat-icon>
                   }
                 </button>
-                @if (!$last) {
-                  <span
-                    class="resize-handle"
-                    [class.active]="header.column.getIsResizing()"
-                    (mousedown)="header.getResizeHandler()($event)"
-                    (touchstart)="header.getResizeHandler()($event)"
-                    (dblclick)="header.column.resetSize()">
-                  </span>
-                }
+                <span
+                  class="resize-handle"
+                  [class.active]="header.column.getIsResizing()"
+                  (mousedown)="header.getResizeHandler()($event)"
+                  (touchstart)="header.getResizeHandler()($event)"
+                  (dblclick)="header.column.resetSize()">
+                </span>
               </th>
             }
           </tr>
@@ -67,8 +65,33 @@
         <tr class="filter-row">
           <td></td>
           @for (column of table.getVisibleLeafColumns(); track column.id) {
+            @let settings = getColumn(column.id);
             <td>
-              @if (isFilterable(column.id)) {
+              @if (settings?.options; as options) {
+                @let selected = optionFilters()[column.id] ?? [];
+                <button
+                  type="button"
+                  [attr.aria-labelledby]="'column-' + column.id + ' filter-' + column.id"
+                  [matMenuTriggerFor]="optionMenu">
+                  <span [id]="'filter-' + column.id">
+                    {{ selected.map((option) => t(option)).join(', ') }}
+                  </span>
+                  <mat-icon>arrow_drop_down</mat-icon>
+                </button>
+
+                <mat-menu #optionMenu="matMenu">
+                  @for (option of options; track option) {
+                    <button
+                      mat-menu-item
+                      role="menuitemcheckbox"
+                      [attr.aria-checked]="selected.includes(option)"
+                      (click)="toggleOption(column.id, option); $event.stopPropagation()">
+                      <mat-icon>{{ selected.includes(option) ? 'check_box' : 'check_box_outline_blank' }}</mat-icon>
+                      <span>{{ t(option) }}</span>
+                    </button>
+                  }
+                </mat-menu>
+              } @else if (settings?.allowFiltering !== false) {
                 <mat-icon>search</mat-icon>
                 <input
                   #filter

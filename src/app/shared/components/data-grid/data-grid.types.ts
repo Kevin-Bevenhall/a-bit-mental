@@ -21,4 +21,5 @@ export type DataGridColumn<T extends object> = ColumnDef<typeof features, T> & {
   header: string;
   visible?: boolean;
   allowFiltering?: boolean;
+  options?: readonly string[];
 };

@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
-import { Product } from '@shared/api/product.types';
+import { Product, PRODUCT_STATUSES } from '@shared/api/product.types';
 import { DataGrid } from '@shared/components/data-grid/data-grid';
 import { DataGridColumn } from '@shared/components/data-grid/data-grid.types';
 import { ProductQueries } from '@studio/products/_data-access/product.queries';
@@ -34,7 +34,8 @@ export class ProductListPage {
     {
       accessorKey: 'status',
       header: 'Status',
-      size: 150
+      size: 150,
+      options: PRODUCT_STATUSES
     },
     {
       accessorKey: 'from_description_en',
