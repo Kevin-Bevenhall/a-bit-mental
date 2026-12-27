@@ -33,7 +33,10 @@ export class DataGrid<T extends { id: number }, TCreate extends object, TUpdate 
     defaultColumn: { minSize: 80 },
     getRowId: (row) => String(row.id),
     state: { sorting: this.sorting() },
-    onSortingChange: (next) => (typeof next === 'function' ? this.sorting.update(next) : this.sorting.set(next))
+    onSortingChange: (next) => (typeof next === 'function' ? this.sorting.update(next) : this.sorting.set(next)),
+    initialState: {
+      columnVisibility: Object.fromEntries(this.columns().map((c) => [c.accessorKey, c.visible ?? true]))
+    }
   }));
 
   open(id: number) {

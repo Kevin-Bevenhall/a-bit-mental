@@ -2,6 +2,7 @@ import {
   ColumnDef,
   columnResizingFeature,
   columnSizingFeature,
+  columnVisibilityFeature,
   rowSelectionFeature,
   rowSortingFeature,
   tableFeatures
@@ -11,7 +12,11 @@ export const features = tableFeatures({
   rowSortingFeature,
   columnSizingFeature,
   rowSelectionFeature,
-  columnResizingFeature
+  columnResizingFeature,
+  columnVisibilityFeature
 });
 
-export type DataGridColumn<T extends object> = ColumnDef<typeof features, T>;
+export type DataGridColumn<T extends object> = ColumnDef<typeof features, T> & {
+  accessorKey: keyof T & string;
+  visible?: boolean;
+};

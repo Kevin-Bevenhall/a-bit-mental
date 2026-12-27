@@ -109,15 +109,17 @@ th button .sort-icon.active {
 .resize-handle {
   position: absolute;
   top: 0;
+  height: 100%;
   right: 0;
   width: 8px;
-  height: 100%;
   cursor: col-resize;
   touch-action: none;
   user-select: none;
+  border-right: 2px solid var(--mat-sys-outline-variant);
 
   &:hover,
-  &.active {
-    border-right: 2px solid var(--mat-sys-primary);
+  &:active {
+    border-color: var(--mat-sys-primary);
+    border-width: 3px;
   }
 }
