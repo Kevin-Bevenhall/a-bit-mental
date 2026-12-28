@@ -6,7 +6,7 @@ import { LocalStorageService } from '@shared/services/local-storage.service';
 export class ThemeService {
   private storage = inject(LocalStorageService);
 
-  theme = signal<Theme>(this.storage.get<Theme>('theme') ?? 'azure');
+  readonly theme = signal<Theme>(this.storage.get<Theme>('theme') ?? 'azure');
 
   constructor() {
     effect(() => {

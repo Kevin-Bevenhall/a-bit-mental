@@ -8,6 +8,7 @@ import { MutationCache, provideTanStackQuery, QueryCache, QueryClient } from '@t
 import { withDevtools } from '@tanstack/angular-query-devtools';
 import { routes } from './app.routes';
 import { TranslocoHttpLoader } from './core/services/transloco-loader';
+import { LANGAUGES } from '@shared/api/language.types';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -34,7 +35,7 @@ export const appConfig: ApplicationConfig = {
     provideHttpClient(),
     provideTransloco({
       config: {
-        availableLangs: ['en', 'sv'],
+        availableLangs: [...LANGAUGES],
         defaultLang: 'en',
         // Remove this option if your application doesn't support changing language in runtime.
         reRenderOnLangChange: true,

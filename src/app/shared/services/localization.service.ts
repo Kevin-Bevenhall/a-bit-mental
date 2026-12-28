@@ -1,9 +1,24 @@
-import { Service } from '@angular/core';
-
-export type Language = 'en' | 'sv';
+import { computed, effect, inject, Service } from '@angular/core';
+import { TranslocoService } from '@jsverse/transloco';
+import { Constants, Enums } from '@shared/api/_database.types';
+import { Language } from '@shared/api/language.types';
 
 @Service()
-export class LocalizationService {}
+export class LocalizationService {
+  private transloco = inject(TranslocoService);
+
+  readonly language = computed(() => this.transloco.activeLang() as Language);
+
+  setLanguage(language: Language) {
+    this.transloco.setActiveLang(language);
+  }
+
+  constructor() {
+    effect(() => (document.documentElement.lang = this.language()));
+  }
+}
+
+export type TranslationText = { sv: string; en?: string };
 
 export const TRANSLATIONS = {
   All: { sv: 'Alla' },
@@ -89,5 +104,3 @@ export const TRANSLATIONS = {
   Measurements: { sv: 'Mått' },
   MeasurementNotes: { en: 'Measurement notes', sv: 'Måttanteckningar' }
 } satisfies Record<string, TranslationText>;
-
-export type TranslationText = { sv: string; en?: string };

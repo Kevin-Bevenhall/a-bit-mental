@@ -23,4 +23,14 @@ export class AuthService {
     const { error } = await this.client.auth.signOut();
     return error;
   }
+
+  async isSignedIn(): Promise<boolean> {
+    const { data } = await this.client.auth.getSession();
+    return data.session !== null;
+  }
+
+  async isAdmin() {
+    const { data } = await this.client.auth.getSession();
+    return data.session?.user.app_metadata['role'] === 'admin';
+  }
 }
