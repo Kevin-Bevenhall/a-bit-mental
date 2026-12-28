@@ -1,18 +1,9 @@
 import { JsonPipe } from '@angular/common';
-import { Component, inject } from '@angular/core';
-import { AuthService } from '@core/services/auth.service';
+import { Component } from '@angular/core';
 
 @Component({
   imports: [JsonPipe],
   selector: 'app-order-list-page',
-  template: `
-    @if (authService.user(); as user) {
-      <pre>
-      {{ user | json }}
-    </pre>
-    }
-  `
+  template: ``
 })
-export class OrderListPage {
-  protected authService = inject(AuthService);
-}
+export class OrderListPage {}
