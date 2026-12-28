@@ -26,6 +26,7 @@ import { UnsavedChangesService } from '@shared/services/unsaved-changes.service'
 import { tryCatch } from '@shared/utils/try-catch';
 import { injectMutation } from '@tanstack/angular-query';
 import { SelectField } from './fields/select-field';
+import { upperFirst } from 'lodash-es';
 
 @Component({
   imports: [
@@ -47,6 +48,8 @@ export class DataForm<T extends { id: number }, TCreate extends object, TUpdate 
   private router = inject(Router);
   private unsavedChangesService = inject(UnsavedChangesService);
   private destroyRef = inject(DestroyRef);
+
+  protected upperFirst = upperFirst;
 
   formLayout = input.required<DataFormLayout<T>>();
   baseData = input<Partial<T>>({});

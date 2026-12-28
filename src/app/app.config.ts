@@ -35,7 +35,7 @@ export const appConfig: ApplicationConfig = {
     provideTransloco({
       config: {
         availableLangs: ['en', 'sv'],
-        defaultLang: 'sv',
+        defaultLang: 'en',
         // Remove this option if your application doesn't support changing language in runtime.
         reRenderOnLangChange: true,
         prodMode: !isDevMode()
@@ -56,7 +56,8 @@ export const appConfig: ApplicationConfig = {
       const showError = ({ errorMessage = 'SomethingWentWrong', entityName = '' } = {}) => {
         const entity = transloco.translate(entityName).toLowerCase();
         snackbar.open(transloco.translate(errorMessage, { entity }), transloco.translate('Close'), {
-          panelClass: 'error'
+          panelClass: 'error',
+          duration: 10000
         });
       };
 

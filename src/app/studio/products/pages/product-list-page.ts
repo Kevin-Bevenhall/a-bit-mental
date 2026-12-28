@@ -4,7 +4,6 @@ import { Product, PRODUCT_CATEGORIES, PRODUCT_STATUSES } from '@shared/api/produ
 import { DataGrid } from '@shared/components/data-grid/data-grid';
 import { DataGridColumn } from '@shared/components/data-grid/data-grid.types';
 import { ListPageLayout } from '@shared/layouts/list-page-layout/list-page-layout';
-import { formatPrice } from '@shared/utils/format';
 import { toSortedOptions } from '@shared/utils/options';
 import { ProductQueries } from '@studio/products/_data-access/product.queries';
 
@@ -47,9 +46,9 @@ export class ProductListPage {
     },
     {
       accessorKey: 'price',
-      header: 'Price',
+      header: 'PriceSek',
       allowFiltering: false,
-      cell: (i) => formatPrice(i.getValue<number>())
+      cell: (i) => i.getValue<number>().toLocaleString('sv-SE')
     },
     {
       accessorKey: 'fromDescriptionSv',

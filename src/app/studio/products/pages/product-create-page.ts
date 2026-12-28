@@ -33,33 +33,28 @@ export class ProductCreatePage {
       fields: [
         {
           key: 'nameSv',
-          label: 'NameSv',
           kind: 'text',
           required: true
         },
         {
           key: 'nameEn',
-          label: 'NameEn',
           kind: 'text',
           required: true
         },
         {
           key: 'price',
-          label: 'Price',
           kind: 'number',
           suffix: 'SEK',
           required: true
         },
         {
           key: 'status',
-          label: 'Status',
           kind: 'select',
           options: toSortedOptions(PRODUCT_STATUSES),
           disabled: true
         },
         {
           key: 'category',
-          label: 'Category',
           kind: 'select',
           options: toSortedOptions(PRODUCT_CATEGORIES)
         }
@@ -70,27 +65,85 @@ export class ProductCreatePage {
       fields: [
         {
           key: 'fromDescriptionSv',
-          label: 'FromDescriptionSv',
           kind: 'textarea',
           maxLength: 500
         },
         {
           key: 'toDescriptionSv',
-          label: 'ToDescriptionSv',
           kind: 'textarea',
           maxLength: 500
         },
         {
           key: 'fromDescriptionEn',
-          label: 'FromDescriptionEn',
           kind: 'textarea',
           maxLength: 500
         },
         {
           key: 'toDescriptionEn',
-          label: 'ToDescriptionEn',
           kind: 'textarea',
           maxLength: 500
+        }
+      ]
+    },
+    {
+      title: 'Measurements',
+      fields: [
+        {
+          key: 'length',
+          kind: 'number',
+          suffix: 'cm'
+        },
+        {
+          key: 'width',
+          kind: 'number',
+          suffix: 'cm'
+        },
+        {
+          key: 'height',
+          kind: 'number',
+          suffix: 'cm'
+        },
+        {
+          key: 'depth',
+          kind: 'number',
+          suffix: 'cm'
+        }
+      ]
+    },
+    {
+      title: 'MeasurementNotes',
+      fields: [
+        {
+          key: 'lengthNoteSv',
+          kind: 'text'
+        },
+        {
+          key: 'lengthNoteEn',
+          kind: 'text'
+        },
+        {
+          key: 'widthNoteSv',
+          kind: 'text'
+        },
+        {
+          key: 'widthNoteEn',
+          kind: 'text'
+        },
+        {
+          key: 'heightNoteSv',
+          kind: 'text'
+        },
+        {
+          key: 'heightNoteEn',
+          kind: 'text'
+        },
+        {
+          key: 'depthNoteSv',
+          kind: 'text'
+        },
+        {
+          key: 'depthNoteEn',
+          kind: 'text'
         }
       ]
     }

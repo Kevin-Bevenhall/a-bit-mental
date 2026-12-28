@@ -12,20 +12,21 @@
         <div class="fields">
           @for (item of section.fields; track item.key; let firstField = $first) {
             @let field = $any(form)[item.key];
+            @let label = t(item.label ?? upperFirst(item.key));
             @let focusInitial = firstSection && firstField;
 
             @switch (item.kind) {
               @case ('text') {
                 <app-text-field
                   [field]="field"
-                  [label]="t(item.label)"
+                  [label]="label"
                   [focusInitial]="focusInitial">
                 </app-text-field>
               }
               @case ('textarea') {
                 <app-textarea-field
                   [field]="field"
-                  [label]="t(item.label)"
+                  [label]="label"
                   [maxLength]="item.maxLength"
                   [focusInitial]="focusInitial">
                 </app-textarea-field>
@@ -33,7 +34,7 @@
               @case ('number') {
                 <app-number-field
                   [field]="field"
-                  [label]="t(item.label)"
+                  [label]="label"
                   [prefix]="item.prefix"
                   [suffix]="item.suffix"
                   [focusInitial]="focusInitial">
@@ -42,7 +43,7 @@
               @case ('select') {
                 <app-select-field
                   [field]="field"
-                  [label]="t(item.label)"
+                  [label]="label"
                   [options]="item.options"
                   [focusInitial]="focusInitial">
                 </app-select-field>
