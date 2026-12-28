@@ -3,7 +3,7 @@ import { Product, PRODUCT_CATEGORIES, PRODUCT_STATUSES } from '@shared/api/produ
 import { DataForm } from '@shared/components/data-form/data-form';
 import { DataFormLayout } from '@shared/components/data-form/data-form.types';
 import { CreatePageLayout } from '@shared/layouts/create-page-layout/create-page-layout';
-import { toOptions, toSortedOptions } from '@shared/utils/options';
+import { toSortedOptions } from '@shared/utils/options';
 import { ProductQueries } from '@studio/products/_data-access/product.queries';
 
 @Component({
@@ -54,7 +54,7 @@ export class ProductCreatePage {
           key: 'status',
           label: 'Status',
           kind: 'select',
-          options: toOptions(PRODUCT_STATUSES),
+          options: toSortedOptions(PRODUCT_STATUSES),
           disabled: true
         },
         {

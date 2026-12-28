@@ -1,4 +1,4 @@
-import { Component, computed, inject, input } from '@angular/core';
+import { Component, inject, input } from '@angular/core';
 import { Product, PRODUCT_CATEGORIES, PRODUCT_STATUSES } from '@shared/api/product.types';
 import { DataForm } from '@shared/components/data-form/data-form';
 import { DataFormLayout } from '@shared/components/data-form/data-form.types';
@@ -10,7 +10,7 @@ import { ProductQueries } from '@studio/products/_data-access/product.queries';
   imports: [DataForm, DetailPageLayout],
   selector: 'app-product-detail-page',
   template: `
-    <app-detail-page-layout [heading]="productName()">
+    <app-detail-page-layout [heading]="product().nameSv">
       <app-data-form
         mode="detail"
         [queries]="productQueries"
@@ -25,8 +25,6 @@ export class ProductDetailPage {
 
   product = input.required<Product>();
 
-  productName = computed(() => this.product().nameSv);
-
   formLayout: DataFormLayout<Product> = [
     {
       title: 'Information',
@@ -34,8 +32,7 @@ export class ProductDetailPage {
         {
           key: 'nameSv',
           label: 'NameSv',
-          kind: 'text',
-          required: true
+          kind: 'text'
         },
         {
           key: 'nameEn',

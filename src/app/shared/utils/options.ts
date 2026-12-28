@@ -12,9 +12,9 @@ const OPTION_ICONS: Record<string, OptionIcon> = {
   sold: { icon: 'square', color: 'oklch(0.63 0.23 304)', filled: true }, // purple-500
   discontinued: { icon: 'square', color: 'oklch(0.64 0.21 25)', filled: true }, // red-500
 
-  bag: { icon: 'shopping_bag', color: '#a855f7' },
-  accessory: { icon: 'diamond', color: '#0d9488' },
-  decor: { icon: 'chair', color: '#d9730d' }
+  bag: { icon: 'shopping_bag', color: 'oklch(0.70 0.19 48)' },
+  accessory: { icon: 'diamond', color: 'oklch(0.70 0.15 162)' },
+  decor: { icon: 'chair', color: 'oklch(0.66 0.21 354)' }
 } satisfies Record<ProductStatus | ProductCategory, OptionIcon>;
 
 export function toOptions(values: readonly string[]): SelectOption[] {

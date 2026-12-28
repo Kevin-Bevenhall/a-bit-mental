@@ -20,6 +20,7 @@ export const TRANSLATIONS = {
   Save: { sv: 'Spara' },
   SaveAndClose: { en: 'Save and close', sv: 'Spara och stäng' },
   Search: { sv: 'Sök' },
+  Product: { sv: 'Produkt' },
   Products: { sv: 'Produkter' },
   Orders: { sv: 'Ordrar' },
   OpenMenu: { en: 'Open menu', sv: 'Öppna meny' },
@@ -78,7 +79,12 @@ export const TRANSLATIONS = {
   },
   CreateProduct: { en: 'Create product', sv: 'Skapa produkt' },
   None: { sv: 'Ingen' },
-  Clear: { sv: 'Rensa' }
+  Clear: { sv: 'Rensa' },
+  SomethingWentWrong: { en: 'Something went wrong', sv: 'Något gick fel' },
+  LoadFailed: { en: 'Could not load {{ entity }}', sv: 'Kunde inte ladda {{ entity }}' },
+  SaveFailed: { en: 'Could not save {{ entity }}', sv: 'Kunde inte spara {{ entity }}' },
+  CreateFailed: { en: 'Could not create {{ entity }}', sv: 'Kunde inte skapa {{ entity }}' },
+  DeleteFailed: { en: 'Could not delete {{ entity }}', sv: 'Kunde inte ta bort {{ entity }}' }
 } satisfies Record<string, TranslationText>;
 
 export type TranslationText = { sv: string; en?: string };

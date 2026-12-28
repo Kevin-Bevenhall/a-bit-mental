@@ -19,14 +19,16 @@ export abstract class BaseDataQueries<
     return queryOptions({
       queryKey: [this.queryKey, 'list', params] as const,
       queryFn: () => this.dataService.getAll(params),
-      placeholderData: keepPreviousData
+      placeholderData: keepPreviousData,
+      meta: { errorMessage: 'LoadFailed', entityName: this.entityName }
     });
   };
 
   detail = (id: number) => {
     return queryOptions({
       queryKey: [this.queryKey, 'detail', id] as const,
-      queryFn: () => this.dataService.getById(id)
+      queryFn: () => this.dataService.getById(id),
+      meta: { errorMessage: 'LoadFailed', entityName: this.entityName }
     });
   };
 
@@ -35,7 +37,8 @@ export abstract class BaseDataQueries<
   create = () => {
     return mutationOptions({
       mutationFn: (payload: TCreate) => this.dataService.create(payload),
-      onSuccess: () => this.queryClient.invalidateQueries({ queryKey: [this.queryKey, 'list'] })
+      onSuccess: () => this.queryClient.invalidateQueries({ queryKey: [this.queryKey, 'list'] }),
+      meta: { errorMessage: 'CreateFailed', entityName: this.entityName }
     });
   };
 
@@ -45,7 +48,8 @@ export abstract class BaseDataQueries<
       onSuccess: (updated, { id }) => {
         this.queryClient.setQueryData(this.detail(id).queryKey, updated);
         return this.queryClient.invalidateQueries({ queryKey: [this.queryKey, 'list'] });
-      }
+      },
+      meta: { errorMessage: 'SaveFailed', entityName: this.entityName }
     });
   };
 
@@ -57,7 +61,8 @@ export abstract class BaseDataQueries<
           this.queryClient.removeQueries({ queryKey: this.detail(id).queryKey });
         }
         return this.queryClient.invalidateQueries({ queryKey: [this.queryKey, 'list'] });
-      }
+      },
+      meta: { errorMessage: 'DeleteFailed', entityName: this.entityName }
     });
   };
 }

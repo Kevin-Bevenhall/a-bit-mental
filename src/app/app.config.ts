@@ -1,9 +1,10 @@
 import { provideHttpClient } from '@angular/common/http';
-import { ApplicationConfig, isDevMode, provideBrowserGlobalErrorListeners } from '@angular/core';
+import { ApplicationConfig, inject, isDevMode, provideBrowserGlobalErrorListeners } from '@angular/core';
+import { MatSnackBar } from '@angular/material/snack-bar';
 import { provideRouter, withComponentInputBinding, withRouterConfig } from '@angular/router';
-import { provideTransloco } from '@jsverse/transloco';
+import { provideTransloco, TranslocoService } from '@jsverse/transloco';
 import { provideTranslocoPersistLang } from '@jsverse/transloco-persist-lang';
-import { provideTanStackQuery, QueryClient } from '@tanstack/angular-query';
+import { MutationCache, provideTanStackQuery, QueryCache, QueryClient } from '@tanstack/angular-query';
 import { withDevtools } from '@tanstack/angular-query-devtools';
 import { routes } from './app.routes';
 import { TranslocoHttpLoader } from './core/services/transloco-loader';
@@ -42,21 +43,45 @@ export const appConfig: ApplicationConfig = {
       loader: TranslocoHttpLoader
     }),
     provideTranslocoPersistLang({
+      getLangFn: ({ cachedLang, browserLang, defaultLang }) =>
+        cachedLang ?? (browserLang === 'sv' ? 'sv' : defaultLang),
       storage: {
         useFactory: () => globalThis.localStorage
       }
     }),
-    provideTanStackQuery(
-      () =>
-        new QueryClient({
-          defaultOptions: {
-            queries: {
-              staleTime: 60_000,
-              retry: false
-            }
-          }
+    provideTanStackQuery(() => {
+      const snackbar = inject(MatSnackBar);
+      const transloco = inject(TranslocoService);
+
+      const showError = ({ errorMessage = 'SomethingWentWrong', entityName = '' } = {}) => {
+        const entity = transloco.translate(entityName).toLowerCase();
+        snackbar.open(transloco.translate(errorMessage, { entity }), transloco.translate('Close'), {
+          panelClass: 'error'
+        });
+      };
+
+      return new QueryClient({
+        queryCache: new QueryCache({
+          onError: (error, query) => showError(query.meta)
         }),
-      withDevtools()
-    )
+        mutationCache: new MutationCache({
+          onError: (error, variables, onMutateResult, mutation) => showError(mutation.meta)
+        }),
+        defaultOptions: {
+          queries: {
+            refetchOnWindowFocus: false,
+            retry: false,
+            staleTime: 60_000
+          }
+        }
+      });
+    }, withDevtools())
   ]
 };
+
+declare module '@tanstack/angular-query' {
+  interface Register {
+    queryMeta: { errorMessage?: string; entityName?: string };
+    mutationMeta: { errorMessage?: string; successMessage?: string; entityName?: string };
+  }
+}

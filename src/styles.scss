@@ -225,6 +225,16 @@ body {
   );
 }
 
+.error {
+  @include mat.snack-bar-overrides(
+    (
+      container-color: var(--mat-sys-error),
+      supporting-text-color: var(--mat-sys-on-error),
+      button-color: var(--mat-sys-on-error)
+    )
+  );
+}
+
 mat-icon.filled {
   font-variation-settings: 'FILL' 1;
 }
