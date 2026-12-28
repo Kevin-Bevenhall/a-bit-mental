@@ -11,6 +11,10 @@
   padding-block: 16px;
   background-color: var(--mat-sys-surface);
   border-top: 1px solid var(--mat-sys-outline-variant);
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: row;
+  gap: 6px;
 }
 
 form {

@@ -1,0 +1,230 @@
+// Include theming for Angular Material with `mat.theme()`.
+// This Sass mixin will define CSS variables that are used for styling Angular Material
+// components according to the Material 3 design spec.
+// Learn more about theming and how to use it for your application's
+// custom components at https://material.angular.dev/guide/theming
+@use '@angular/material' as mat;
+@use 'sass:list';
+
+$themes: (
+  'red': (
+    mat.$red-palette,
+    mat.$orange-palette
+  ),
+  'green': (
+    mat.$green-palette,
+    mat.$cyan-palette
+  ),
+  'blue': (
+    mat.$blue-palette,
+    mat.$violet-palette
+  ),
+  'yellow': (
+    mat.$yellow-palette,
+    mat.$orange-palette
+  ),
+  'cyan': (
+    mat.$cyan-palette,
+    mat.$blue-palette
+  ),
+  'magenta': (
+    mat.$magenta-palette,
+    mat.$violet-palette
+  ),
+  'orange': (
+    mat.$orange-palette,
+    mat.$yellow-palette
+  ),
+  'chartreuse': (
+    mat.$chartreuse-palette,
+    mat.$green-palette
+  ),
+  'spring-green': (
+    mat.$spring-green-palette,
+    mat.$cyan-palette
+  ),
+  'azure': (
+    mat.$azure-palette,
+    mat.$blue-palette
+  ),
+  'violet': (
+    mat.$violet-palette,
+    mat.$magenta-palette
+  ),
+  'rose': (
+    mat.$rose-palette,
+    mat.$magenta-palette
+  )
+);
+
+html {
+  height: 100%;
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$azure-palette,
+        tertiary: mat.$blue-palette
+      ),
+      typography: Inter,
+      density: 0
+    )
+  );
+
+  @each $name, $palettes in $themes {
+    &[data-theme='#{$name}'] {
+      @include mat.theme(
+        (
+          color: (
+            primary: list.nth($palettes, 1),
+            tertiary: list.nth($palettes, 2)
+          )
+        )
+      );
+    }
+  }
+}
+
+body {
+  // Default the application to a light color theme. This can be changed to
+  // `dark` to enable the dark color theme, or to `light dark` to defer to the
+  // user's system settings.
+  color-scheme: light dark;
+
+  // Set a default background, font and text colors for the application using
+  // Angular Material's system-level CSS variables. Learn more about these
+  // variables at https://material.angular.dev/guide/system-variables
+  background-color: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
+  font: var(--mat-sys-body-medium);
+
+  // Reset the user agent margin.
+  margin: 0;
+  height: 100%;
+}
+/* You can add global styles to this file, and also import other style files */
+
+:root {
+  @include mat.list-overrides(
+    (
+      active-indicator-shape: var(--mat-sys-corner-none)
+    )
+  );
+
+  @include mat.select-overrides(
+    (
+      disabled-trigger-text-color: var(--mat-sys-on-surface),
+      disabled-arrow-color: transparent
+    )
+  );
+}
+
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--mat-sys-outline-variant);
+  background-clip: padding-box;
+  border: 0 solid transparent;
+}
+
+::-webkit-scrollbar-thumb:horizontal {
+  border-width: 4px 0;
+}
+
+::-webkit-scrollbar-thumb:vertical {
+  border-width: 0 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--mat-sys-outline);
+}
+
+::-webkit-scrollbar-thumb:horizontal:hover {
+  border-width: 2px 0;
+}
+
+::-webkit-scrollbar-thumb:vertical:hover {
+  border-width: 0 2px;
+}
+
+// Firefox
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--mat-sys-outline) transparent;
+  }
+}
+
+.grid-column-menu.mat-mdc-menu-panel {
+  max-width: min(720px, calc(100vw - 32px));
+
+  .mat-mdc-menu-item[aria-checked='true'],
+  .mat-mdc-menu-item[aria-checked='true'] mat-icon {
+    color: var(--mat-sys-primary);
+  }
+
+  .mat-mdc-menu-content {
+    columns: 3 220px;
+  }
+
+  .mat-mdc-menu-item {
+    break-inside: avoid;
+  }
+}
+
+.destructive {
+  @include mat.button-overrides(
+    (
+      text-label-text-color: var(--mat-sys-error),
+      text-state-layer-color: var(--mat-sys-error),
+      text-ripple-color: color-mix(
+          in srgb,
+          var(--mat-sys-error) calc(var(--mat-sys-pressed-state-layer-opacity) * 100%),
+          transparent
+        ),
+
+      filled-container-color: var(--mat-sys-error),
+      filled-label-text-color: var(--mat-sys-on-error),
+      filled-state-layer-color: var(--mat-sys-on-error),
+      filled-ripple-color: color-mix(
+          in srgb,
+          var(--mat-sys-on-error) calc(var(--mat-sys-pressed-state-layer-opacity) * 100%),
+          transparent
+        ),
+      filled-progress-active-indicator-color: var(--mat-sys-on-error)
+    )
+  );
+
+  @include mat.icon-button-overrides(
+    (
+      icon-color: var(--mat-sys-error),
+      ripple-color: color-mix(
+          in srgb,
+          var(--mat-sys-error) calc(var(--mat-sys-pressed-state-layer-opacity) * 100%),
+          transparent
+        ),
+      state-layer-color: var(--mat-sys-error)
+    )
+  );
+}
+
+.error {
+  @include mat.snack-bar-overrides(
+    (
+      container-color: var(--mat-sys-error),
+      supporting-text-color: var(--mat-sys-on-error),
+      button-color: var(--mat-sys-on-error)
+    )
+  );
+}
+
+mat-icon.filled {
+  font-variation-settings: 'FILL' 1;
+}
