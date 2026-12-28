@@ -112,6 +112,19 @@ export type Database = {
     Enums: {
       product_category: "bag" | "accessory" | "decor"
       product_status: "draft" | "published" | "sold" | "discontinued"
+      theme:
+        | "azure"
+        | "blue"
+        | "cyan"
+        | "spring-green"
+        | "green"
+        | "chartreuse"
+        | "yellow"
+        | "orange"
+        | "red"
+        | "rose"
+        | "magenta"
+        | "violet"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -241,6 +254,20 @@ export const Constants = {
     Enums: {
       product_category: ["bag", "accessory", "decor"],
       product_status: ["draft", "published", "sold", "discontinued"],
+      theme: [
+        "azure",
+        "blue",
+        "cyan",
+        "spring-green",
+        "green",
+        "chartreuse",
+        "yellow",
+        "orange",
+        "red",
+        "rose",
+        "magenta",
+        "violet",
+      ],
     },
   },
 } as const

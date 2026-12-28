@@ -1,5 +1,5 @@
+import { Constants, Enums, Tables, TablesInsert, TablesUpdate } from '@shared/api/_database.types';
 import { CamelCasedProperties } from 'type-fest';
-import { Constants, Enums, Tables, TablesInsert, TablesUpdate } from './_database.types';
 
 export type Product = CamelCasedProperties<Tables<'products'>>;
 export type ProductCreate = CamelCasedProperties<TablesInsert<'products'>>;
