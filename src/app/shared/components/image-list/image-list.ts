@@ -1,39 +1,42 @@
 import { CdkDrag, CdkDropList, moveItemInArray } from '@angular/cdk/drag-drop';
 import { NgOptimizedImage } from '@angular/common';
-import { Component, inject, input, linkedSignal, numberAttribute } from '@angular/core';
+import { Component, computed, inject, input, linkedSignal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { ConfirmDialog, ConfirmDialogData } from '@shared/components/confirm-dialog';
+import { BaseDataQueries } from '@shared/queries/base-data.queries';
+import { BaseImageService } from '@shared/services/base-image.service';
 import { tryCatch } from '@shared/utils/try-catch';
-import { ProductImageService } from '@studio/products/_data-access/product-image.service';
-import { ProductQueries } from '@studio/products/_data-access/product.queries';
-import { injectMutation, injectQuery } from '@tanstack/angular-query';
+import { injectMutation } from '@tanstack/angular-query';
 import { firstValueFrom } from 'rxjs';
 
 @Component({
-  imports: [MatButtonModule, TranslocoDirective, MatIconModule, CdkDrag, CdkDropList, NgOptimizedImage],
-  selector: 'app-product-image-list-tab',
-  styleUrl: './product-image-list-tab.scss',
-  templateUrl: './product-image-list-tab.html'
+  imports: [MatIconModule, TranslocoDirective, MatButtonModule, CdkDrag, CdkDropList, NgOptimizedImage],
+  selector: 'app-image-list',
+  styleUrl: './image-list.scss',
+  templateUrl: './image-list.html'
 })
-export class ProductImageListTab {
-  private productQueries = inject(ProductQueries);
+export class ImageList<
+  T extends { id: number; imagePaths: string[] },
+  TCreate extends object,
+  TUpdate extends { imagePaths?: string[] }
+> {
   private dialog = inject(MatDialog);
-  protected productImageService = inject(ProductImageService);
 
-  public productId = input.required({ transform: numberAttribute });
+  queries = input.required<BaseDataQueries<T, TCreate, TUpdate>>();
+  imageService = input.required<BaseImageService>();
+  detailData = input.required<T>();
 
-  private product = injectQuery(() => this.productQueries.detail(this.productId()));
-
-  private update = injectMutation(() => this.productQueries.update());
+  private update = injectMutation(() => this.queries().update());
   private upload = injectMutation(() => ({
-    mutationFn: (files: File[]) => Promise.all(files.map((file) => this.productImageService.upload(file))),
+    mutationFn: (files: File[]) => Promise.all(files.map((file) => this.imageService().upload(file))),
     meta: { errorMessage: 'UploadFailed' }
   }));
 
-  imagePaths = linkedSignal(() => this.product.data()?.imagePaths ?? []);
+  private imagePaths = linkedSignal(() => this.detailData().imagePaths);
+  images = computed(() => this.imagePaths().map((path) => ({ path, url: this.imageService().getUrl(path, 'small') })));
 
   async move(from: number, to: number) {
     const paths = [...this.imagePaths()];
@@ -65,17 +68,21 @@ export class ProductImageListTab {
     const confirmed = await firstValueFrom(dialogRef.afterClosed());
     if (!confirmed) return;
 
-    const saved = await this.save(this.imagePaths().filter((other) => other !== path));
-    if (saved) await this.productImageService.delete([path]);
+    const paths = this.imagePaths().filter((x) => x !== path);
+    const saved = await this.save(paths);
+    if (saved) {
+      await this.imageService().delete([path]);
+    }
   }
 
   private async save(imagePaths: string[]) {
-    const before = this.imagePaths();
+    const previous = this.imagePaths();
     this.imagePaths.set(imagePaths);
 
-    const { error } = await tryCatch(this.update.mutateAsync({ id: this.productId(), payload: { imagePaths } }));
+    const payload = { imagePaths } as TUpdate;
+    const { error } = await tryCatch(this.update.mutateAsync({ id: this.detailData().id, payload }));
     if (error) {
-      this.imagePaths.set(before);
+      this.imagePaths.set(previous);
     }
 
     return !error;

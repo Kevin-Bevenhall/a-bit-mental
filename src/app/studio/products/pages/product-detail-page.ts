@@ -8,6 +8,7 @@ import { DetailPageLayout, TabItems } from '@shared/layouts/detail-page-layout/d
   selector: 'app-product-detail-page',
   template: `
     <app-detail-page-layout
+      width="wide"
       [heading]="product().name"
       [tabItems]="tabItems">
       <router-outlet />

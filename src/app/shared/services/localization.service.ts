@@ -100,6 +100,7 @@ export const TRANSLATIONS = {
   SaveFailed: { en: 'Could not save {{ entity }}', sv: 'Kunde inte spara {{ entity }}' },
   CreateFailed: { en: 'Could not create {{ entity }}', sv: 'Kunde inte skapa {{ entity }}' },
   DeleteFailed: { en: 'Could not delete {{ entity }}', sv: 'Kunde inte ta bort {{ entity }}' },
+  UploadFailed: { en: 'Upload failed', sv: 'Uppladdningen misslyckades' },
   Measurements: { sv: 'Mått' },
   MeasurementNotes: { en: 'Measurement notes', sv: 'Måttanteckningar' },
   Theme: { sv: 'Tema' },
@@ -129,13 +130,14 @@ export const TRANSLATIONS = {
   ShowPassword: { en: 'Show password', sv: 'Visa lösenord' },
   HidePassword: { en: 'Hide password', sv: 'Dölj lösenord' },
   WrongEmailOrPassword: { en: 'Wrong email or password', sv: 'Fel e-post eller lösenord' },
+  Image: { sv: 'Bild' },
   Images: { sv: 'Bilder' },
   Details: { sv: 'Detaljer' },
   Add: { sv: 'Lägg till' },
   MainImage: { en: 'Main image', sv: 'Omslag' },
   DeleteImage: { en: 'Delete image', sv: 'Ta bort bild' },
   DeleteImageConfirm: {
-    en: 'Are  you sure you want to delete the image?',
+    en: 'Are you sure you want to delete the image?',
     sv: 'Är du säker på att du vill ta bort bilden?'
   },
   MoveLeft: { en: 'Move left', sv: 'Flytta åt vänster' },

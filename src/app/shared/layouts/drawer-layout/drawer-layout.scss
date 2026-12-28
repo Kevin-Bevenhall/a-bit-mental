@@ -11,7 +11,7 @@ mat-drawer-container {
   @include mat.sidenav-overrides(
     (
       container-shape: var(--mat-sys-corner-none),
-      container-width: 400px,
+      container-width: auto,
       container-elevation-shadow: none,
       container-divider-color: transparent,
       container-background-color: var(--mat-sys-surface),
@@ -26,6 +26,8 @@ mat-drawer-container {
 mat-drawer {
   border-left: 1px solid var(--mat-sys-outline-variant);
   box-shadow: var(--mat-sys-level5);
+  min-width: min(400px, 100%);
+  max-width: 100%;
 }
 
 mat-drawer-content {

@@ -3,6 +3,19 @@
   flex-direction: column;
   gap: 16px;
   padding: 24px 24px 0;
+  max-width: 100%;
+}
+
+:host([data-width='narrow']) {
+  width: 400px;
+}
+
+:host([data-width='wide']) {
+  width: 600px;
+}
+
+:host([data-width='full']) {
+  width: 100vw;
 }
 
 .header {

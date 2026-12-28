@@ -30,7 +30,8 @@ export class ProductDetailTab {
         {
           key: 'name',
           label: 'Name',
-          kind: 'text'
+          kind: 'text',
+          required: true
         },
         {
           key: 'price',

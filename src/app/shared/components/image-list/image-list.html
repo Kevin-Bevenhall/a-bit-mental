@@ -19,12 +19,12 @@
     cdkDropList
     cdkDropListOrientation="mixed"
     (cdkDropListDropped)="move($event.previousIndex, $event.currentIndex)">
-    @for (path of imagePaths(); track path) {
+    @for (image of images(); track image.path) {
       <li cdkDrag>
         <div class="image">
           <img
             [alt]="t('Image') + ' ' + ($index + 1)"
-            [ngSrc]="productImageService.getUrl(path, 'small')"
+            [ngSrc]="image.url"
             fill
             priority />
           @if ($first) {
@@ -50,7 +50,7 @@
             matIconButton
             class="delete-button destructive"
             [attr.aria-label]="t('DeleteImage')"
-            (click)="remove(path)">
+            (click)="remove(image.path)">
             <mat-icon>delete</mat-icon>
           </button>
         </div>
