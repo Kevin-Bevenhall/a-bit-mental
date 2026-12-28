@@ -22,36 +22,117 @@ export class ProductDetailTab {
   protected productQueries = inject(ProductQueries);
 
   product = input.required<Product>();
-
   formLayout: DataFormLayout<Product> = [
     {
       title: 'Information',
       fields: [
         {
           key: 'name',
-          label: 'Name',
           kind: 'text',
           required: true
         },
         {
           key: 'price',
-          label: 'Price',
           kind: 'number',
           suffix: 'SEK',
           required: true
         },
         {
           key: 'status',
-          label: 'Status',
           kind: 'select',
-          required: true,
           options: toSortedOptions(PRODUCT_STATUSES)
         },
         {
           key: 'category',
-          label: 'Category',
           kind: 'select',
           options: toSortedOptions(PRODUCT_CATEGORIES)
+        }
+      ]
+    },
+    {
+      title: 'Descriptions',
+      fields: [
+        {
+          key: 'fromDescriptionSv',
+          kind: 'textarea',
+          maxLength: 500
+        },
+        {
+          key: 'toDescriptionSv',
+          kind: 'textarea',
+          maxLength: 500
+        },
+        {
+          key: 'fromDescriptionEn',
+          kind: 'textarea',
+          maxLength: 500
+        },
+        {
+          key: 'toDescriptionEn',
+          kind: 'textarea',
+          maxLength: 500
+        }
+      ]
+    },
+    {
+      title: 'Measurements',
+      fields: [
+        {
+          key: 'length',
+          kind: 'number',
+          suffix: 'cm'
+        },
+        {
+          key: 'width',
+          kind: 'number',
+          suffix: 'cm'
+        },
+        {
+          key: 'height',
+          kind: 'number',
+          suffix: 'cm'
+        },
+        {
+          key: 'depth',
+          kind: 'number',
+          suffix: 'cm'
+        }
+      ]
+    },
+    {
+      title: 'MeasurementNotes',
+      fields: [
+        {
+          key: 'lengthNoteSv',
+          kind: 'text'
+        },
+        {
+          key: 'lengthNoteEn',
+          kind: 'text'
+        },
+        {
+          key: 'widthNoteSv',
+          kind: 'text'
+        },
+        {
+          key: 'widthNoteEn',
+          kind: 'text'
+        },
+        {
+          key: 'heightNoteSv',
+          kind: 'text'
+        },
+        {
+          key: 'heightNoteEn',
+          kind: 'text'
+        },
+        {
+          key: 'depthNoteSv',
+          kind: 'text'
+        },
+        {
+          key: 'depthNoteEn',
+          kind: 'text'
         }
       ]
     }
