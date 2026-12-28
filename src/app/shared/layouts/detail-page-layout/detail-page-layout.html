@@ -1,4 +1,4 @@
-<div
+<!-- <div
   *transloco="let t"
   class="header">
   <h1>{{ heading() }}</h1>
@@ -14,3 +14,46 @@
 <div class="content">
   <ng-content />
 </div>
+ -->
+
+<ng-container *transloco="let t">
+  <div class="header">
+    <h1>{{ heading() }}</h1>
+    <button
+      matIconButton
+      type="button"
+      [attr.aria-label]="t('Close')"
+      (click)="close()">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+  @if (tabItems().length) {
+    <nav
+      mat-tab-nav-bar
+      [tabPanel]="tabPanel">
+      @for (item of tabItems(); track item.path) {
+        <a
+          mat-tab-link
+          [routerLink]="item.path"
+          routerLinkActive
+          #link="routerLinkActive"
+          [active]="link.isActive">
+          {{ t(item.label) }}
+        </a>
+      }
+    </nav>
+    <mat-tab-nav-panel
+      #tabPanel
+      class="content">
+      <ng-container [ngTemplateOutlet]="content" />
+    </mat-tab-nav-panel>
+  } @else {
+    <div class="content">
+      <ng-container [ngTemplateOutlet]="content" />
+    </div>
+  }
+</ng-container>
+
+<ng-template #content>
+  <ng-content />
+</ng-template>

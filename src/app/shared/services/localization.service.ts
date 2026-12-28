@@ -128,5 +128,6 @@ export const TRANSLATIONS = {
   Password: { sv: 'Lösenord' },
   ShowPassword: { en: 'Show password', sv: 'Visa lösenord' },
   HidePassword: { en: 'Hide password', sv: 'Dölj lösenord' },
-  WrongEmailOrPassword: { en: 'Wrong email or password', sv: 'Fel e-post eller lösenord' }
+  WrongEmailOrPassword: { en: 'Wrong email or password', sv: 'Fel e-post eller lösenord' },
+  Images: { sv: 'Bilder' }
 } satisfies Record<string, TranslationText>;

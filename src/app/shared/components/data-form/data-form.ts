@@ -21,12 +21,13 @@ import { DataFieldValue, DataFormLayout } from '@shared/components/data-form/dat
 import { NumberField } from '@shared/components/data-form/fields/number-field';
 import { TextField } from '@shared/components/data-form/fields/text-field';
 import { TextareaField } from '@shared/components/data-form/fields/textarea-field';
+import { DrawerLayout } from '@shared/layouts/drawer-layout/drawer-layout';
 import { BaseDataQueries } from '@shared/queries/base-data.queries';
 import { UnsavedChangesService } from '@shared/services/unsaved-changes.service';
 import { tryCatch } from '@shared/utils/try-catch';
 import { injectMutation } from '@tanstack/angular-query';
-import { SelectField } from './fields/select-field';
 import { upperFirst } from 'lodash-es';
+import { SelectField } from './fields/select-field';
 
 @Component({
   imports: [
@@ -48,6 +49,7 @@ export class DataForm<T extends { id: number }, TCreate extends object, TUpdate 
   private router = inject(Router);
   private unsavedChangesService = inject(UnsavedChangesService);
   private destroyRef = inject(DestroyRef);
+  private drawerLayout = inject(DrawerLayout, { optional: true });
 
   protected upperFirst = upperFirst;
 
@@ -119,7 +121,9 @@ export class DataForm<T extends { id: number }, TCreate extends object, TUpdate 
   }
 
   close() {
-    this.router.navigate(['../'], { relativeTo: this.route });
+    if (this.drawerLayout) {
+      this.drawerLayout.close();
+    }
   }
 
   private initializeModel() {

@@ -20,6 +20,10 @@ export class DrawerLayout {
   onEscape(event: Event) {
     if (!this.drawer().opened || event.defaultPrevented) return;
 
+    this.close();
+  }
+
+  close() {
     this.router.navigate(['../'], { relativeTo: this.route });
   }
 }
