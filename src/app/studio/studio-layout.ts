@@ -18,6 +18,7 @@ import {
   RouterLinkActive,
   RouterOutlet
 } from '@angular/router';
+import { AuthService } from '@core/services/auth.service';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { TRANSLATIONS } from '@shared/services/localization.service';
 import { filter, map } from 'rxjs';
@@ -134,8 +135,21 @@ type SidenavState = 'expanded' | 'collapsed' | 'pinned';
       );
     }
 
+    .sidenav-body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100%;
+    }
+
     mat-nav-list {
+      display: flex;
+      flex-direction: column;
+      flex: 1 0 auto;
       padding-top: 0px;
+
+      .bottom {
+        margin-top: auto;
+      }
     }
 
     mat-sidenav-content {
@@ -232,8 +246,12 @@ type SidenavState = 'expanded' | 'collapsed' | 'pinned';
           <span>Studio</span>
         </div>
         <div>
-          <button matIconButton>
-            <mat-icon>settings</mat-icon>
+          <button
+            matIconButton
+            (click)="authService.signOut()"
+            [attr.aria-label]="t('SignOut')"
+            [matTooltip]="t('SignOut')">
+            <mat-icon>logout</mat-icon>
           </button>
         </div>
       </mat-toolbar>
@@ -244,65 +262,68 @@ type SidenavState = 'expanded' | 'collapsed' | 'pinned';
           disableClose
           opened
           [mode]="mode()">
-          <div class="actions">
-            @if (state() === 'collapsed') {
-              <button
-                matIconButton
-                class="search-button"
-                [matTooltip]="t('Search')"
-                (click)="expand()">
-                <mat-icon>search</mat-icon>
-              </button>
-            } @else {
-              <mat-form-field
-                class="search-field"
-                subscriptSizing="dynamic"
-                appearance="fill"
-                floatLabel="auto">
-                <mat-label>{{ t('Search') }}</mat-label>
-                <input
-                  matInput
-                  #searchInput
-                  [value]="searchTerm()"
-                  (keydown.escape)="onSearchEscape($event)"
-                  (input)="searchTerm.set(searchInput.value)" />
-                @if (searchTerm()) {
-                  <button
-                    matIconButton
-                    matSuffix
-                    (click)="clearSearch()">
-                    <mat-icon>close</mat-icon>
-                  </button>
-                }
+          <div class="sidenav-body">
+            <div class="actions">
+              @if (state() === 'collapsed') {
                 <button
-                  matSuffix
                   matIconButton
-                  class="pin-button"
-                  [matTooltip]="state() === 'pinned' ? t('UnpinMenu') : t('PinMenu')"
-                  (click)="togglePinned($event)">
-                  <mat-icon>{{ state() === 'pinned' ? 'keep' : 'keep_off' }}</mat-icon>
+                  class="search-button"
+                  [matTooltip]="t('Search')"
+                  (click)="expand()">
+                  <mat-icon>search</mat-icon>
                 </button>
-              </mat-form-field>
-            }
+              } @else {
+                <mat-form-field
+                  class="search-field"
+                  subscriptSizing="dynamic"
+                  appearance="fill"
+                  floatLabel="auto">
+                  <mat-label>{{ t('Search') }}</mat-label>
+                  <input
+                    matInput
+                    #searchInput
+                    [value]="searchTerm()"
+                    (keydown.escape)="onSearchEscape($event)"
+                    (input)="searchTerm.set(searchInput.value)" />
+                  @if (searchTerm()) {
+                    <button
+                      matIconButton
+                      matSuffix
+                      (click)="clearSearch()">
+                      <mat-icon>close</mat-icon>
+                    </button>
+                  }
+                  <button
+                    matSuffix
+                    matIconButton
+                    class="pin-button"
+                    [matTooltip]="state() === 'pinned' ? t('UnpinMenu') : t('PinMenu')"
+                    (click)="togglePinned($event)">
+                    <mat-icon>{{ state() === 'pinned' ? 'keep' : 'keep_off' }}</mat-icon>
+                  </button>
+                </mat-form-field>
+              }
+            </div>
+            <mat-nav-list>
+              @for (item of menuItems(); track item.route) {
+                <a
+                  mat-list-item
+                  [routerLink]="item.route"
+                  routerLinkActive
+                  #link="routerLinkActive"
+                  [activated]="link.isActive"
+                  [class.bottom]="item.label === 'Settings'"
+                  ariaCurrentWhenActive="page">
+                  <mat-icon
+                    matListItemIcon
+                    [matTooltip]="state() === 'collapsed' ? t(item.label) : null">
+                    {{ item.icon }}
+                  </mat-icon>
+                  <span matListItemTitle>{{ t(item.label) }}</span>
+                </a>
+              }
+            </mat-nav-list>
           </div>
-          <mat-nav-list>
-            @for (item of menuItems(); track item.route) {
-              <a
-                mat-list-item
-                [routerLink]="item.route"
-                routerLinkActive
-                #link="routerLinkActive"
-                [activated]="link.isActive"
-                ariaCurrentWhenActive="page">
-                <mat-icon
-                  matListItemIcon
-                  [matTooltip]="state() === 'collapsed' ? t(item.label) : null">
-                  {{ item.icon }}
-                </mat-icon>
-                <span matListItemTitle>{{ t(item.label) }}</span>
-              </a>
-            }
-          </mat-nav-list>
         </mat-sidenav>
         <mat-sidenav-content>
           <router-outlet />
@@ -313,6 +334,7 @@ type SidenavState = 'expanded' | 'collapsed' | 'pinned';
 })
 export class StudioLayout {
   private router = inject(Router);
+  private authService = inject(AuthService);
 
   state = signal<SidenavState>(localStorage.getItem('studio-sidenav') === 'pinned' ? 'pinned' : 'collapsed');
   mode = computed<MatDrawerMode>(() => (this.state() === 'expanded' ? 'over' : 'side'));
@@ -334,7 +356,8 @@ export class StudioLayout {
   );
   private readonly _menuItems: MenuItem[] = [
     { label: 'Products', route: 'products', icon: 'shopping_bag' },
-    { label: 'Orders', route: 'orders', icon: 'receipt_long' }
+    { label: 'Orders', route: 'orders', icon: 'receipt_long' },
+    { label: 'Settings', route: 'settings', icon: 'settings' }
   ];
 
   menuItems = computed(() => {
@@ -348,6 +371,12 @@ export class StudioLayout {
   constructor() {
     effect(() => {
       localStorage.setItem('studio-sidenav', this.state());
+    });
+
+    effect(() => {
+      if (this.authService.isSignedOut()) {
+        this.router.navigate(['/login']);
+      }
     });
   }
 

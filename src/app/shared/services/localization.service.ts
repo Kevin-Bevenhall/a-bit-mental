@@ -1,6 +1,5 @@
 import { computed, effect, inject, Service } from '@angular/core';
 import { TranslocoService } from '@jsverse/transloco';
-import { Constants, Enums } from '@shared/api/_database.types';
 import { Language } from '@shared/api/language.types';
 
 @Service()
@@ -22,6 +21,7 @@ export type TranslationText = { sv: string; en?: string };
 
 export const TRANSLATIONS = {
   All: { sv: 'Alla' },
+  Settings: { sv: 'Inställningar' },
   ChooseColumns: { en: 'Choose columns', sv: 'Välj kolumner' },
   IncludeInactive: { en: 'Include inactive', sv: 'Inkludera inaktiva' },
   Delete: { sv: 'Ta bort' },
@@ -102,5 +102,31 @@ export const TRANSLATIONS = {
   CreateFailed: { en: 'Could not create {{ entity }}', sv: 'Kunde inte skapa {{ entity }}' },
   DeleteFailed: { en: 'Could not delete {{ entity }}', sv: 'Kunde inte ta bort {{ entity }}' },
   Measurements: { sv: 'Mått' },
-  MeasurementNotes: { en: 'Measurement notes', sv: 'Måttanteckningar' }
+  MeasurementNotes: { en: 'Measurement notes', sv: 'Måttanteckningar' },
+  Theme: { sv: 'Tema' },
+  Language: { sv: 'Språk' },
+  Account: { sv: 'Konto' },
+  Sv: { en: 'Svenska', sv: 'Svenska' },
+  En: { en: 'English', sv: 'English' },
+  Azure: { sv: 'Azurblå' },
+  Blue: { sv: 'Blå' },
+  Cyan: { sv: 'Cyan' },
+  SpringGreen: { en: 'Spring green', sv: 'Vårgrön' },
+  Green: { sv: 'Grön' },
+  Chartreuse: { sv: 'Limegrön' },
+  Yellow: { sv: 'Gul' },
+  Orange: { sv: 'Orange' },
+  Red: { sv: 'Röd' },
+  Rose: { sv: 'Rosa' },
+  Magenta: { sv: 'Magenta' },
+  Violet: { sv: 'Violett' },
+  Swedish: { sv: 'Svenska' },
+  English: { sv: 'Engelska' },
+  SignIn: { en: 'Sign in', sv: 'Logga in' },
+  SignOut: { en: 'Sign out', sv: 'Logga ut' },
+  Email: { sv: 'E-post' },
+  Password: { sv: 'Lösenord' },
+  ShowPassword: { en: 'Show password', sv: 'Visa lösenord' },
+  HidePassword: { en: 'Hide password', sv: 'Dölj lösenord' },
+  WrongEmailOrPassword: { en: 'Wrong email or password', sv: 'Fel e-post eller lösenord' }
 } satisfies Record<string, TranslationText>;

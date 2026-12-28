@@ -1,0 +1,52 @@
+:host {
+  display: block;
+  max-width: 648px;
+  padding: 24px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 88px;
+  padding-block: 16px;
+  border-bottom: 1px solid var(--mat-sys-outline-variant);
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  > mat-icon {
+    flex-shrink: 0;
+    color: var(--mat-sys-on-surface-variant);
+  }
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+h2 {
+  font: var(--mat-sys-title-medium);
+  letter-spacing: var(--mat-sys-title-medium-tracking);
+}
+
+p {
+  color: var(--mat-sys-on-surface-variant);
+}
+
+mat-form-field {
+  width: 220px;
+}
+
+mat-select {
+  display: flex;
+}
+
+mat-select-trigger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}

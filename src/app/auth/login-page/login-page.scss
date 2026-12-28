@@ -1,0 +1,41 @@
+:host {
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  padding: 24px;
+}
+
+main {
+  width: 100%;
+  max-width: 424px;
+  padding: 32px;
+  background-color: var(--mat-sys-surface-container-low);
+  border-radius: var(--mat-sys-corner-large);
+}
+
+.brand {
+  color: var(--mat-sys-primary);
+  font: var(--mat-sys-title-medium);
+  letter-spacing: var(--mat-sys-title-medium-tracking);
+}
+
+h1 {
+  margin-bottom: 24px;
+  font: var(--mat-sys-headline-small);
+  font-weight: 600;
+  letter-spacing: var(--mat-sys-headline-small-tracking);
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.password-button {
+  margin-right: 6px;
+}
+
+.error-message {
+  color: var(--mat-sys-error);
+}

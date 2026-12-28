@@ -9,6 +9,7 @@ export class AuthService {
   private readonly session = signal<Session | null>(null);
 
   readonly user = computed(() => this.session()?.user ?? null);
+  readonly isSignedOut = computed(() => this.session() === null);
 
   constructor() {
     this.client.auth.onAuthStateChange((_event, session) => this.session.set(session));
@@ -29,7 +30,7 @@ export class AuthService {
     return data.session !== null;
   }
 
-  async isAdmin() {
+  async isAdmin(): Promise<boolean> {
     const { data } = await this.client.auth.getSession();
     return data.session?.user.app_metadata['role'] === 'admin';
   }
