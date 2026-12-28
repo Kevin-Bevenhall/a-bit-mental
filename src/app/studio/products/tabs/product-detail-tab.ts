@@ -28,15 +28,9 @@ export class ProductDetailTab {
       title: 'Information',
       fields: [
         {
-          key: 'nameSv',
-          label: 'NameSv',
+          key: 'name',
+          label: 'Name',
           kind: 'text'
-        },
-        {
-          key: 'nameEn',
-          label: 'NameEn',
-          kind: 'text',
-          required: true
         },
         {
           key: 'price',

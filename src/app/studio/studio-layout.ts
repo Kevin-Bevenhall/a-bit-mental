@@ -1,6 +1,7 @@
 import { Component, computed, effect, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { MatButtonModule } from '@angular/material/button';
+import { MatDialog } from '@angular/material/dialog';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
@@ -20,8 +21,9 @@ import {
 } from '@angular/router';
 import { AuthService } from '@core/services/auth.service';
 import { TranslocoDirective } from '@jsverse/transloco';
+import { ConfirmDialog, ConfirmDialogData } from '@shared/components/confirm-dialog';
 import { TRANSLATIONS } from '@shared/services/localization.service';
-import { filter, map } from 'rxjs';
+import { filter, firstValueFrom, map } from 'rxjs';
 
 type MenuItem = { label: keyof typeof TRANSLATIONS; route: string; icon: string };
 type SidenavState = 'expanded' | 'collapsed' | 'pinned';
@@ -248,7 +250,7 @@ type SidenavState = 'expanded' | 'collapsed' | 'pinned';
         <div>
           <button
             matIconButton
-            (click)="authService.signOut()"
+            (click)="signOut()"
             [attr.aria-label]="t('SignOut')"
             [matTooltip]="t('SignOut')">
             <mat-icon>logout</mat-icon>
@@ -335,6 +337,7 @@ type SidenavState = 'expanded' | 'collapsed' | 'pinned';
 export class StudioLayout {
   private router = inject(Router);
   private authService = inject(AuthService);
+  private dialog = inject(MatDialog);
 
   state = signal<SidenavState>(localStorage.getItem('studio-sidenav') === 'pinned' ? 'pinned' : 'collapsed');
   mode = computed<MatDrawerMode>(() => (this.state() === 'expanded' ? 'over' : 'side'));
@@ -414,5 +417,22 @@ export class StudioLayout {
       this.clearSearch();
       event.stopPropagation();
     }
+  }
+
+  async signOut() {
+    const dialogRef = this.dialog.open<ConfirmDialog, ConfirmDialogData, boolean>(ConfirmDialog, {
+      data: {
+        title: 'SignOut',
+        message: 'SignOutConfirm',
+        confirmLabel: 'SignOut',
+        kind: 'neutral'
+      }
+    });
+
+    const confirmed = await firstValueFrom(dialogRef.afterClosed());
+
+    if (!confirmed) return;
+
+    this.authService.signOut();
   }
 }

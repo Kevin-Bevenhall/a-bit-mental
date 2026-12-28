@@ -34,8 +34,7 @@ export type Database = {
           length_note_en: string | null
           length_note_sv: string | null
           modified_at: string
-          name_en: string
-          name_sv: string
+          name: string
           price: number
           status: Database["public"]["Enums"]["product_status"]
           to_description_en: string | null
@@ -64,8 +63,7 @@ export type Database = {
           length_note_en?: string | null
           length_note_sv?: string | null
           modified_at?: string
-          name_en: string
-          name_sv: string
+          name: string
           price: number
           status?: Database["public"]["Enums"]["product_status"]
           to_description_en?: string | null
@@ -93,8 +91,7 @@ export type Database = {
           length_note_en?: string | null
           length_note_sv?: string | null
           modified_at?: string
-          name_en?: string
-          name_sv?: string
+          name?: string
           price?: number
           status?: Database["public"]["Enums"]["product_status"]
           to_description_en?: string | null

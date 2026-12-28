@@ -7,7 +7,7 @@ import { ProductCreatePage } from '@studio/products/pages/product-create-page';
 import { ProductDetailPage } from '@studio/products/pages/product-detail-page';
 import { ProductListPage } from '@studio/products/pages/product-list-page';
 import { ProductDetailTab } from '@studio/products/tabs/product-detail-tab';
-import { ProductImageListTab } from '@studio/products/tabs/product-image-list-tab';
+import { ProductImageListTab } from '@studio/products/tabs/product-image-list-tab/product-image-list-tab';
 
 export const productRoutes: Routes = [
   {
@@ -33,10 +33,10 @@ export const productRoutes: Routes = [
           {
             path: '',
             pathMatch: 'full',
-            redirectTo: 'product'
+            redirectTo: 'details'
           },
           {
-            path: 'product',
+            path: 'details',
             component: ProductDetailTab,
             canDeactivate: [unsavedChangesGuard]
           },

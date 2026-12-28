@@ -49,8 +49,7 @@ export const TRANSLATIONS = {
     sv: 'Det finns osparade ändringar, är du säker på att du vill lämna? '
   },
   Yes: { sv: 'Ja' },
-  NameSv: { en: 'Name (sv)', sv: 'Namn (sv)' },
-  NameEn: { en: 'Name (en)', sv: 'Namn (eng)' },
+  Name: { sv: 'Namn' },
   Status: { sv: 'Status' },
   SelectAll: { en: 'Select all', sv: 'Markera alla' },
   SelectRow: { en: 'Select row', sv: 'Markera rad' },
@@ -124,10 +123,21 @@ export const TRANSLATIONS = {
   English: { sv: 'Engelska' },
   SignIn: { en: 'Sign in', sv: 'Logga in' },
   SignOut: { en: 'Sign out', sv: 'Logga ut' },
+  SignOutConfirm: { en: 'Are you sure you want to sign out?', sv: 'Är du säker på att du vill logga ut?' },
   Email: { sv: 'E-post' },
   Password: { sv: 'Lösenord' },
   ShowPassword: { en: 'Show password', sv: 'Visa lösenord' },
   HidePassword: { en: 'Hide password', sv: 'Dölj lösenord' },
   WrongEmailOrPassword: { en: 'Wrong email or password', sv: 'Fel e-post eller lösenord' },
-  Images: { sv: 'Bilder' }
+  Images: { sv: 'Bilder' },
+  Details: { sv: 'Detaljer' },
+  Add: { sv: 'Lägg till' },
+  MainImage: { en: 'Main image', sv: 'Omslag' },
+  DeleteImage: { en: 'Delete image', sv: 'Ta bort bild' },
+  DeleteImageConfirm: {
+    en: 'Are  you sure you want to delete the image?',
+    sv: 'Är du säker på att du vill ta bort bilden?'
+  },
+  MoveLeft: { en: 'Move left', sv: 'Flytta åt vänster' },
+  MoveRight: { en: 'Move right', sv: 'Flytta åt höger' }
 } satisfies Record<string, TranslationText>;

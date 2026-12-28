@@ -1,0 +1,75 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-block-end: 24px;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+ul {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  overflow: hidden;
+  cursor: grab;
+  background-color: var(--mat-sys-surface-container);
+  border-radius: var(--mat-sys-corner-medium);
+}
+
+.image {
+  position: relative;
+  aspect-ratio: 1 / 1;
+
+  img {
+    object-fit: cover;
+  }
+}
+
+.main-label {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  padding: 4px 10px;
+  color: var(--mat-sys-on-primary-container);
+  font: var(--mat-sys-label-medium);
+  letter-spacing: var(--mat-sys-label-medium-tracking);
+  background-color: var(--mat-sys-primary-container);
+  border-radius: var(--mat-sys-corner-small);
+}
+
+.buttons {
+  display: flex;
+  flex-direction: row;
+  padding: 6px;
+
+  .delete-button {
+    margin-inline-start: auto;
+  }
+}
+
+.cdk-drag-preview {
+  box-shadow: var(--mat-sys-level5);
+}
+
+.cdk-drag-placeholder {
+  opacity: 0.4;
+}
+
+.cdk-drag-animating,
+.cdk-drop-list-dragging li:not(.cdk-drag-placeholder) {
+  transition: transform 200ms ease;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}

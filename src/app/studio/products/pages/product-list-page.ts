@@ -25,13 +25,8 @@ export class ProductListPage {
 
   columns: DataGridColumn<Product>[] = [
     {
-      accessorKey: 'nameSv',
-      header: 'NameSv',
-      size: 250
-    },
-    {
-      accessorKey: 'nameEn',
-      header: 'NameEn',
+      accessorKey: 'name',
+      header: 'Name',
       size: 250
     },
     {
@@ -49,6 +44,11 @@ export class ProductListPage {
       header: 'PriceSek',
       allowFiltering: false,
       cell: (i) => i.getValue<number>().toLocaleString('sv-SE')
+    },
+    {
+      accessorKey: 'imageCount',
+      header: 'ImageCount',
+      allowFiltering: false
     },
     {
       accessorKey: 'fromDescriptionSv',
@@ -133,13 +133,6 @@ export class ProductListPage {
       accessorKey: 'depthNoteEn',
       header: 'DepthNoteEn',
       visible: false
-    },
-
-    {
-      accessorKey: 'imageCount',
-      header: 'ImageCount',
-      visible: false,
-      allowFiltering: false
     },
     {
       accessorKey: 'isActive',

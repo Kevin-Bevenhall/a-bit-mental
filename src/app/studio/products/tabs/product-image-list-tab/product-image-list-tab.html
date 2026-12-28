@@ -1,0 +1,60 @@
+<ng-container *transloco="let t">
+  <div class="toolbar">
+    <input
+      type="file"
+      hidden
+      #fileInput
+      accept="image/*"
+      multiple
+      (change)="add(fileInput)" />
+    <button
+      matButton="filled"
+      (click)="fileInput.click()">
+      {{ t('Add') }}
+      <mat-icon>add</mat-icon>
+    </button>
+  </div>
+
+  <ul
+    cdkDropList
+    cdkDropListOrientation="mixed"
+    (cdkDropListDropped)="move($event.previousIndex, $event.currentIndex)">
+    @for (path of imagePaths(); track path) {
+      <li cdkDrag>
+        <div class="image">
+          <img
+            [alt]="t('Image') + ' ' + ($index + 1)"
+            [ngSrc]="productImageService.getUrl(path, 'small')"
+            fill
+            priority />
+          @if ($first) {
+            <span class="main-label">{{ t('MainImage') }}</span>
+          }
+        </div>
+        <div class="buttons">
+          <button
+            matIconButton
+            [disabled]="$first"
+            [attr.aria-label]="t('MoveLeft')"
+            (click)="move($index, $index - 1)">
+            <mat-icon>chevron_left</mat-icon>
+          </button>
+          <button
+            matIconButton
+            [disabled]="$last"
+            [attr.aria-label]="t('MoveRight')"
+            (click)="move($index, $index + 1)">
+            <mat-icon>chevron_right</mat-icon>
+          </button>
+          <button
+            matIconButton
+            class="delete-button destructive"
+            [attr.aria-label]="t('DeleteImage')"
+            (click)="remove(path)">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </div>
+      </li>
+    }
+  </ul>
+</ng-container>

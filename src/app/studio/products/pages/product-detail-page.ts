@@ -8,7 +8,7 @@ import { DetailPageLayout, TabItems } from '@shared/layouts/detail-page-layout/d
   selector: 'app-product-detail-page',
   template: `
     <app-detail-page-layout
-      [heading]="product().nameSv"
+      [heading]="product().name"
       [tabItems]="tabItems">
       <router-outlet />
     </app-detail-page-layout>
@@ -19,8 +19,8 @@ export class ProductDetailPage {
 
   tabItems: TabItems = [
     {
-      label: 'Product',
-      path: 'product'
+      label: 'Details',
+      path: 'details'
     },
     {
       label: 'Images',

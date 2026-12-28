@@ -32,12 +32,7 @@ export class ProductCreatePage {
       title: 'Information',
       fields: [
         {
-          key: 'nameSv',
-          kind: 'text',
-          required: true
-        },
-        {
-          key: 'nameEn',
+          key: 'name',
           kind: 'text',
           required: true
         },
