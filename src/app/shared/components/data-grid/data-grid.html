@@ -14,140 +14,146 @@
     (openClicked)="openSelected()">
   </app-data-grid-toolbar>
 
-  <div class="table-container">
-    <table [style.--table-width.px]="table.getTotalSize()">
-      <thead>
-        @for (headerGroup of table.getHeaderGroups(); track headerGroup.id) {
-          <tr>
-            <th
-              scope="col"
-              class="select-cell">
-              <mat-checkbox
-                [aria-label]="t('SelectAll')"
-                [checked]="table.getIsAllRowsSelected()"
-                [indeterminate]="table.getIsSomeRowsSelected() && !table.getIsAllRowsSelected()"
-                (change)="table.toggleAllRowsSelected($event.checked)">
-              </mat-checkbox>
-            </th>
-            @for (header of headerGroup.headers; track header.id) {
-              @let sorted = header.column.getIsSorted();
+  <div class="table-area">
+    <div class="table-container">
+      <table [style.--table-width.px]="table.getTotalSize()">
+        <thead>
+          @for (headerGroup of table.getHeaderGroups(); track headerGroup.id) {
+            <tr>
               <th
                 scope="col"
-                [style.--column-width.px]="header.getSize()"
-                [attr.aria-sort]="sorted ? (sorted === 'asc' ? 'ascending' : 'descending') : null">
-                <button
-                  type="button"
-                  [id]="'column-' + header.column.id"
-                  [disabled]="!header.column.getCanSort()"
-                  (click)="header.column.getToggleSortingHandler()?.($event)">
-                  <ng-container *flexRenderHeader="header; let headerCell">
-                    {{ t(headerCell) }}
-                  </ng-container>
-                  @if (header.column.getCanSort()) {
-                    <mat-icon
-                      class="sort-icon"
-                      [class.active]="sorted">
-                      {{ (sorted || header.column.getFirstSortDir()) === 'asc' ? 'arrow_upward' : 'arrow_downward' }}
-                    </mat-icon>
-                  }
-                </button>
-                <span
-                  class="resize-handle"
-                  [class.active]="header.column.getIsResizing()"
-                  (mousedown)="header.getResizeHandler()($event)"
-                  (touchstart)="header.getResizeHandler()($event)"
-                  (dblclick)="header.column.resetSize()">
-                </span>
+                class="select-cell">
+                <mat-checkbox
+                  [aria-label]="t('SelectAll')"
+                  [checked]="table.getIsAllRowsSelected()"
+                  [indeterminate]="table.getIsSomeRowsSelected() && !table.getIsAllRowsSelected()"
+                  (change)="table.toggleAllRowsSelected($event.checked)">
+                </mat-checkbox>
               </th>
-            }
-          </tr>
-        }
-        <tr class="filter-row">
-          <td></td>
-          @for (column of table.getVisibleLeafColumns(); track column.id) {
-            @let settings = getColumn(column.id);
-            <td>
-              @if (settings?.options; as options) {
-                @let selected = optionFilters()[column.id] ?? [];
-                <button
-                  type="button"
-                  [attr.aria-labelledby]="'column-' + column.id + ' filter-' + column.id"
-                  [matMenuTriggerFor]="optionMenu">
-                  <span [id]="'filter-' + column.id">
-                    {{
-                      options
-                        .filter((option) => selected.includes(option.value))
-                        .map((option) => t(option.label))
-                        .join(', ')
-                    }}
+              @for (header of headerGroup.headers; track header.id) {
+                @let sorted = header.column.getIsSorted();
+                <th
+                  scope="col"
+                  [style.--column-width.px]="header.getSize()"
+                  [attr.aria-sort]="sorted ? (sorted === 'asc' ? 'ascending' : 'descending') : null">
+                  <button
+                    type="button"
+                    [id]="'column-' + header.column.id"
+                    [disabled]="!header.column.getCanSort()"
+                    (click)="header.column.getToggleSortingHandler()?.($event)">
+                    <ng-container *flexRenderHeader="header; let headerCell">
+                      {{ t(headerCell) }}
+                    </ng-container>
+                    @if (header.column.getCanSort()) {
+                      <mat-icon
+                        class="sort-icon"
+                        [class.active]="sorted">
+                        {{ (sorted || header.column.getFirstSortDir()) === 'asc' ? 'arrow_upward' : 'arrow_downward' }}
+                      </mat-icon>
+                    }
+                  </button>
+                  <span
+                    class="resize-handle"
+                    [class.active]="header.column.getIsResizing()"
+                    (mousedown)="header.getResizeHandler()($event)"
+                    (touchstart)="header.getResizeHandler()($event)"
+                    (dblclick)="header.column.resetSize()">
                   </span>
-                  <mat-icon>arrow_drop_down</mat-icon>
-                </button>
-
-                <mat-menu #optionMenu="matMenu">
-                  @for (option of options; track option.value) {
-                    <button
-                      mat-menu-item
-                      role="menuitemcheckbox"
-                      [attr.aria-checked]="selected.includes(option.value)"
-                      (click)="toggleOption(column.id, option.value); $event.stopPropagation()">
-                      <mat-icon>{{
-                        selected.includes(option.value) ? 'check_box' : 'check_box_outline_blank'
-                      }}</mat-icon>
-                      <span>{{ t(option.label) }}</span>
-                    </button>
-                  }
-                </mat-menu>
-              } @else if (settings?.allowFiltering !== false) {
-                <mat-icon>search</mat-icon>
-                <input
-                  #filter
-                  type="search"
-                  [attr.aria-labelledby]="'column-' + column.id"
-                  [value]="filters()[column.id] ?? ''"
-                  (input)="setFilter(column.id, filter.value)" />
+                </th>
               }
-            </td>
+            </tr>
           }
-        </tr>
-      </thead>
-      <tbody>
-        @for (row of table.getRowModel().rows; track row.id) {
-          <tr
-            [tabIndex]="0"
-            (dblclick)="openSelected(row.original.id)"
-            [class.selected]="row.getIsSelected()"
-            [attr.aria-selected]="row.getIsSelected()"
-            (keydown.space)="row.toggleSelected(); $event.preventDefault()">
-            <td
-              class="select-cell"
-              (click)="$event.stopPropagation()">
-              <mat-checkbox
-                [aria-label]="t('SelectRow')"
-                [checked]="row.getIsSelected()"
-                (click)="row.getToggleSelectedHandler()($event)">
-              </mat-checkbox>
-            </td>
-            @for (cell of row.getVisibleCells(); track cell.id) {
+          <tr class="filter-row">
+            <td></td>
+            @for (column of table.getVisibleLeafColumns(); track column.id) {
+              @let settings = getColumn(column.id);
               <td>
-                <ng-container *flexRenderCell="cell; let renderCell">
-                  @let option = getOption(cell.column.id, renderCell);
-                  @if (option?.icon) {
-                    <mat-icon
-                      class="option-icon"
-                      [class.filled]="option?.filled"
-                      [style.color]="option?.color">
-                      {{ option?.icon }}
-                    </mat-icon>
-                  }
-                  {{ option ? t(option.label) : renderCell }}
-                </ng-container>
+                @if (settings?.options; as options) {
+                  @let selected = optionFilters()[column.id] ?? [];
+                  <button
+                    type="button"
+                    [attr.aria-labelledby]="'column-' + column.id + ' filter-' + column.id"
+                    [matMenuTriggerFor]="optionMenu">
+                    <span [id]="'filter-' + column.id">
+                      {{
+                        options
+                          .filter((option) => selected.includes(option.value))
+                          .map((option) => t(option.label))
+                          .join(', ')
+                      }}
+                    </span>
+                    <mat-icon>arrow_drop_down</mat-icon>
+                  </button>
+
+                  <mat-menu #optionMenu="matMenu">
+                    @for (option of options; track option.value) {
+                      <button
+                        mat-menu-item
+                        role="menuitemcheckbox"
+                        [attr.aria-checked]="selected.includes(option.value)"
+                        (click)="toggleOption(column.id, option.value); $event.stopPropagation()">
+                        <mat-icon>{{
+                          selected.includes(option.value) ? 'check_box' : 'check_box_outline_blank'
+                        }}</mat-icon>
+                        <span>{{ t(option.label) }}</span>
+                      </button>
+                    }
+                  </mat-menu>
+                } @else if (settings?.allowFiltering !== false) {
+                  <mat-icon>search</mat-icon>
+                  <input
+                    #filter
+                    type="search"
+                    [attr.aria-labelledby]="'column-' + column.id"
+                    [value]="filters()[column.id] ?? ''"
+                    (input)="setFilter(column.id, filter.value)" />
+                }
               </td>
             }
           </tr>
-        }
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          @for (row of table.getRowModel().rows; track row.id) {
+            <tr
+              [tabIndex]="0"
+              (dblclick)="openSelected(row.original.id)"
+              [class.selected]="row.getIsSelected()"
+              [attr.aria-selected]="row.getIsSelected()"
+              (keydown.space)="row.toggleSelected(); $event.preventDefault()">
+              <td
+                class="select-cell"
+                (click)="$event.stopPropagation()">
+                <mat-checkbox
+                  [aria-label]="t('SelectRow')"
+                  [checked]="row.getIsSelected()"
+                  (click)="row.getToggleSelectedHandler()($event)">
+                </mat-checkbox>
+              </td>
+              @for (cell of row.getVisibleCells(); track cell.id) {
+                <td>
+                  <ng-container *flexRenderCell="cell; let renderCell">
+                    @let option = getOption(cell.column.id, renderCell);
+                    @if (option?.icon) {
+                      <mat-icon
+                        class="option-icon"
+                        [class.filled]="option?.filled"
+                        [style.color]="option?.color">
+                        {{ option?.icon }}
+                      </mat-icon>
+                    }
+                    {{ option ? t(option.label) : renderCell }}
+                  </ng-container>
+                </td>
+              }
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    @if (!list.isFetching()) {
+      <app-data-grid-load-panel />
+    }
   </div>
 
   @if (list.data(); as rows) {

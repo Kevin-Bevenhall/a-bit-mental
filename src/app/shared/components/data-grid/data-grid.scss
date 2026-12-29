@@ -5,9 +5,14 @@
   gap: 16px;
 }
 
-.table-container {
+.table-area {
+  position: relative;
   flex: 1;
   min-height: 0;
+}
+
+.table-container {
+  height: 100%;
   overflow: auto;
 }
 

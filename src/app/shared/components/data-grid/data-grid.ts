@@ -13,10 +13,19 @@ import { injectMutation, injectQuery } from '@tanstack/angular-query';
 import { FlexRender, injectTable, SortingState } from '@tanstack/angular-table';
 import { pickBy } from 'lodash-es';
 import { firstValueFrom } from 'rxjs';
+import { DataGridLoadPanel } from './components/data-grid-load-panel';
 import { DataGridToolbar } from './components/data-grid-toolbar';
 
 @Component({
-  imports: [FlexRender, MatIconModule, TranslocoDirective, MatCheckboxModule, DataGridToolbar, MatMenuModule],
+  imports: [
+    FlexRender,
+    MatIconModule,
+    TranslocoDirective,
+    MatCheckboxModule,
+    DataGridToolbar,
+    MatMenuModule,
+    DataGridLoadPanel
+  ],
   selector: 'app-data-grid',
   styleUrl: './data-grid.scss',
   templateUrl: './data-grid.html'
