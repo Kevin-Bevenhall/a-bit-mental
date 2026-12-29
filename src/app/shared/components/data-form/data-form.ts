@@ -26,7 +26,7 @@ import { BaseDataQueries } from '@shared/queries/base-data.queries';
 import { UnsavedChangesService } from '@shared/services/unsaved-changes.service';
 import { tryCatch } from '@shared/utils/try-catch';
 import { injectMutation } from '@tanstack/angular-query';
-import { upperFirst } from 'lodash-es';
+import { isNil, omitBy, upperFirst } from 'lodash-es';
 import { SelectField } from './fields/select-field';
 
 @Component({
@@ -135,7 +135,7 @@ export class DataForm<T extends { id: number }, TCreate extends object, TUpdate 
 
     return {
       ...defaultValues,
-      ...baseData
+      ...omitBy(baseData, isNil)
     };
   }
 
