@@ -12,7 +12,7 @@ import { ListPageLayout } from '@shared/layouts/list-page-layout/list-page-layou
 export class ContentListPage {
   tabItems: TabItems = [
     {
-      label: 'About',
+      label: 'AboutMe',
       path: 'about'
     },
     {

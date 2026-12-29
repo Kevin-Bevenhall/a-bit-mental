@@ -147,5 +147,6 @@ export const TRANSLATIONS = {
   Privacy: { sv: 'Integritet' },
   Gallery: { sv: 'Galleri' },
   About: { sv: 'Om' },
-  Returns: { sv: 'Returer' }
+  Returns: { sv: 'Returer' },
+  AboutMe: { en: 'About me', sv: 'Om mig' }
 } satisfies Record<string, TranslationText>;

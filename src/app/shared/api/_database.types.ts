@@ -14,6 +14,31 @@ export type Database = {
   }
   public: {
     Tables: {
+      content: {
+        Row: {
+          id: number
+          image_paths: string[]
+          name: string
+          text_en: string
+          text_sv: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: never
+          image_paths?: string[]
+          name: string
+          text_en?: string
+          text_sv?: string
+        }
+        Update: {
+          id?: never
+          image_paths?: string[]
+          name?: string
+          text_en?: string
+          text_sv?: string
+        }
+        Relationships: []
+      }
       products: {
         Row: {
           category: Database["public"]["Enums"]["product_category"] | null

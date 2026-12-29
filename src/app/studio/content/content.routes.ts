@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 import { ContentListPage } from '@studio/content/pages/content-list-page/content-list-page';
-import { ContentTab } from '@studio/content/tabs/content-tab/content-tab';
+import { AboutTab } from '@studio/content/tabs/about-tab/about-tab';
 
 export const contentRoutes: Routes = [
   {
@@ -14,7 +14,7 @@ export const contentRoutes: Routes = [
       },
       {
         path: 'about',
-        component: ContentTab
+        component: AboutTab
       }
     ]
   }
