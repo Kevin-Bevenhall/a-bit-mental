@@ -6,8 +6,13 @@ import { ListPageLayout } from '@shared/layouts/list-page-layout/list-page-layou
 @Component({
   imports: [ListPageLayout, RouterOutlet],
   selector: 'app-content-list-page',
-  styleUrl: './content-list-page.scss',
-  templateUrl: './content-list-page.html'
+  template: `
+    <app-list-page-layout
+      heading="Shop"
+      [tabItems]="tabItems">
+      <router-outlet />
+    </app-list-page-layout>
+  `
 })
 export class ContentListPage {
   tabItems: TabItems = [

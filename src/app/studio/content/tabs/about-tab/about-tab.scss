@@ -1,0 +1,25 @@
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.texts {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+textarea {
+  min-height: 25dvh;
+  resize: none;
+}
+
+mat-form-field {
+  background-color: var(--mat-sys-surface-container-high);
+  border-radius: var(--mat-sys-corner-extra-small);
+}
+
+button {
+  align-self: flex-start;
+}

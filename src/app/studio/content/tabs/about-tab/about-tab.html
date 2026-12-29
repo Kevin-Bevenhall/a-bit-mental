@@ -1,1 +1,28 @@
-<p>about-tab works!</p>
+<ng-container *transloco="let t">
+  @if (content()) {
+    <form [formRoot]="form">
+      <div class="texts">
+        <mat-form-field subscriptSizing="dynamic">
+          <mat-label>{{ t('Swedish') }}</mat-label>
+          <textarea
+            matInput
+            [formField]="form.textSv">
+          </textarea>
+        </mat-form-field>
+        <mat-form-field subscriptSizing="dynamic">
+          <mat-label>{{ t('English') }}</mat-label>
+          <textarea
+            matInput
+            [formField]="form.textEn">
+          </textarea>
+        </mat-form-field>
+      </div>
+      <button
+        matButton="filled"
+        type="submit"
+        [disabled]="!form().dirty()">
+        {{ t('Save') }}
+      </button>
+    </form>
+  }
+</ng-container>
