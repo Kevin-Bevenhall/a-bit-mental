@@ -142,5 +142,10 @@ export const TRANSLATIONS = {
   },
   MoveLeft: { en: 'Move left', sv: 'Flytta åt vänster' },
   MoveRight: { en: 'Move right', sv: 'Flytta åt höger' },
-  Shop: { sv: 'Shop' }
+  Shop: { sv: 'Shop' },
+  Shipping: { sv: 'Leverans' },
+  Privacy: { sv: 'Integritet' },
+  Gallery: { sv: 'Galleri' },
+  About: { sv: 'Om' },
+  Returns: { sv: 'Returer' }
 } satisfies Record<string, TranslationText>;

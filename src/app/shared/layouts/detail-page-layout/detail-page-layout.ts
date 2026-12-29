@@ -5,10 +5,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatTabLink, MatTabNav, MatTabNavPanel, MatTabsModule } from '@angular/material/tabs';
 import { ActivatedRoute, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
-import { LayoutWidth } from '@shared/layouts/layout-widths';
-
-export type TabItem = { label: string; path: string };
-export type TabItems = TabItem[];
+import { LayoutWidth, TabItems } from '@shared/layouts/layout.types';
 
 @Component({
   imports: [

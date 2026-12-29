@@ -1,7 +1,8 @@
 import { Component, input } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { Product } from '@shared/api/product.types';
-import { DetailPageLayout, TabItems } from '@shared/layouts/detail-page-layout/detail-page-layout';
+import { DetailPageLayout } from '@shared/layouts/detail-page-layout/detail-page-layout';
+import { TabItems } from '@shared/layouts/layout.types';
 
 @Component({
   imports: [DetailPageLayout, RouterOutlet],

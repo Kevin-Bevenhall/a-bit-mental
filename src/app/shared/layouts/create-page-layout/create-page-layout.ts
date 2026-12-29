@@ -3,7 +3,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
-import { LayoutWidth } from '@shared/layouts/layout-widths';
+import { LayoutWidth } from '@shared/layouts/layout.types';
 
 @Component({
   imports: [TranslocoDirective, MatButtonModule, MatIconModule],

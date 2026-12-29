@@ -1,5 +1,41 @@
-<h1 *transloco="let t">{{ t(heading()) }}</h1>
+<!-- <h1 *transloco="let t">{{ t(heading()) }}</h1>
 
 <div class="content">
   <ng-content />
 </div>
+ -->
+
+<ng-container *transloco="let t">
+  <h1>{{ t(heading()) }}</h1>
+
+  @if (tabItems().length) {
+    <nav
+      mat-tab-nav-bar
+      [mat-stretch-tabs]="false"
+      [tabPanel]="tabPanel">
+      @for (item of tabItems(); track item.path) {
+        <a
+          mat-tab-link
+          [routerLink]="item.path"
+          routerLinkActive
+          #link="routerLinkActive"
+          [active]="link.isActive">
+          {{ t(item.label) }}
+        </a>
+      }
+    </nav>
+    <mat-tab-nav-panel
+      #tabPanel
+      class="content">
+      <ng-container [ngTemplateOutlet]="content" />
+    </mat-tab-nav-panel>
+  } @else {
+    <div class="content">
+      <ng-container [ngTemplateOutlet]="content" />
+    </div>
+  }
+</ng-container>
+
+<ng-template #content>
+  <ng-content />
+</ng-template>
