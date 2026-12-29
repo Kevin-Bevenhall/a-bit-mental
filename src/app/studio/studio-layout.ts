@@ -45,6 +45,7 @@ type SidenavState = 'expanded' | 'collapsed' | 'pinned';
   ],
   selector: 'app-studio-layout',
   host: {
+    class: 'studio',
     '[attr.data-sidenav-state]': 'state()'
   },
   styles: `
@@ -378,7 +379,7 @@ export class StudioLayout {
 
     effect(() => {
       if (this.authService.isSignedOut()) {
-        this.router.navigate(['/login']);
+        this.router.navigate(['/studio/login']);
       }
     });
   }

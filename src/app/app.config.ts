@@ -1,7 +1,13 @@
 import { provideHttpClient } from '@angular/common/http';
 import { ApplicationConfig, inject, isDevMode, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { provideRouter, withComponentInputBinding, withRouterConfig } from '@angular/router';
+import {
+  provideRouter,
+  Router,
+  withComponentInputBinding,
+  withRouterConfig,
+  withViewTransitions
+} from '@angular/router';
 import { provideTransloco, TranslocoService } from '@jsverse/transloco';
 import { provideTranslocoPersistLang } from '@jsverse/transloco-persist-lang';
 import { MutationCache, provideTanStackQuery, QueryCache, QueryClient } from '@tanstack/angular-query';
@@ -16,8 +22,8 @@ export const appConfig: ApplicationConfig = {
     provideRouter(
       routes,
       withRouterConfig({ paramsInheritanceStrategy: 'always' }),
-      withComponentInputBinding()
-      /*       withViewTransitions({
+      withComponentInputBinding(),
+      withViewTransitions({
         onViewTransitionCreated: ({ transition }) => {
           const router = inject(Router);
           const targetUrl = router.currentNavigation()?.finalUrl?.toString() ?? '';
@@ -29,7 +35,7 @@ export const appConfig: ApplicationConfig = {
             transition.skipTransition();
           }
         }
-      }) */
+      })
     ),
     //provideClientHydration(),
     provideHttpClient(),

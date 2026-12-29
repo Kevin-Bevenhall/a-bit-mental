@@ -20,7 +20,10 @@ import { TranslocoDirective } from '@jsverse/transloco';
   ],
   selector: 'app-login-page',
   styleUrl: './login-page.scss',
-  templateUrl: './login-page.html'
+  templateUrl: './login-page.html',
+  host: {
+    class: 'studio'
+  }
 })
 export class LoginPage {
   private authService = inject(AuthService);

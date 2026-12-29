@@ -6,5 +6,5 @@ export const adminGuard: CanActivateFn = async () => {
   const authService = inject(AuthService);
   const router = inject(Router);
 
-  return (await authService.isAdmin()) || router.createUrlTree(['/login']);
+  return (await authService.isAdmin()) || router.createUrlTree(['/studio/login']);
 };
