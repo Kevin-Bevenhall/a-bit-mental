@@ -34,6 +34,10 @@ export const studioRoutes: Routes = [
         loadChildren: () => import('@studio/orders/order.routes').then((m) => m.orderRoutes)
       },
       {
+        path: 'content',
+        loadChildren: () => import('@studio/content/content.routes').then((m) => m.contentRoutes)
+      },
+      {
         path: 'settings',
         loadComponent: () =>
           import('@studio/settings/settings-list-page/settings-list-page').then((m) => m.SettingsListPage)

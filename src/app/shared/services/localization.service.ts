@@ -141,5 +141,6 @@ export const TRANSLATIONS = {
     sv: 'Är du säker på att du vill ta bort bilden?'
   },
   MoveLeft: { en: 'Move left', sv: 'Flytta åt vänster' },
-  MoveRight: { en: 'Move right', sv: 'Flytta åt höger' }
+  MoveRight: { en: 'Move right', sv: 'Flytta åt höger' },
+  Shop: { sv: 'Shop' }
 } satisfies Record<string, TranslationText>;

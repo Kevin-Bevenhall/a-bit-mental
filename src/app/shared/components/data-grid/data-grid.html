@@ -151,7 +151,7 @@
       </table>
     </div>
 
-    @if (!list.isFetching()) {
+    @if (list.isFetching()) {
       <app-data-grid-load-panel />
     }
   </div>

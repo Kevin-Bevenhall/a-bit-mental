@@ -361,6 +361,7 @@ export class StudioLayout {
   private readonly _menuItems: MenuItem[] = [
     { label: 'Products', route: 'products', icon: 'shopping_bag' },
     { label: 'Orders', route: 'orders', icon: 'receipt_long' },
+    { label: 'Shop', route: 'content', icon: 'storefront' },
     { label: 'Settings', route: 'settings', icon: 'settings' }
   ];
 
