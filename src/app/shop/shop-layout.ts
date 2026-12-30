@@ -1,10 +1,11 @@
 import { Component } from '@angular/core';
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { RouterOutlet } from '@angular/router';
+import { ShopHeader } from './_ui/shop-header/shop-header';
 import { ShopMenu } from './_ui/shop-menu/shop-menu';
 
 @Component({
-  imports: [RouterOutlet, MatSidenavModule, ShopMenu],
+  imports: [RouterOutlet, MatSidenavModule, ShopMenu, ShopHeader],
   selector: 'app-shop-layout',
   host: {
     class: 'shop'
@@ -40,12 +41,11 @@ import { ShopMenu } from './_ui/shop-menu/shop-menu';
   template: `
     <mat-sidenav-container>
       <mat-sidenav
-        opened
         #menu
         autoFocus="dialog"
         mode="over"
         fixedInViewport>
-        <app-shop-menu (closed)="menu.close()" />
+        <app-shop-menu (menuClosed)="menu.close()" />
       </mat-sidenav>
 
       <mat-sidenav
@@ -58,7 +58,10 @@ import { ShopMenu } from './_ui/shop-menu/shop-menu';
       </mat-sidenav>
 
       <mat-sidenav-content>
-        <div>HEADER LATER</div>
+        <app-shop-header
+          (menuClicked)="menu.open()"
+          (cartClicked)="cart.open()">
+        </app-shop-header>
         <main>
           <router-outlet />
         </main>

@@ -3,13 +3,13 @@
     <button
       matIconButton
       [attr.aria-label]="t('CloseMenu')"
-      (click)="closed.emit()">
+      (click)="menuClosed.emit()">
       <mat-icon>close</mat-icon>
     </button>
     <a
       class="logo"
       routerLink="/"
-      (click)="closed.emit()">
+      (click)="menuClosed.emit()">
       a bit mental
     </a>
   </div>
@@ -17,7 +17,7 @@
   <nav
     class="links"
     [attr.aria-label]="t('Shop')"
-    (click)="closed.emit()">
+    (click)="menuClosed.emit()">
     <p class="label">{{ t('Shop') }}</p>
     <a routerLink="/products">{{ t('AllPieces') }}</a>
     <a routerLink="/products/bags">{{ t('Bags') }}</a>
@@ -36,7 +36,7 @@
     <nav
       class="info"
       aria-label="Info"
-      (click)="closed.emit()">
+      (click)="menuClosed.emit()">
       <a routerLink="/shipping">{{ t('Shipping') }}</a>
       <a routerLink="/returns">{{ t('Returns') }}</a>
       <a routerLink="/privacy">{{ t('Privacy') }}</a>

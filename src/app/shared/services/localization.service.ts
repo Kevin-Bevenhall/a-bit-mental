@@ -158,5 +158,6 @@ export const TRANSLATIONS = {
   Mode: { sv: 'Läge' },
   Light: { sv: 'Ljust' },
   Dark: { sv: 'Mörkt' },
-  System: { sv: 'System' }
+  System: { sv: 'System' },
+  Tagline: { en: 'Upcycled and unique', sv: 'återbrukat och unikt' }
 } satisfies Record<string, TranslationText>;

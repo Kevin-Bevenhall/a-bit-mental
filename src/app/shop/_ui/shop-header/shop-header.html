@@ -1,0 +1,38 @@
+<header *transloco="let t">
+  <button
+    class="menu-button"
+    matIconButton
+    (click)="menuClicked.emit()"
+    [attr.aria-label]="t('OpenMenu')">
+    <mat-icon>menu</mat-icon>
+  </button>
+
+  <div class="title">
+    @if (variant() === 'hero') {
+      <span class="established">Est. 2025</span>
+    }
+    <a
+      class="logo"
+      routerLink="/">
+      a bit mental
+    </a>
+    @if (variant() === 'hero') {
+      <p class="tagline">
+        {{ t('Tagline') }}
+      </p>
+      <div
+        class="ornament"
+        aria-hidden="true">
+        ❦
+      </div>
+    }
+  </div>
+
+  <button
+    matIconButton
+    class="cart-button"
+    (click)="cartClicked.emit()"
+    [attr.aria-label]="t('Cart')">
+    <mat-icon>shopping_bag</mat-icon>
+  </button>
+</header>

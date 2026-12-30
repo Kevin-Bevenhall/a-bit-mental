@@ -17,5 +17,5 @@ export class ShopMenu {
 
   languages = LANGAUGES;
 
-  closed = output<void>();
+  menuClosed = output<void>();
 }
