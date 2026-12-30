@@ -56,7 +56,7 @@
                     class="resize-handle"
                     [class.active]="header.column.getIsResizing()"
                     (mousedown)="header.getResizeHandler()($event)"
-                    (touchstart)="header.getResizeHandler()($event)"
+                    //(touchstart)="header.getResizeHandler()($event)"
                     (dblclick)="header.column.resetSize()">
                   </span>
                 </th>

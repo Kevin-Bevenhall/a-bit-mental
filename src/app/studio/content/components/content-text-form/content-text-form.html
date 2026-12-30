@@ -1,0 +1,36 @@
+@if (content()) {
+  <form
+    [formRoot]="form"
+    *transloco="let t">
+    <h2>{{ t(name() | titlecase) }}</h2>
+    <div class="texts">
+      <mat-form-field subscriptSizing="dynamic">
+        <mat-label>{{ t('Swedish') }}</mat-label>
+        <textarea
+          matInput
+          [formField]="form.textSv">
+        </textarea>
+      </mat-form-field>
+      <mat-form-field subscriptSizing="dynamic">
+        <mat-label>{{ t('English') }}</mat-label>
+        <textarea
+          matInput
+          [formField]="form.textEn">
+        </textarea>
+      </mat-form-field>
+    </div>
+    <button
+      matButton="filled"
+      type="submit"
+      [disabled]="!form().dirty()"
+      [showProgress]="form().submitting()">
+      {{ t('Save') }}
+      <mat-progress-spinner
+        progressIndicator
+        mode="indeterminate"
+        diameter="20"
+        [aria-label]="t('Loading')">
+      </mat-progress-spinner>
+    </button>
+  </form>
+}

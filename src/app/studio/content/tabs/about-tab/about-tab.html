@@ -44,10 +44,18 @@
         (change)="changeImage(fileInput)" />
       <button
         matButton="outlined"
+        [showProgress]="upload.isPending()"
         type="button"
         [disabled]="upload.isPending()"
         (click)="fileInput.click()">
         {{ t(imageUrl() ? 'ChangeImage' : 'AddImage') }}
+        <mat-progress-spinner
+          progressIndicator
+          mode="indeterminate"
+          diameter="20"
+          tabindex=""
+          [aria-label]="t('Loading')">
+        </mat-progress-spinner>
       </button>
     </div>
   }

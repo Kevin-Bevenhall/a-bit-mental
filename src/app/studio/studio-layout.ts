@@ -149,6 +149,7 @@ type SidenavState = 'expanded' | 'collapsed' | 'pinned';
       flex-direction: column;
       flex: 1 0 auto;
       padding-top: 0px;
+      padding-bottom: 0px;
 
       .bottom {
         margin-top: auto;

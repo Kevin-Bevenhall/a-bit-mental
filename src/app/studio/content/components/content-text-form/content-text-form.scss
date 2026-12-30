@@ -1,0 +1,32 @@
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  button {
+    align-self: flex-start;
+  }
+}
+
+h2 {
+  font: var(--mat-sys-title-large);
+}
+
+.texts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr));
+  gap: 16px;
+}
+
+mat-form-field {
+  border-radius: var(--mat-sys-corner-extra-small);
+
+  &:focus-within {
+    background-color: var(--mat-sys-surface-container-low);
+  }
+
+  textarea {
+    min-height: max(150px, 100dvh - 365px);
+    resize: none;
+  }
+}

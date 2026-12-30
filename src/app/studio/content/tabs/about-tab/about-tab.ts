@@ -5,6 +5,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIcon } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { UnsavedChangesService } from '@shared/services/unsaved-changes.service';
 import { tryCatch } from '@shared/utils/try-catch';
@@ -21,7 +22,8 @@ import { injectMutation, injectQuery } from '@tanstack/angular-query';
     MatFormFieldModule,
     MatInputModule,
     NgOptimizedImage,
-    MatIcon
+    MatIcon,
+    MatProgressSpinnerModule
   ],
   selector: 'app-about-tab',
   styleUrl: './about-tab.scss',
