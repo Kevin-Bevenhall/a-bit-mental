@@ -24,5 +24,31 @@
         {{ t('Save') }}
       </button>
     </form>
+    <div class="image-column">
+      <div class="image">
+        @if (imageUrl(); as url) {
+          <img
+            [ngSrc]="url"
+            [alt]="t('AboutMe')"
+            fill
+            priority />
+        } @else {
+          <mat-icon>image</mat-icon>
+        }
+      </div>
+      <input
+        #fileInput
+        type="file"
+        hidden
+        accept="image/*"
+        (change)="changeImage(fileInput)" />
+      <button
+        matButton="outlined"
+        type="button"
+        [disabled]="upload.isPending()"
+        (click)="fileInput.click()">
+        {{ t(imageUrl() ? 'ChangeImage' : 'AddImage') }}
+      </button>
+    </div>
   }
 </ng-container>
