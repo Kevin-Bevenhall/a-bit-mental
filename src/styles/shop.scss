@@ -61,4 +61,9 @@ html:has(.shop) {
   }
 
   // overrides
+
+  .ornate-frame {
+    border: var(--frame-size, 80px) solid transparent;
+    border-image: url('/images/ornate-frame.webp') 300 stretch;
+  }
 }

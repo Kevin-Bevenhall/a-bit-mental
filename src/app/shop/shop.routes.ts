@@ -8,7 +8,7 @@ export const shopRoutes: Routes = [
     children: [
       {
         path: '',
-        loadComponent: () => import('@shop/home/home-page').then((m) => m.HomePage)
+        loadComponent: () => import('@shop/home/pages/home-page/home-page').then((m) => m.HomePage)
       }
     ]
   }

@@ -159,5 +159,6 @@ export const TRANSLATIONS = {
   Light: { sv: 'Ljust' },
   Dark: { sv: 'Mörkt' },
   System: { sv: 'System' },
-  Tagline: { en: 'Upcycled and unique', sv: 'återbrukat och unikt' }
+  Tagline: { en: 'upcycled and unique', sv: 'återbrukat och unikt' },
+  Cart: { sv: 'Kundvagn' }
 } satisfies Record<string, TranslationText>;

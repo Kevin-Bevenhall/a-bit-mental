@@ -1,0 +1,56 @@
+.cards {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr 1fr;
+  max-width: 1080px;
+  padding: 24px 32px 56px;
+  gap: 48px;
+  margin: 0 auto;
+
+  .primary {
+    grid-row: span 2;
+    align-self: center;
+  }
+}
+
+.ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  line-height: 1;
+  color: var(--mat-sys-on-surface-variant);
+
+  &::before,
+  &::after {
+    content: '';
+    width: 52px;
+    height: 1px;
+    background: var(--mat-sys-outline);
+  }
+}
+
+.all-products {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: fit-content;
+  min-height: 48px;
+  margin: 8px auto 64px;
+  color: var(--mat-sys-primary);
+  font: 400 1.25rem / 1 var(--font-accent);
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  text-transform: uppercase;
+
+  &:hover {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+  }
+}
+
+@media (max-width: 800px) {
+  .cards {
+    grid-template-columns: minmax(0, 360px);
+    justify-content: center;
+  }
+}

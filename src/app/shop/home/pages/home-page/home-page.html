@@ -1,0 +1,23 @@
+<ng-container *transloco="let t">
+  <div class="cards">
+    @for (tile of tiles; track tile.link) {
+      <app-home-card
+        [title]="t(tile.title)"
+        [link]="tile.link"
+        [class.primary]="tile.title === 'Bags'">
+      </app-home-card>
+    }
+  </div>
+
+  <div
+    class="ornament"
+    aria-hidden="true">
+    ❦
+  </div>
+  <a
+    class="all-products"
+    routerLink="/products">
+    {{ t('AllPieces') }}
+    <span aria-hidden="true">⟶</span>
+  </a>
+</ng-container>

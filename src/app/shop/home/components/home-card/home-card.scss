@@ -1,0 +1,34 @@
+:host {
+  --frame-size: 56px;
+}
+
+a {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  color: var(--mat-sys-on-surface);
+  text-align: center;
+  text-decoration: none;
+
+  .ornate-frame {
+    .photo {
+      aspect-ratio: 1;
+      margin: calc(var(--frame-size, 80px) * -0.5);
+      background-color: var(--mat-sys-surface-container);
+    }
+  }
+
+  .title {
+    font: var(--mat-sys-title-large);
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+  }
+}
+
+:host(.primary) {
+  --frame-size: 80px;
+
+  a .ornate-frame .photo {
+    aspect-ratio: 3 / 4;
+  }
+}
