@@ -1,0 +1,56 @@
+<ng-container *transloco="let t">
+  <div class="top">
+    <button
+      matIconButton
+      [attr.aria-label]="t('CloseMenu')"
+      (click)="closed.emit()">
+      <mat-icon>close</mat-icon>
+    </button>
+    <a
+      class="logo"
+      routerLink="/"
+      (click)="closed.emit()">
+      a bit mental
+    </a>
+  </div>
+
+  <nav
+    class="links"
+    [attr.aria-label]="t('Shop')"
+    (click)="closed.emit()">
+    <p class="label">{{ t('Shop') }}</p>
+    <a routerLink="/products">{{ t('AllPieces') }}</a>
+    <a routerLink="/products/bags">{{ t('Bags') }}</a>
+    <a routerLink="/products/accessories">{{ t('Accessories') }}</a>
+    <a routerLink="/products/decor">{{ t('Decor') }}</a>
+    <div
+      class="ornament"
+      aria-hidden="true">
+      ❦
+    </div>
+    <a routerLink="/about">{{ t('AboutMe') }}</a>
+    <a routerLink="/gallery">{{ t('Gallery') }}</a>
+  </nav>
+
+  <div class="bottom">
+    <nav
+      class="info"
+      aria-label="Info"
+      (click)="closed.emit()">
+      <a routerLink="/shipping">{{ t('Shipping') }}</a>
+      <a routerLink="/returns">{{ t('Returns') }}</a>
+      <a routerLink="/privacy">{{ t('Privacy') }}</a>
+    </nav>
+    <div class="languages">
+      @for (language of languages; track language) {
+        <button
+          matButton
+          [class.active]="language === localizationService.language()"
+          [attr.aria-pressed]="language === localizationService.language()"
+          (click)="localizationService.setLanguage(language)">
+          {{ language.toUpperCase() }}
+        </button>
+      }
+    </div>
+  </div>
+</ng-container>

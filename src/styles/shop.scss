@@ -1,0 +1,64 @@
+@use '@angular/material' as mat;
+
+html:has(.shop) {
+  height: 100%;
+
+  // Default the application to a light color theme. This can be changed to
+  // `dark` to enable the dark color theme, or to `light dark` to defer to the
+  // user's system settings.
+  color-scheme: dark;
+
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$yellow-palette
+      ),
+      typography: (
+        plain-family: 'Cormorant Garamond',
+        brand-family: 'Cormorant Garamond'
+      ),
+      density: 0
+    )
+  );
+
+  @include mat.theme-overrides(
+    (
+      primary: #ddd5c4,
+      on-primary: #0b0b0c,
+      surface: #0b0b0c,
+      surface-container: #151517,
+      on-surface: #e6e4df,
+      on-surface-variant: #a39c8e,
+      outline: #5e594f,
+      outline-variant: #2a2a2d,
+      surface-container-low: #101012,
+      surface-container-high: #1c1c1f,
+      surface-variant: #2a2a2d,
+      secondary-container: #2a2a2d,
+      on-secondary-container: #e6e4df,
+      primary-container: #3a3833,
+      on-primary-container: #ddd5c4
+    )
+  );
+
+  --mat-sys-body-large: 400 1.25rem / 1.6 'Cormorant Garamond';
+  --font-logo: 'UnifrakturMaguntia', serif;
+  --font-accent: 'IM Fell English SC', serif;
+
+  body {
+    // Set a default background, font and text colors for the application using
+    // Angular Material's system-level CSS variables. Learn more about these
+    // variables at https://material.angular.dev/guide/system-variables
+    min-height: 100dvh;
+    background: radial-gradient(ellipse at 50% 35%, #1c1c1f 0%, #0b0b0c 70%) fixed;
+
+    color: var(--mat-sys-on-surface);
+    font: var(--mat-sys-body-large);
+
+    // Reset the user agent margin.
+    margin: 0;
+    //height: 100%;
+  }
+
+  // overrides
+}
