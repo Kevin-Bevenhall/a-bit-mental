@@ -1,65 +1,79 @@
-<ng-container *transloco="let t">
-  <app-list-page-layout heading="Settings">
-    <div class="row">
-      <mat-icon>palette</mat-icon>
-      <h2 class="text">{{ t('Theme') }}</h2>
-      <mat-form-field subscriptSizing="dynamic">
-        <mat-select
-          [aria-label]="t('Theme')"
-          [value]="themeService.theme()"
-          (valueChange)="themeService.theme.set($event)">
-          <mat-select-trigger>
-            @if (selectedTheme(); as option) {
-              <mat-icon
-                [class.filled]="option.filled"
-                [style.color]="option.color">
-                {{ option.icon }}
-              </mat-icon>
-              {{ t(option.label) }}
-            }
-          </mat-select-trigger>
-          @for (option of themes; track option.value) {
-            <mat-option [value]="option.value">
-              <mat-icon
-                [class.filled]="option.filled"
-                [style.color]="option.color">
-                {{ option.icon }}
-              </mat-icon>
-              {{ t(option.label) }}
-            </mat-option>
+<app-list-page-layout
+  heading="Settings"
+  *transloco="let t">
+  <div class="row">
+    <mat-icon>contrast</mat-icon>
+    <h2 class="text">{{ t('Mode') }}</h2>
+    <mat-form-field subscriptSizing="dynamic">
+      <mat-select
+        [aria-label]="t('Mode')"
+        [value]="themeService.mode()"
+        (valueChange)="themeService.mode.set($event)">
+        @for (option of modes; track option.value) {
+          <mat-option [value]="option.value">{{ t(option.label) }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+  </div>
+  <div class="row">
+    <mat-icon>palette</mat-icon>
+    <h2 class="text">{{ t('Theme') }}</h2>
+    <mat-form-field subscriptSizing="dynamic">
+      <mat-select
+        [aria-label]="t('Theme')"
+        [value]="themeService.theme()"
+        (valueChange)="themeService.theme.set($event)">
+        <mat-select-trigger>
+          @if (selectedTheme(); as option) {
+            <mat-icon
+              [class.filled]="option.filled"
+              [style.color]="option.color">
+              {{ option.icon }}
+            </mat-icon>
+            {{ t(option.label) }}
           }
-        </mat-select>
-      </mat-form-field>
-    </div>
+        </mat-select-trigger>
+        @for (option of themes; track option.value) {
+          <mat-option [value]="option.value">
+            <mat-icon
+              [class.filled]="option.filled"
+              [style.color]="option.color">
+              {{ option.icon }}
+            </mat-icon>
+            {{ t(option.label) }}
+          </mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+  </div>
 
+  <div class="row">
+    <mat-icon>language</mat-icon>
+    <h2 class="text">{{ t('Language') }}</h2>
+    <mat-form-field subscriptSizing="dynamic">
+      <mat-select
+        [aria-label]="t('Language')"
+        [value]="localizationService.language()"
+        (valueChange)="localizationService.setLanguage($event)">
+        @for (option of languages; track option.value) {
+          <mat-option [value]="option.value">{{ t(option.label) }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  @if (authService.user(); as user) {
     <div class="row">
-      <mat-icon>language</mat-icon>
-      <h2 class="text">{{ t('Language') }}</h2>
-      <mat-form-field subscriptSizing="dynamic">
-        <mat-select
-          [aria-label]="t('Language')"
-          [value]="localizationService.language()"
-          (valueChange)="localizationService.setLanguage($event)">
-          @for (option of languages; track option.value) {
-            <mat-option [value]="option.value">{{ t(option.label) }}</mat-option>
-          }
-        </mat-select>
-      </mat-form-field>
-    </div>
-
-    @if (authService.user(); as user) {
-      <div class="row">
-        <mat-icon>person</mat-icon>
-        <div class="text">
-          <h2>{{ t('Account') }}</h2>
-          <p>{{ user.email }}</p>
-        </div>
-        <button
-          matButton="outlined"
-          (click)="signOut()">
-          {{ t('SignOut') }}
-        </button>
+      <mat-icon>person</mat-icon>
+      <div class="text">
+        <h2>{{ t('Account') }}</h2>
+        <p>{{ user.email }}</p>
       </div>
-    }
-  </app-list-page-layout>
-</ng-container>
+      <button
+        matButton="outlined"
+        (click)="signOut()">
+        {{ t('SignOut') }}
+      </button>
+    </div>
+  }
+</app-list-page-layout>

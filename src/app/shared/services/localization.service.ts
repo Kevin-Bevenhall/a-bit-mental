@@ -151,5 +151,9 @@ export const TRANSLATIONS = {
   WidthNoteSv: { en: 'Width note (sv)', sv: 'Breddanteckning (sv)' },
   WrongEmailOrPassword: { en: 'Wrong email or password', sv: 'Fel e-post eller lösenord' },
   Yellow: { sv: 'Gul' },
-  Yes: { sv: 'Ja' }
+  Yes: { sv: 'Ja' },
+  Mode: { sv: 'Läge' },
+  Light: { sv: 'Ljust' },
+  Dark: { sv: 'Mörkt' },
+  System: { sv: 'System' }
 } satisfies Record<string, TranslationText>;

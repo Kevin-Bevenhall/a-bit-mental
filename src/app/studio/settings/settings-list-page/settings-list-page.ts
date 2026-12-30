@@ -7,7 +7,7 @@ import { MatSelectModule } from '@angular/material/select';
 import { AuthService } from '@core/services/auth.service';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { LANGAUGES } from '@shared/api/language.types';
-import { THEMES } from '@shared/api/theme.types';
+import { MODES, THEMES } from '@shared/api/theme.types';
 import { ConfirmDialog, ConfirmDialogData } from '@shared/components/confirm-dialog';
 import { ListPageLayout } from '@shared/layouts/list-page-layout/list-page-layout';
 import { LocalizationService } from '@shared/services/localization.service';
@@ -27,6 +27,7 @@ export class SettingsListPage {
   protected localizationService = inject(LocalizationService);
   protected themeService = inject(ThemeService);
 
+  modes = toSortedOptions(MODES);
   themes = toSortedOptions(THEMES);
   languages = toSortedOptions(LANGAUGES);
 
