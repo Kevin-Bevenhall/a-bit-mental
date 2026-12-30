@@ -60,9 +60,17 @@
       @case ('create') {
         <button
           matButton="filled"
+          [showProgress]="form().submitting()"
           [disabled]="!form().dirty()"
           type="submit">
           {{ t('Create') }}
+          <mat-progress-spinner
+            progressIndicator
+            mode="indeterminate"
+            diameter="20"
+            tabindex=""
+            [aria-label]="t('Loading')">
+          </mat-progress-spinner>
         </button>
         <button
           matButton="text"
@@ -74,16 +82,32 @@
       @case ('detail') {
         <button
           matButton="filled"
+          [showProgress]="form().submitting()"
           [disabled]="!form().dirty()"
           type="submit">
           {{ t('Save') }}
+          <mat-progress-spinner
+            progressIndicator
+            mode="indeterminate"
+            diameter="20"
+            tabindex=""
+            [aria-label]="t('Loading')">
+          </mat-progress-spinner>
         </button>
         <button
           matButton="text"
+          [showProgress]="form().submitting()"
           [disabled]="!form().dirty()"
           (click)="saveAndClose()"
           type="button">
           {{ t('SaveAndClose') }}
+          <mat-progress-spinner
+            progressIndicator
+            mode="indeterminate"
+            diameter="20"
+            tabindex=""
+            [aria-label]="t('Loading')">
+          </mat-progress-spinner>
         </button>
         <button
           matButton="text"

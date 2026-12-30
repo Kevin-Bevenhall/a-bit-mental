@@ -28,6 +28,7 @@ import { tryCatch } from '@shared/utils/try-catch';
 import { injectMutation } from '@tanstack/angular-query';
 import { isNil, omitBy, upperFirst } from 'lodash-es';
 import { SelectField } from './fields/select-field';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
 @Component({
   imports: [
@@ -38,7 +39,8 @@ import { SelectField } from './fields/select-field';
     TextareaField,
     NumberField,
     MatButtonModule,
-    SelectField
+    SelectField,
+    MatProgressSpinnerModule
   ],
   selector: 'app-data-form',
   styleUrl: './data-form.scss',
