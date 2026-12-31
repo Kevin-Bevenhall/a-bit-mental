@@ -11,10 +11,10 @@ import { HomeCard } from '@shop/home/components/home-card/home-card';
 })
 export class HomePage {
   tiles = [
-    { link: '/products/accessories', title: 'Accessories' },
-    { link: '/products/bags', title: 'Bags' },
-    { link: '/products/decor', title: 'Decor' },
-    { link: '/about', title: 'AboutMe' },
-    { link: '/gallery', title: 'Gallery' }
+    { link: '/products/accessories', title: 'Accessories', image: '/images/accessory-bunny.webp' },
+    { link: '/products/bags', title: 'Bags', image: 'images/bag.webp' },
+    { link: '/products/decor', title: 'Decor', image: 'images/decor.webp' },
+    { link: '/about', title: 'AboutMe', image: undefined },
+    { link: '/gallery', title: 'Gallery', image: undefined }
   ] as const;
 }

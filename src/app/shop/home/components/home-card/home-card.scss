@@ -11,9 +11,14 @@ a {
   text-decoration: none;
 
   .ornate-frame {
-    .photo {
+    .image {
+      position: relative;
       aspect-ratio: 1;
       background-color: var(--mat-sys-surface-container);
+
+      img {
+        object-fit: cover;
+      }
     }
   }
 
@@ -27,7 +32,11 @@ a {
 :host(.primary) {
   --frame-size: 80px;
 
-  a .ornate-frame .photo {
+  a .ornate-frame .image {
     aspect-ratio: 3 / 4;
+
+    img {
+      object-position: bottom;
+    }
   }
 }

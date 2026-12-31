@@ -3,6 +3,7 @@
     @for (tile of tiles; track tile.link) {
       <app-home-card
         [title]="t(tile.title)"
+        [image]="tile.image"
         [link]="tile.link"
         [class.primary]="tile.title === 'Bags'">
       </app-home-card>
