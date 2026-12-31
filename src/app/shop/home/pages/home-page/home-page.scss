@@ -30,17 +30,13 @@
 }
 
 .all-products {
-  display: flex;
-  align-items: center;
-  gap: 12px;
+  display: block;
   width: fit-content;
-  min-height: 48px;
   margin: 8px auto 64px;
   color: var(--mat-sys-primary);
-  font: 400 1.25rem / 1 var(--font-accent);
+  font: 400 1.25rem / 48px var(--font-accent);
   letter-spacing: 0.12em;
   text-decoration: none;
-  text-transform: uppercase;
 
   &:hover {
     text-decoration: underline;

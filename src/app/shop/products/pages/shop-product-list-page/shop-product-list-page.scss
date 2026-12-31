@@ -1,0 +1,106 @@
+:host {
+  --frame-size: 60px;
+
+  display: block;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 32px 104px;
+}
+
+h1 {
+  margin: 0 0 18px;
+  color: var(--mat-sys-primary);
+  font: var(--mat-sys-display-large);
+  letter-spacing: 0.04em;
+  text-align: center;
+  text-shadow: 0 0 24px rgb(221 200 160 / 0.15);
+  text-transform: lowercase;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 28px;
+  margin-bottom: 26px;
+
+  a {
+    color: var(--mat-sys-on-surface-variant);
+    font: 400 1.25rem / 48px var(--font-accent);
+    letter-spacing: 0.12em;
+    text-decoration: none;
+
+    &.active {
+      color: var(--mat-sys-primary);
+      text-decoration: underline;
+      text-underline-offset: 6px;
+    }
+  }
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 56px;
+  padding: 14px 0;
+  border: solid var(--mat-sys-outline-variant);
+  border-width: 1px 0;
+  color: var(--mat-sys-on-surface-variant);
+
+  label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font: 400 1.125rem / 1 var(--font-accent);
+    letter-spacing: 0.12em;
+  }
+
+  select {
+    min-height: 44px;
+    padding: 0 14px;
+    border: 1px solid var(--mat-sys-outline);
+    background: var(--mat-sys-surface-container);
+    color: var(--mat-sys-on-surface);
+    font: var(--mat-sys-body-large);
+  }
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  gap: 48px;
+
+  p {
+    grid-column: 1 / -1;
+    text-align: center;
+  }
+}
+
+.product {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--mat-sys-on-surface);
+  text-align: center;
+  text-decoration: none;
+
+  .photo {
+    position: relative;
+    aspect-ratio: 1;
+    margin: calc(var(--frame-size) * -0.5);
+    background: var(--mat-sys-surface-container);
+  }
+
+  img {
+    object-fit: cover;
+  }
+
+  .name {
+    margin-top: 8px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+}

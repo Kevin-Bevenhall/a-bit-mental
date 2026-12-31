@@ -9,7 +9,7 @@ export class ShopProductQueries {
 
   list = (category?: ProductCategory) => {
     return queryOptions({
-      queryKey: ['shop-products', 'list', category] as const,
+      queryKey: ['shop-products', 'list', category ?? 'all'] as const,
       queryFn: () => this.shopProductService.getAll(category),
       meta: { errorMessage: 'LoadFailed', entityName: 'Product' }
     });

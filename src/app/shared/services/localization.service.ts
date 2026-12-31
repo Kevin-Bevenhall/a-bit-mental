@@ -160,5 +160,11 @@ export const TRANSLATIONS = {
   Dark: { sv: 'Mörkt' },
   System: { sv: 'System' },
   Tagline: { en: 'upcycled and unique', sv: 'återbrukat och unikt' },
-  Cart: { sv: 'Kundvagn' }
+  Cart: { sv: 'Kundvagn' },
+  Newest: { sv: 'Nyast' },
+  OnePiece: { en: '1 piece', sv: '1 alster' },
+  PieceCount: { en: '{{ count }} pieces', sv: '{{ count }} alster' },
+  PriceLowToHigh: { en: 'Price, low to high', sv: 'Pris, lågt till högt' },
+  PriceHighToLow: { en: 'Price, high to low', sv: 'Pris, högt till lågt' },
+  SortBy: { en: 'Sort by', sv: 'Sortera efter' }
 } satisfies Record<string, TranslationText>;

@@ -9,6 +9,10 @@ export const shopRoutes: Routes = [
       {
         path: '',
         loadComponent: () => import('@shop/home/pages/home-page/home-page').then((m) => m.HomePage)
+      },
+      {
+        path: 'products',
+        loadChildren: () => import('@shop/products/shop-product.routes').then((m) => m.shopProductRoutes)
       }
     ]
   }

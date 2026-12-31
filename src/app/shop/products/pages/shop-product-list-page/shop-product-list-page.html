@@ -1,0 +1,57 @@
+<ng-container *transloco="let t">
+  <h1>{{ category() === 'all' ? t('AllPieces') : t(category() | titlecase) }}</h1>
+
+  <nav [attr.aria-label]="t('Category')">
+    @for (link of links; track link) {
+      <a
+        [routerLink]="['/products', link]"
+        routerLinkActive="active"
+        ariaCurrentWhenActive="page">
+        {{ t(link | titlecase) }}
+      </a>
+    }
+  </nav>
+
+  <div class="toolbar">
+    <span>
+      @if (list.data()) {
+        {{ products().length === 1 ? t('OnePiece') : t('PieceCount', { count: products().length }) }}
+      }
+    </span>
+    <mat-form-field
+      appearance="outline"
+      subscriptSizing="dynamic">
+      <mat-label>{{ t('SortBy') }}</mat-label>
+      <mat-select [(value)]="sort">
+        @for (option of sortOptions; track option) {
+          <mat-option [value]="option">{{ t(option) }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  @if (list.data()) {
+    <div class="products">
+      @for (product of products(); track product.id) {
+        <a
+          class="product"
+          [routerLink]="['/products', product.id]">
+          <div class="ornate-frame">
+            <div class="photo">
+              @if (product.imagePaths[0]; as path) {
+                <img
+                  alt=""
+                  fill
+                  [ngSrc]="imageService.getUrl(path, 'small')" />
+              }
+            </div>
+          </div>
+          <span class="name">{{ product.name }}</span>
+          <span>{{ product.price }} kr</span>
+        </a>
+      } @empty {
+        <p>{{ t('NoProducts') }}</p>
+      }
+    </div>
+  }
+</ng-container>
