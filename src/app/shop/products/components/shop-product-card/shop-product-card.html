@@ -1,0 +1,14 @@
+<a [routerLink]="['/products', product().id]">
+  <div class="ornate-frame">
+    <div class="photo">
+      @if (product().imagePaths[0]; as path) {
+        <img
+          alt=""
+          fill
+          [ngSrc]="imageService.getUrl(path, 'small')" />
+      }
+    </div>
+  </div>
+  <span class="name">{{ product().name }}</span>
+  <span>{{ product().price }} kr</span>
+</a>

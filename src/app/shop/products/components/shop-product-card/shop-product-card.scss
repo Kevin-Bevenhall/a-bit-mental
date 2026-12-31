@@ -1,0 +1,28 @@
+:host {
+  --frame-size: 60px;
+}
+
+a {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--mat-sys-on-surface);
+  text-align: center;
+  text-decoration: none;
+}
+
+.photo {
+  position: relative;
+  aspect-ratio: 1;
+  background: var(--mat-sys-surface-container);
+}
+
+img {
+  object-fit: cover;
+}
+
+.name {
+  margin-top: 8px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}

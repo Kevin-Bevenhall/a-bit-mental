@@ -5,16 +5,17 @@ import {
   provideRouter,
   Router,
   withComponentInputBinding,
+  withInMemoryScrolling,
   withRouterConfig,
   withViewTransitions
 } from '@angular/router';
 import { provideTransloco, TranslocoService } from '@jsverse/transloco';
 import { provideTranslocoPersistLang } from '@jsverse/transloco-persist-lang';
+import { LANGAUGES } from '@shared/api/language.types';
 import { MutationCache, provideTanStackQuery, QueryCache, QueryClient } from '@tanstack/angular-query';
 import { withDevtools } from '@tanstack/angular-query-devtools';
 import { routes } from './app.routes';
 import { TranslocoHttpLoader } from './core/services/transloco-loader';
-import { LANGAUGES } from '@shared/api/language.types';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -23,6 +24,7 @@ export const appConfig: ApplicationConfig = {
       routes,
       withRouterConfig({ paramsInheritanceStrategy: 'always' }),
       withComponentInputBinding(),
+      withInMemoryScrolling({ scrollPositionRestoration: 'enabled' }),
       withViewTransitions({
         onViewTransitionCreated: ({ transition }) => {
           const router = inject(Router);

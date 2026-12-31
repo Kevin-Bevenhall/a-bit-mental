@@ -1,1 +1,145 @@
-<p>shop-product-detail-page works!</p>
+<ng-container *transloco="let t">
+  @if (detail.data(); as product) {
+    <nav [attr.aria-label]="t('Breadcrumbs')">
+      <a routerLink="/products/all">{{ t('Shop') }}</a>
+      <span aria-hidden="true">/</span>
+      @if (categoryLink(); as link) {
+        <a [routerLink]="['/products', link]">{{ t(link | titlecase) }}</a>
+        <span aria-hidden="true">/</span>
+      }
+      <span
+        class="current"
+        aria-current="page">
+        {{ product.name }}
+      </span>
+    </nav>
+
+    <div class="product">
+      <div class="photos">
+        <div class="ornate-frame">
+          <div class="photo">
+            @if (selectedImage(); as path) {
+              <img
+                fill
+                priority
+                [alt]="product.name"
+                [ngSrc]="imageService.getUrl(path, 'large')" />
+            }
+          </div>
+        </div>
+
+        @if (product.imagePaths.length > 1) {
+          <div class="thumbnails">
+            @for (path of product.imagePaths; track path) {
+              <button
+                type="button"
+                [attr.aria-label]="t('Image') + ' ' + ($index + 1)"
+                [attr.aria-pressed]="path === selectedImage()"
+                (click)="selectedImage.set(path)">
+                <img
+                  alt=""
+                  fill
+                  [ngSrc]="imageService.getUrl(path, 'small')" />
+              </button>
+            }
+          </div>
+        }
+      </div>
+
+      <div class="info">
+        <div>
+          <p class="label">{{ t('OneOfAKind') }}</p>
+          <h1>{{ product.name }}</h1>
+          <p class="price">{{ product.price }} kr</p>
+        </div>
+
+        <button
+          matButton="filled"
+          class="add-to-cart">
+          {{ t('AddToCart') }}
+        </button>
+
+        <div
+          class="ornament"
+          aria-hidden="true">
+          ❦
+        </div>
+
+        @if (texts(); as texts) {
+          <mat-accordion
+            multi
+            displayMode="flat">
+            @if (texts.from) {
+              <mat-expansion-panel expanded>
+                <mat-expansion-panel-header>
+                  <mat-panel-title>{{ t('IUsedToBe') }}</mat-panel-title>
+                </mat-expansion-panel-header>
+                <p class="description">{{ texts.from }}</p>
+              </mat-expansion-panel>
+            }
+
+            @if (texts.to) {
+              <mat-expansion-panel expanded>
+                <mat-expansion-panel-header>
+                  <mat-panel-title>{{ t('NowIAm') }}</mat-panel-title>
+                </mat-expansion-panel-header>
+                <p class="description">{{ texts.to }}</p>
+              </mat-expansion-panel>
+            }
+
+            @if (texts.measurements.length) {
+              <mat-expansion-panel>
+                <mat-expansion-panel-header>
+                  <mat-panel-title>{{ t('Measurements') }}</mat-panel-title>
+                </mat-expansion-panel-header>
+                <dl>
+                  @for (measurement of texts.measurements; track measurement.title) {
+                    <div>
+                      <dt>{{ t(measurement.title) }}</dt>
+                      <dd>
+                        {{ measurement.value }} cm
+                        @if (measurement.note) {
+                          <span class="note">{{ measurement.note }}</span>
+                        }
+                      </dd>
+                    </div>
+                  }
+                </dl>
+              </mat-expansion-panel>
+            }
+
+            <mat-expansion-panel>
+              <mat-expansion-panel-header>
+                <mat-panel-title>{{ t('ShippingAndReturns') }}</mat-panel-title>
+              </mat-expansion-panel-header>
+              <div class="links">
+                <a routerLink="/shipping">{{ t('Shipping') }}</a>
+                <a routerLink="/returns">{{ t('Returns') }}</a>
+              </div>
+            </mat-expansion-panel>
+          </mat-accordion>
+        }
+      </div>
+    </div>
+
+    @if (relatedProducts().length) {
+      <section>
+        <h2>{{ t('YouMightAlsoLike') }}</h2>
+        <div class="related">
+          @for (related of relatedProducts(); track related.id) {
+            <app-shop-product-card [product]="related" />
+          }
+        </div>
+      </section>
+    }
+  } @else if (detail.isError()) {
+    <div class="not-found">
+      <h1>{{ t('ProductNotFound') }}</h1>
+      <a
+        matButton="outlined"
+        routerLink="/products/all">
+        {{ t('AllPieces') }}
+      </a>
+    </div>
+  }
+</ng-container>
